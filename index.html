@@ -358,7 +358,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.1.6", updated:"3 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.1.7", updated:"3 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -511,9 +511,10 @@ const EX = {
  metals:{l:"Grade 5 · Unit 5, Lesson 2: Metals and Minerals",A:"Grade 5 students",B:"compare",X:"metals using comparative adjectives",C:"with sentence starters",D:"in three correct sentences"},
  villages:{l:"Grade 5 · Unit 4, Lesson 2: Egyptian Villages",A:"Grade 5 students",B:"present",X:"a page about an Egyptian village",C:"after watching a short video",D:"with clear pronunciation"},
  earth:{l:"Grade 5 · Unit 6: The Talking Earth",A:"Grade 5 students",B:"retell",X:"a part of The Talking Earth",C:"using picture cards",D:"without help"},
+ own:{l:"Your own lesson: you choose a Grade 4, 5 or 6 book lesson. Example: Grade 4 classroom objects",A:"Grade 4 students",B:"name",X:"five classroom objects",C:"using real objects",D:"with at least 4 out of 5 correct"},
  field:{l:"My field training next year",A:"Grade 4 students",B:"ask and answer about",X:"their favourite day",C:"in pairs",D:"within three minutes"}
 };
-const TOPIC = {5:"food",6:"places",7:"body",8:"nile",9:"giving",10:"giving",11:"healthy",12:"city",13:"metals",14:"giving",15:"villages",16:"earth",17:"earth",18:"field"};
+const TOPIC = {5:"food",6:"places",7:"body",8:"nile",9:"giving",10:"own",11:"healthy",12:"city",13:"metals",14:"own",15:"villages",16:"earth",17:"earth",18:"field"};
 const exFor = n => EX[TOPIC[n]] || EX.food;
 
 /* Session-specific tasks (filled from each session plan; more are added with each batch) */
@@ -658,10 +659,10 @@ const TOOLS = [
  {id:"tasks",sec:"grow",s:5,ic:"tasks",t:"My Tasks",d:"What to do before, during and after.",how:"Choose your class and name. Tick each task.",dig:"Teams post",paper:"Task list in the handouts",kw:"tracker homework journal ai try"},
  {id:"growth",sec:"grow",s:5,ic:"award",t:"My Growth Path",d:"Your stars, tools tried and sessions done.",how:"Look at your stars. Thank a classmate.",dig:"Teams post",paper:"Stars on your handout",kw:"stars badge progress thank"},
  {id:"agency",sec:"grow",s:5,ic:"compass",t:"My Agency Moments",d:"Past, present and future teaching choices.",how:"Choose past, present or future. Finish the sentence. Save it.",dig:"Weekly Journal (Critical Incident)",paper:"Agency card",kw:"agency past present future choice iterational projective"},
- {id:"turns",sec:"grow",s:10,ic:"flag",t:"Turn Board + Ready for Mini-Teach?",d:"Your turn and a quick check.",how:"Find your turn. Tick the five ready checks.",dig:"Teams post",paper:"Printed board",pv:["Who teaches next","Ready? objective · tools · Plan B · timer · smile"],kw:"mini-teach turn"},
+ {id:"turns",sec:"grow",s:11,ic:"flag",t:"Turn Board + Ready for Mini-Teach?",d:"Your turn and a quick check.",how:"Find your turn. Tick the five ready checks.",dig:"Teams post",paper:"Printed board",pv:["Who teaches next","Ready? objective · tools · Plan B · timer · smile"],kw:"mini-teach turn"},
  {id:"peer",sec:"grow",s:10,ic:"star",t:"Peer Check",d:"Rate a classmate: 7 points, her best point, one tip.",how:"Choose her name. Tap ✓ ~ ✗ for each point. Choose her best point and one tip. Send.",dig:"This app",paper:"Handout 3 (backup)",pv:["✓ yes · ~ partly · ✗ not yet","⭐ best point · 💡 one tip"],kw:"peer check feedback stars tip"},
  {id:"record",sec:"grow",s:10,ic:"check",t:"My Feedback Record",d:"My group’s feedback, Ms. Zainab’s feedback, my choice, and my goal for Microteaching 2.",how:"Read your feedback. Write your choice and your one goal. Send.",dig:"This app",paper:"Handout 4 (backup)",pv:["⭐ best points · 💡 tips","🎯 my goal for Microteaching 2"],kw:"feedback record goal Microteaching 2"},
- {id:"mycard",sec:"grow",s:10,ic:"idcard",t:"My Card",d:"I tried / I changed / Next time.",how:"Write three short lines after your turn.",dig:"Teams post",paper:"My Card",pv:["I tried ___.","I changed ___.","Next time I will ___."],kw:"reflection"},
+ {id:"mycard",sec:"grow",s:11,ic:"idcard",t:"My Card",d:"I tried / I changed / Next time.",how:"Write three short lines after your turn.",dig:"Teams post",paper:"My Card",pv:["I tried ___.","I changed ___.","Next time I will ___."],kw:"reflection"},
  {id:"idea",sec:"grow",s:18,ic:"wrench",t:"My Tool Idea",d:"Design a tool for your future class.",how:"Name your tool. Say what it does for students.",dig:"Padlet",paper:"Idea card",pv:["My tool's name","What it does for my students","Which SAMR level it reaches"],kw:"design agency future"}
 ];
 const SECS = {
@@ -779,6 +780,69 @@ const AGX = {
   F:"Next year my class will make one shared poster for the school wall."}
 };
 const agx = () => AGX[current()]||null;
+
+/* My Agency Moments: options for each session (h = what happened, c = my choice; w = why). I = before (past), P = today (present), F = next time (future). */
+const AGO = {
+ 5:{I:{h:["In Session 4 I saw many useful links on Our PLN","Before, my objectives were too general","In Session 3 my group helped me in Teams"],c:["used one link from Our PLN for my objective","wrote my objective with a clear verb","asked my group to check my ABCD objective"]},
+    P:{h:["My verb was not clear","My objective had no degree","My objective was too long"],c:["chose a verb I can see, like name or match","added “4 out of 5 correct”","made my objective shorter"]},
+    F:{h:["Today I learned the ABCD model","Today my objective was hard to check","Today I saw a clear model objective"],c:["write an ABCD objective for every lesson","say my objective to students at the start","check my objective at the end of the lesson"]},
+    w:["I can see if students learned","students need to know the goal","a clear goal makes the lesson easy"]},
+ 6:{I:{h:["In Session 5 I wrote a clear objective","In Session 4 I found Pixabay on Our PLN","Before, my lessons started without a warm-up"],c:["linked my warm-up to my objective","used a Pixabay picture for my warm-up","started with a two-minute warm-up"]},
+    P:{h:["My warm-up took too long","My picture was not clear","Only two students answered"],c:["used the timer and stopped at two minutes","chose a clearer picture","asked everyone to write in the Slido cloud"]},
+    F:{h:["Today the Slido cloud woke everyone up","Today I learned the four warm-up ingredients","Today my warm-up was too long"],c:["start every lesson with a short picture warm-up","use a timer for my warm-up","raise my warm-up one SAMR level"]},
+    w:["a warm-up wakes up what students know","every student must take part","students start the lesson ready"]},
+ 7:{I:{h:["In Session 6 I used a picture in my warm-up","Before, I said new words only once","In Session 6 the timer helped me"],c:["put a clear picture on my word slide","said my new word two times","kept my word turn short"]},
+    P:{h:["Students did not understand my word","My model sentence was long","I was not sure how to say my word"],c:["showed a picture and acted it out","used a short model sentence","listened to it in Cambridge Dictionary first"]},
+    F:{h:["Today I learned Show, Say, Use, Check","Today a picture made the meaning clear","Today my check question helped me"],c:["show, say, use and check every new word","check the sound of my words before class","ask one check question after each word"]},
+    w:["students must see and hear the meaning","students need to say the word correctly","I need to know students understood"]},
+ 8:{I:{h:["In Session 7 my slide did not open quickly","Before, I had no backup for my slides","In Session 7 the picture helped my students"],c:["brought my printed slide card","prepared a paper backup","kept a printed picture of my word"]},
+    P:{h:["The projector stopped","The internet stopped","The app game did not open"],c:["used my printed cards","played the game on paper","asked the questions aloud"]},
+    F:{h:["Today the Failure Drill showed me what can fail","Today my Plan B saved my turn","Today I learned the Plan B Box idea"],c:["prepare one Plan B for every lesson","keep a Plan B Box in my class","print my slides as handouts"]},
+    w:["the lesson must go on","students must keep learning","a calm teacher helps the class"]},
+ 9:{I:{h:["In Session 8 my Plan B helped me","Before, my instructions were long","In Session 8 the game took a long time to start"],c:["kept a paper game ready","gave short instructions","said my game number two times"]},
+    P:{h:["Students did not understand my instruction","The class was noisy before the game","My team did not know their turn"],c:["said it again in eight words or fewer","used my three move lines","called the team and the number"]},
+    F:{h:["Today I learned the clear instruction recipe","Today ICQs helped me check","Today the smooth move saved time"],c:["give one step at a time","ask two check questions after every instruction","use my three move lines before every game"]},
+    w:["students must know what to do","a calm move saves time","short words are easy to follow"]},
+ 10:{I:{h:["In Session 8 my screen stopped","In Session 9 I practised my move lines","In Session 5 I wrote my objective"],c:["brought my printed word cards","used my three move lines","said my objective at the start"]},
+    P:{h:["My timekeeper said ‘Five minutes left’","My game link did not open","A student did not understand a word"],c:["skipped one example and moved to my game","used my Plan B card","showed the picture again and acted it out"]},
+    F:{h:["Today my Peer Check gave me a tip","Today my opening took too long","Today my game worked well"],c:["say my objective slowly at the start","watch the time in each part","use a game to check every new word"]},
+    w:["every student needs to play and get feedback","the lesson must stay on time","students need to know the goal"]},
+ 11:{I:{h:["In Session 10 my Peer Check tip was about time","Before, one student did all the group work","In Session 10 my group helped me"],c:["used the timer for the group task","gave each student a role","asked my group to check our work"]},
+    P:{h:["Two students did not share the tablet","One group finished early","Our group product had mistakes"],c:["gave each one a role: reader and writer","gave them an extra task","asked the checker to read it again"]},
+    F:{h:["Today the group roles helped us","Today our shared product was good","Today one student did not take part"],c:["give a role to every student","make one shared product with my class","check that every student writes one part"]},
+    w:["everyone must work together","every student must take part","checking makes the product better"]},
+ 12:{I:{h:["In Session 11 the group work took long","Before, my lessons ended suddenly","In Session 11 the roles helped my group"],c:["planned five minutes for the closing","ended my lesson with an exit ticket","asked one student to sum up"]},
+    P:{h:["The bell was near","Students forgot the main idea","My exit ticket was too long"],c:["asked one quick closing question","said the main idea with the class","made it one short question"]},
+    F:{h:["Today the exit ticket showed what students learned","Today my closing was rushed","Today I learned a closing routine"],c:["end every lesson with an exit ticket","keep five minutes for the closing","use a closing routine every lesson"]},
+    w:["I need to know what students learned","students must remember the main idea","a calm ending helps students"]},
+ 13:{I:{h:["In Session 12 the exit ticket showed mistakes","Before, I gave feedback only at the end","In Session 12 my closing question helped me"],c:["checked answers during the lesson","gave feedback after each task","used a quick check in the middle"]},
+    P:{h:["Many students chose the wrong answer","One student was quiet","The quick check showed a hard word"],c:["explained it again with an example","asked her an easy question first","taught the hard word again"]},
+    F:{h:["Today the quick check showed me who needs help","Today my feedback was clear","Today I learned feedback starters"],c:["check learning during every lesson","use a feedback starter for each answer","follow up with students who need help"]},
+    w:["I can help students in time","students need to know how to improve","no student should be left behind"]},
+ 14:{I:{h:["In Session 10 my goal was about time","In Session 13 I practised quick checks","In Session 11 the roles helped my group"],c:["worked on my Microteaching goal","added a quick check to my lesson","gave roles in my group task"]},
+    P:{h:["My timekeeper said ‘Five minutes left’","My tool did not open","Students gave wrong answers"],c:["moved to my closing on time","used my Plan B","gave feedback with an example"]},
+    F:{h:["Today my Peer Check gave me a new tip","Today my quick check worked well","Today I reached my goal"],c:["choose a new goal for my teaching","use quick checks in every lesson","try a higher SAMR level"]},
+    w:["I want to keep growing as a teacher","students learn better this way","the lesson must go as planned"]},
+ 15:{I:{h:["In Session 14 my task was at Augmentation","Before, students only answered on paper","In Session 14 my Peer Check tip helped me"],c:["planned a task students could not do without technology","asked students to make something new","chose a tool for a real audience"]},
+    P:{h:["My task was too hard","Students did not know how to start","The tool took a long time"],c:["made the task smaller","showed a model first","gave a paper option"]},
+    F:{h:["Today I saw a Redefinition task","Today my task idea was new","Today the SAMR ladder helped me"],c:["plan one Redefinition task in my unit","share students’ work with a real audience","check my task with the SAMR ladder"]},
+    w:["students should create something new","learning should connect to real life","students are proud of real work"]},
+ 16:{I:{h:["In Session 15 I planned a Redefinition task","In Session 5 I wrote ABCD objectives","In Session 8 I prepared a Plan B"],c:["added my task to my lesson plan","wrote my objective with ABCD","added a Plan B to my plan"]},
+    P:{h:["My plan had too many activities","My tool did not match my objective","My timing was not clear"],c:["took out one activity","changed the tool","wrote minutes for each part"]},
+    F:{h:["Today I planned a full lesson","Today my plan matched my objective","Today I used the Lesson Plan Builder"],c:["plan every lesson with the objective first","choose tools that match my objective","use the Lesson Plan Builder for my plans"]},
+    w:["each part must serve the goal","a clear plan makes a clear lesson","I want to be ready for my class"]},
+ 17:{I:{h:["In Session 16 I planned my full lesson","In Session 14 I chose a new goal","In Session 8 I learned to use a Plan B"],c:["taught my lesson from my plan","worked on my goal","kept my Plan B ready"]},
+    P:{h:["My time was running out","A student did not understand","My tool did not open"],c:["moved to my closing","gave another example","used my Plan B"]},
+    F:{h:["Today I taught a full lesson","Today my peers praised my clear talk","Today my timing was better"],c:["keep improving my timing","try one new tool each month","ask a colleague to watch my lesson"]},
+    w:["I want to grow as a teacher","students learn more this way","good timing makes a good lesson"]},
+ 18:{I:{h:["In Session 17 I taught a full lesson","In this program I built my PLN","In Session 10 I got my first Peer Check"],c:["wrote my plan for next year","chose my favourite tools","named my main strength"]},
+    P:{h:["I looked at my Growth Path","I read my journals","I talked with my group"],c:["chose my next goal","picked one tool to keep","shared one idea with my group"]},
+    F:{h:["Today I made my PLN plan","Today I thought about my field training","Today I saw how much I learned"],c:["keep my PLN growing","use technology in my field training","join one teachers’ group online"]},
+    w:["I want to keep learning","I want to be a better teacher","my students deserve my best"]}
+};
+const ago = () => AGO[current()]||AGO[Math.min(18,Math.max(5,current()))];
+const AG_SENT = {I:(h,c,w)=>`${h}, so today I ${c} because ${w}.`, P:(h,c,w)=>`${h}, so I ${c} because ${w}.`, F:(h,c,w)=>`${h}, so next time I will ${c} because ${w}.`};
+const AG_LAB = {I:["1 · What happened before?","2 · What did I do today?"],P:["1 · What happened today?","2 · What did I choose?"],F:["1 · What did I notice today?","2 · What will I do next time?"]};
 const THANKS = ["for helping me with Teams","for a great PLN post","for your kind feedback","for sharing a useful link","for helping me in Mini-Teach"];
 const PROBLEMS = ["A button does not work","A link does not open","My ticks are not saved","The text is too small","Something is not clear"];
 
@@ -1273,7 +1337,7 @@ function home(){
     <div class="week"><span class="label">This week · Session ${n}</span><h2>${esc(SESSIONS[n])}</h2>
       ${nd?`<span class="when2">${ic("calendar","sm")}Next session: ${esc(niceDate(nd))}</span>`:""}
       ${n>=5?`<p class="small">${esc(exFor(n).l)}</p>`:""}</div>
-    <button class="hcard" style="--c:#d94f00;color:var(--ink);text-align:left;font:inherit" data-go="today"><span class="hico">${ic("sun")}</span><span class="txt"><span class="label">1 · Today in class</span><b>Everything for Session ${n}, in order</b><span class="small muted">${games.length?esc(games.filter(g=>!g.optional).map(g=>g.title).join(" · "))+" · ":""}Agency Moment · Journal Helper · Our PLN · Before You Leave</span></span>${ic("right","sm")}</button>
+    <button class="hcard" style="--c:#d94f00;color:var(--ink);text-align:left;font:inherit" data-go="today"><span class="hico">${ic("sun")}</span><span class="txt"><span class="label">1 · Today in class</span><b>Everything for Session ${n}, in order</b><span class="small muted">Step 1 to Step 5, in the same order as the session</span></span>${ic("right","sm")}</button>
     ${games.length?`<div class="list">${games.map((g,i)=>`<button class="item newc" style="--nc:${newCol(i)}" data-go="game:${n}:${i}"><span class="ico">${ic(g.type==="cards"?"cards":"play")}</span><span class="txt"><b>${esc(g.title)}</b><span class="small muted">${esc(g.step)}${g.optional?" · Optional":""}</span></span><span class="pill new">${ic("star","sm")}NEW</span></button>`).join("")}</div>`:""}
     <button class="hcard" style="--c:#a020c8;color:var(--ink);text-align:left;font:inherit" data-go="tool:tasks"><span class="hico">${ic("tasks")}</span><span class="txt"><span class="label">2 · My Tasks</span><b>${m.n?`${esc(m.n)}: ${done} of ${list.length} tasks done${done===list.length?" ⭐":""}`:"Choose your name and tick your tasks"}</b><span class="bar" aria-hidden="true" style="margin-top:4px"><span style="width:${list.length?Math.round(100*done/list.length):0}%"></span></span></span>${ic("right","sm")}</button>
     ${current()>=10?peerCard()+recCard():""}${rev1Card()}
@@ -1428,25 +1492,53 @@ function wireStart(){
   $("#tNext").onclick=()=>{if(k>=4){store.set("toured",true);store.set("tourStep",0);store.set("fromTour",false);toast("You are ready!");render("home")}else{store.set("tourStep",k+1);render("start")}};
 }
 
+
+/* Today in class: the real order of each session (from the taught plans and slides). Add the list for each new session when it is built. */
+const TT_=["5","Three Takeaways","tt"], AG_=["5","My Agency Moment","tool:agency"], WK_=["5","Weekly Journal","wk"], MO_=["5","Monthly Journal","mo"], PC_=["5","Our PLN: comment on one classmate’s post","pln"], BY_=["5","Before You Leave: tick My Tasks","tool:tasks"];
+const TODAY_STEPS = {
+ 6:[["1","Welcome: PLN Spotlight and the Slido word cloud"],["2","Handout 2: The Warm-Up Recipe"],["2","Game: Match It! The Warm-Up Recipe","game:6:0"],["2","Handout 2: Which Level? (SAMR)"],["3","Handout 3: My Warm-Up Card (reply in Teams)"],["3","Warm-Up Bank: more ideas (optional)","tool:warm"],["4","Mini-Teach: my warm-up on time","tool:timer"],TT_,AG_,WK_,["5","Our PLN: add one idea now","pln"],BY_,["home","Word cards: Places in Our Community (optional)","game:6:1"]],
+ 7:[["1","Welcome: PLN Spotlight"],["2","Handout 2: The Presentation Recipe"],["2","Game: Why Does It Help?","game:7:0"],["3","My word slide (reply in Teams)"],["4","Mini-Teach: present my word"],TT_,AG_,WK_,PC_,BY_,["home","Word cards: Heart and Blood (optional)","game:7:1"]],
+ 8:[["1","Welcome: PLN Spotlight"],["2","Handout 2: What Can Fail? (Part 1)"],["2","Game: Failure and Backup","game:8:0"],["3","Handout 3: My Plan B Card (reply in Teams)"],["4","Mini-Teach: Failure Drill (Handout 2, Part 2)"],TT_,AG_,WK_,MO_,PC_,BY_,["home","Word cards: The Nile River (optional)","game:8:1"]],
+ 9:[["1","Welcome: PLN Spotlight"],["2","Handout 2: Fix the Teacher Talk"],["2","Game: The Recipe","game:9:0"],["3","My Transition Card"],["4","Mini-Teach: word, then game (Baamboozle)"],["4","Handout 4: Peer Check"],TT_,AG_,WK_,PC_,["5","Handout 7: My Lesson Opening Kit (for Session 10)"],BY_,["home","Word cards: The Giving Tree (optional)","game:9:1"]],
+ 10:[["1","Welcome and Handout 2: Group Run Card"],["2","Game: My 15 Minutes","game:10:0"],["2","Final check of my Lesson Opening Kit (in groups)"],["3","Rounds 1 and 2: teach, then Peer Check","tool:peer"],["4","Rounds 3 and 4, then Peer Check","tool:peer"],["4","My Feedback Record: my one goal","tool:record"],TT_,AG_,WK_,PC_,BY_]
+};
+function todaySteps(n){
+  if(TODAY_STEPS[n]) return TODAY_STEPS[n];
+  const g=(GAMES[n]||[]).map((x,i)=>[x.optional?"home":(x.step||"").replace("Step ","")||"2",(x.optional?"Word cards: ":"Game: ")+x.title+(x.optional?" (optional)":""),"game:"+n+":"+i]);
+  return g.concat([TT_,AG_,WK_].concat(JMON.includes(n)?[MO_]:[]).concat([PC_,BY_]));
+}
+function todayList(n){
+  const lk={tt:"Three Takeaways",wk:"Weekly Journal",mo:"Monthly Journal",pln:"Our PLN (Padlet)"};
+  let last="";
+  return todaySteps(n).map(x=>{
+    const head=x[0]!==last?`<span class="label" style="margin-top:8px">${x[0]==="home"?"At home":"Step "+x[0]}</span>`:""; last=x[0];
+    const col=x[0]==="home"?"var(--muted)":["","var(--plan)","var(--teach)","var(--check)","var(--grow)","var(--learn)"][+x[0]]||"var(--plan)";
+    const ico=`<span class="ico" style="background:${col};color:var(--onTile)">${ic(x[2]&&x[2].startsWith("game")?"play":x[2]==="pln"?"padlet":lk[x[2]]?"form":x[2]?"right":"teach")}</span>`;
+    let row;
+    if(!x[2]) row=`<div class="item">${ico}<span class="txt"><b>${esc(x[1])}</b></span></div>`;
+    else if(lk[x[2]]) row=`<a class="item" href="${esc(L(lk[x[2]]))}" target="_blank" rel="noopener">${ico}<span class="txt"><b>${esc(x[1])}</b></span>${ic("ext","sm")}</a>`;
+    else row=`<button class="item" data-go="${x[2]}">${ico}<span class="txt"><b>${esc(x[1])}</b></span>${ic("right","sm")}</button>`;
+    return head+`<div class="list">${row}</div>`;
+  }).join("");
+}
 /* ---------- Today in class ---------- */
 function today(arg){
   const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=TOOLS.filter(t=>t.s===n);
   if(arg && !isOpenS(n)) return `${topbar()}${backBtn()}<div class="panel"><div class="jcard" style="--c:${PHASES[PHASE(n)].c}"><span class="jico">${ic(PHASE_IC[PHASE(n)])}</span><span class="jtx"><span class="jph">Phase ${PHASE(n)} · ${esc(PHASES[PHASE(n)].n)}</span><h1 style="margin:0">Session ${n}: ${esc(SESSIONS[n])}</h1><span class="muted">${ic("lock","sm")} This session opens later${sessDate(n)?" ("+esc(niceDate(sessDate(n)))+")":""}.</span></span></div></div>`;
   const lc=CARDS.filter(c=>c.s===n);
-  const quick=[["Activities & Questions","Post answers and questions"],["Our PLN (Padlet)","Our class network board"],["Three Takeaways","At the end of the session"]];
+  const quick=n>=6?[["Activities & Questions","Post answers and questions"]]:[["Activities & Questions","Post answers and questions"],["Our PLN (Padlet)","Our class network board"],["Three Takeaways","At the end of the session"]];
   return `${topbar()}${backBtn()}<div class="stack"><div class="panel">
    <div class="head"><span class="hico" style="background:var(--accent);color:#1b1b1b">${ic("sun")}</span><div><span class="label">${isNow?"Today in class · ":""}Session ${n} · Phase ${PHASE(n)}</span><h1>${esc(SESSIONS[n])}</h1></div></div>
    ${lc.length?`<span class="label">LEARN: Session ${n}</span><div class="list">${lc.map(c=>`<button class="item" data-go="card:${c.id}"><span class="ico" style="background:${PHASES[PHASE(c.s)].c}">${ic(c.ic)}</span><span class="txt"><b>${c.t}</b></span></button>`).join("")}</div>`:""}
    ${n>=5?`<p class="muted">${esc(ex.l)}</p>`:""}
    ${n===5?`<div class="tip"><b>Today:</b> a three-minute app tour. <button class="btn alt" data-go="start">${ic("play","sm")}Start here</button></div>`:""}
    ${qodCard(n)}
-   ${n>=6?`<span class="label">In class today: in this order</span><div class="list">${[["tool:agency","compass","My Agency Moment","Save one choice you made today","var(--grow)"],["tool:journal","journal","Journal Helper","Three Takeaways and Weekly Journal"+(JMON.includes(n)?" + Monthly":""),"var(--learn)"],["pln","padlet","Our PLN",n>=7?"Comment on one classmate’s post":"Add one idea or tool in your section","var(--teach)"],["tool:tasks","tasks","Before You Leave","Tick your tasks in My Tasks","var(--check)"]].map(x=>x[0]==="pln"?`<a class="item" href="${esc(L("Our PLN (Padlet)"))}" target="_blank" rel="noopener"><span class="ico" style="background:${x[4]};color:var(--onTile)">${ic(x[1])}</span><span class="txt"><b>${x[2]}</b><span class="small muted">${x[3]}</span></span>${ic("ext","sm")}</a>`:`<button class="item" data-go="${x[0]}"><span class="ico" style="background:${x[4]};color:var(--onTile)">${ic(x[1])}</span><span class="txt"><b>${x[2]}</b><span class="small muted">${x[3]}</span></span>${ic("right","sm")}</button>`).join("")}</div>`:""}
-   ${(GAMES[n]||[]).length?`<span class="label">Games today</span><div class="list">${GAMES[n].map((g,i)=>`<button class="item newc" style="--nc:${newCol(i)}" data-go="game:${n}:${i}"><span class="ico">${ic(g.type==="cards"?"cards":"play")}</span><span class="txt"><b>${esc(gameName(n,g))}</b><span class="small muted">${esc(g.how)}${g.optional?" · Optional":""}</span></span>${ic("right","sm")}</button>`).join("")}</div>`:""}
+   ${n>=6?`<span class="label">In class today: in this order</span>${todayList(n)}`:""}
    <span class="label">New in the app today</span>
    <div class="list">${newTools.length?newTools.map(toolItem).join(""):`<p class="muted small">No new tool today. Use the tools you already have.</p>`}</div>
   </div>
-  <div class="panel"><span class="label">In class</span><div class="list">${quick.map(q=>{const u=L(q[0]),l=LINKS.find(x=>x.t===q[0]);return `<a class="item" href="${esc(u)}" target="_blank" rel="noopener"><span class="ico" style="background:var(--ink);color:var(--bg)">${ic(l.ic)}</span><span class="txt"><b>${q[0]}</b><span class="small muted">${q[1]}</span></span>${ic("ext","sm")}</a>`}).join("")}</div>
-  <button class="btn" data-go="tool:tasks">${ic("tasks","sm")}My Tasks</button></div></div>`;
+  <div class="panel"><span class="label">In class, any time</span><div class="list">${quick.map(q=>{const u=L(q[0]),l=LINKS.find(x=>x.t===q[0]);return `<a class="item" href="${esc(u)}" target="_blank" rel="noopener"><span class="ico" style="background:var(--ink);color:var(--bg)">${ic(l.ic)}</span><span class="txt"><b>${q[0]}</b><span class="small muted">${q[1]}</span></span>${ic("ext","sm")}</a>`}).join("")}</div>
+  ${n>=6?"":`<button class="btn" data-go="tool:tasks">${ic("tasks","sm")}My Tasks</button>`}</div></div>`;
 }
 
 /* ---------- ABCD Builder ---------- */
@@ -1476,8 +1568,7 @@ function abcd(){
    ${pick("aA","abcd_A",AUD,`${ic("person","sm")} A · Audience (who?)`,"cA","Model: <i>Grade 4 students</i>")}
    ${pick("aB","abcd_B",vb,`${ic("chat","sm")} B · Behaviour (a verb you can see or hear)`,"cB","Model: <i>name</i>. Students say the names, so you can hear it.")}
    </div>
-   <div class="field"><label for="aX">${ic("book","sm")} What will students learn? (the lesson topic)</label><input id="aX" value="" placeholder="food words" autocomplete="off">
-    <span class="model">${ic("bulb","sm")}<span>Look at the lesson title in the book. Write the topic only, with no numbers. Examples: food words · family members · 'can' for ability · the past simple.</span></span></div>
+   ${pick("aX","abcd_X",[...new Set(Object.values(EX).map(e=>e.X))],`${ic("book","sm")} What will students learn? (the lesson topic)`,"","Your own lesson? Choose <i>Other</i> and write the topic only, with no numbers.","Choose…")}
    <div class="two">
    ${pick("aC","abcd_C",CONDS,`${ic("cards","sm")} C · Condition (how? with what?)`,"cC","Model: <i>using picture cards</i>")}
    ${pick("aD","abcd_D",DEGS,`${ic("target","sm")} D · Degree (how well?)`,"cD","Model: <i>with at least 4 out of 5 correct</i>. Numbers go here.")}
@@ -1504,7 +1595,7 @@ let ABCD_STATE=null;
 function wireAbcd(){
   const ids=["aA","aB","aC","aD"];
   const f=()=>{
-    const A=val("aA"),B=val("aB"),X=$("#aX").value.trim(),C=val("aC"),D=val("aD");
+    const A=val("aA"),B=val("aB"),X=val("aX"),C=val("aC"),D=val("aD");
     $("#aOut").innerHTML=`<span class="cA">${esc(A||"___")}</span> will <span class="cB">${esc(B||"___")}</span> ${esc(X||"___")} <span class="cC">${esc(C||"___")}</span> <span class="cD">${esc(D||"___")}</span>.`;
     const L=[], bad={};
     L.push(A?[true,isOther("aA")?`A: “${esc(A)}”. Keep it to students in Grades 4–6.`:`A: ${esc(A)}.`]:[false,"A: write who the students are."]); if(!A) bad.A=1;
@@ -1523,11 +1614,11 @@ function wireAbcd(){
     ABCD_STATE={A,B,X,C,D,bad,allOk}; if(allOk) store.set("lastObj",`${A} will ${B} ${X} ${C} ${D}.`);
     return `${A} will ${B} ${X} ${C} ${D}.`;
   };
-  ids.forEach(i=>wirePick(i,f)); $("#aX").addEventListener("input",f);
-  const fill=e=>{setPick("aA",e.A);setPick("aB",e.B);$("#aX").value=e.X;setPick("aC",e.C);setPick("aD",e.D);f()};
+  ids.forEach(i=>wirePick(i,f)); wirePick("aX",f);
+  const fill=e=>{setPick("aA",e.A);setPick("aB",e.B);setPick("aX",e.X);setPick("aC",e.C);setPick("aD",e.D);f()};
   $("#aEx").onclick=()=>{fill(GEN_EX);toast("Example filled. Now change it for your lesson.")};
   $("#aEx2").onclick=()=>{fill(exFor(current()));toast("Session example filled. Change it for your lesson.")};
-  $("#aClr").onclick=()=>{ids.forEach(i=>setPick(i,$("#"+i).options[0].value));$("#aX").value="";f()};
+  $("#aClr").onclick=()=>{ids.forEach(i=>setPick(i,$("#"+i).options[0].value));setPick("aX","");f()};
   $("#aCopy").onclick=()=>{copy(f());logUse("abcd","copy")};
   wireAI("aAI",()=>AIP(AITRY[5].task,f()),()=>{
     f(); const s=ABCD_STATE, part=["A","B","X","C","D"].find(k=>s.bad[k]);
@@ -1647,7 +1738,7 @@ function redef(){
    <div class="row noprint"><button class="btn" id="rEx">${ic("bulb","sm")}Example</button><button class="btn alt" id="rClr">${ic("refresh","sm")}Start again</button></div>
    <div class="two">
     ${pick("r1","redef_idea",REDEF.map(x=>x.v),`${ic("wrench","sm")} 1 · Students make…`,"","Model: <i>a talking book (pictures + students' voices)</i>","Choose…")}
-    <div class="field"><label for="rX">${ic("book","sm")} 2 · About… (the lesson topic)</label><input id="rX" placeholder="an Egyptian village" autocomplete="off"><span class="model">${ic("bulb","sm")}<span>Model: <i>an Egyptian village</i> (Grade 5, Unit 4).</span></span></div>
+    ${pick("rX","redef_x",["an Egyptian village","healthy habits","life in a new city","metals and minerals","The Talking Earth","the Nile River"],`${ic("book","sm")} 2 · About… (the lesson topic)`,"","Your own lesson? Choose <i>Other</i> and write the topic.","Choose…")}
     <div class="stack" style="gap:6px">${pick("r2","redef_aud",RAUD.map(x=>x.v),`${ic("eye","sm")} 3 · Who will see or hear it?`,"","Model: <i>families</i>","Choose…")}<div id="ryn"></div></div>
     ${pick("r3","redef_pb",REDEF.map(x=>x.pb),`${ic("buoy","sm")} 4 · Plan B (no internet)`,"","Model: <i>a paper book that students read aloud to the class</i>","Choose…")}
    </div>
@@ -1660,7 +1751,7 @@ function redef(){
    <span class="label">No internet?</span>${altsBox(t)}
   </div>`;
 }
-function redefState(){const i=val("r1"),x=$("#rX").value.trim(),a=val("r2"),p=val("r3");const fa=RAUD.find(z=>z.v===a);const out=fa?fa.out:(a?redefYN:null);return {i,x,a,p,out}}
+function redefState(){const i=val("r1"),x=val("rX"),a=val("r2"),p=val("r3");const fa=RAUD.find(z=>z.v===a);const out=fa?fa.out:(a?redefYN:null);return {i,x,a,p,out}}
 function drawRedef(){
   const s=redefState();
   $("#ryn").innerHTML=isOther("r2")&&s.a?`<div class="qcard"><b class="small">Is it outside our class?</b><div class="yn"><button data-ryn="1" class="${redefYN===true?"on":""}">Yes</button><button data-ryn="0" class="${redefYN===false?"on":""}">No</button></div></div>`:"";
@@ -1677,8 +1768,8 @@ function drawRedef(){
 const redefText=()=>{const s=redefState();return `My Redefinition idea: Students make ${s.i} about ${s.x} and share it with ${s.a}. Plan B: ${s.p}.`};
 function wireRedef(){
   wirePrac("rPr",RPR,k=>({M:"Modification",R:"Redefinition"})[k]);
-  ["r1","r2","r3"].forEach(i=>wirePick(i,()=>{if(i==="r2"&&!isOther("r2"))redefYN=null;drawRedef()})); $("#rX").addEventListener("input",drawRedef);
-  const fill=(a,b,c,d)=>{redefYN=null;setPick("r1",a);$("#rX").value=b;setPick("r2",c);setPick("r3",d);drawRedef()};
+  ["r1","r2","r3"].forEach(i=>wirePick(i,()=>{if(i==="r2"&&!isOther("r2"))redefYN=null;drawRedef()})); wirePick("rX",drawRedef);
+  const fill=(a,b,c,d)=>{redefYN=null;setPick("r1",a);setPick("rX",b);setPick("r2",c);setPick("r3",d);drawRedef()};
   $("#rEx").onclick=()=>{fill(REDEF[0].v,"an Egyptian village","families",REDEF[0].pb);toast("Example filled. Now change it for your lesson.")};
   $("#rClr").onclick=()=>fill("","","","");
   $("#rCopy").onclick=()=>{copy(redefText());logUse("redef","copy")};
@@ -1853,56 +1944,35 @@ function wireGrowth(){
 let AG_DIM="P";
 const AGPR=[{t:"I use songs because my teacher used songs with us.",a:"I",why:"You use what you lived before.",h:"Is it about before, now or later?"},{t:"The video did not open, so I told the story with pictures.",a:"P",why:"You chose what to do in the moment.",h:"Did it happen during the lesson?"},{t:"Next year I will make a class Padlet for families.",a:"F",why:"You plan the teacher you want to be.",h:"Look at the word “will”."}];
 function agencyScreen(){
-  const list=store.get("agency",[]), x=agx(), a=Object.assign({},AGF[AG_DIM],x?{ex:x[AG_DIM]}:{}), ai={tool:"Gemini",alt:"Copilot"}, cur=current(), now=list.filter(m=>m.s===cur), old=list.filter(m=>m.s!==cur);
+  const list=store.get("agency",[]), o=ago(), d=o[AG_DIM], cur=current(), now=list.filter(m=>m.s===cur), old=list.filter(m=>m.s!==cur), lb=AG_LAB[AG_DIM];
   const mrow=m=>`<div class="moment"><span class="pill" style="background:${AGF[m.d].c};color:var(--onTile)">${AGD[m.d][1]}</span><div class="stack" style="gap:2px"><span>${esc(m.t)}</span><span class="small muted">Session ${m.s} · ${esc(m.dt)}</span></div></div>`;
+  const tabName={I:"Before (past)",P:"Today (present)",F:"Next time (future)"};
   return `${topbar()}${backBtn("sec:grow","GROW")}<div class="panel" id="agp">${secHead("grow","My Agency Moments","GROW")}
-   ${indStrip("agency")}
-   ${guide(["Choose past, present or future","Finish the sentence","Save it (and use it in your Weekly Journal)"])}
-   <div class="tabs" role="tablist">${Object.entries(AGD).map(([k,v])=>`<button role="tab" aria-selected="${k===AG_DIM}" class="${k===AG_DIM?"on":""}" style="--c:${AGF[k].c}" data-dim="${k}">${ic(AGF[k].ic,"sm")}${v[1][0].toUpperCase()+v[1].slice(1)} · ${v[0]}</button>`).join("")}</div>
-   ${x?`<p class="small muted">Example for Session ${cur} (only an example: write YOUR own moment from today).</p>`+solved(x.solved[0],[["compass",x.solved[1]],["info",x.solved[2]],["buoy",x.solved[3]],["check",x.solved[4]]]):solved("“The internet stopped, so I used my picture cards and the game went on.”",[["compass","Present (practical-evaluative): a choice now."],["info","What happened: the internet stopped."],["buoy","My choice: picture cards."],["check","Why: so the game went on."]])}
-   ${prac("agPr","Practise: past, present or future?",AGPR,[["I","Past","var(--plan)"],["P","Present","var(--teach)"],["F","Future","var(--grow)"]])}
-   <div class="qcard"><b>${esc(a.q)}</b><div class="exbox"><span class="exl">${ic("bulb","sm")} Example</span><p>“${esc(a.ex)}”</p></div></div>
-   ${pick("agS","agency_st",a.st,"Start with…","","Model: <i>"+esc(a.st[0])+"</i>","Choose a start…")}
-   <div class="field"><label for="agT">Finish your sentence</label><textarea id="agT" placeholder="${esc(a.ex)}"></textarea><span class="model">${ic("bulb","sm")}<span>One or two short sentences. Say what you did or will do, and why.</span></span></div>
-   <span class="label">My moment</span><div class="out" id="agOut"></div><div id="agChk"></div>
-   <div class="row noprint"><button class="btn" id="agSave">${ic("done","sm")}Save my moment</button><button class="btn alt" id="agCopy">${ic("copy","sm")}Copy for my Weekly Journal</button>${listenBtn("agOut")}${printBtn()}</div>
-   ${aiBox("agAI",ai.tool,ai.alt)}
-   <div class="real">${ic("teach","sm")}<span><b>In a real school:</b> after each lesson, write one line: what did I choose, and why? This is your agency.</span></div>
-   <span class="label">Today: Session ${cur} (${now.length})</span>
-   <div class="list">${now.length?now.slice().reverse().map(mrow).join(""):`<p class="small muted">No moment for Session ${cur} yet. Write one above and tap Save.</p>`}</div>
+   <p class="small">Choose one teaching choice from Session ${cur}. Pick three parts; the app writes your sentence.</p>
+   <div class="tabs" role="tablist">${["I","P","F"].map(k=>`<button role="tab" aria-selected="${k===AG_DIM}" class="${k===AG_DIM?"on":""}" style="--c:${AGF[k].c}" data-dim="${k}">${ic(AGF[k].ic,"sm")}${tabName[k]}</button>`).join("")}</div>
+   ${pick("agH","agency_h_"+AG_DIM,d.h,L2("info",lb[0]),"","","Choose…")}
+   ${pick("agC","agency_c_"+AG_DIM,d.c,L2("buoy",lb[1]),"","","Choose…")}
+   ${pick("agW","agency_w",o.w,L2("check","3 · Why?"),"","","Choose…")}
+   <span class="label">My moment</span><div class="out" id="agOut"></div>
+   <div class="row noprint"><button class="btn" id="agSave">${ic("done","sm")}Save my moment</button><button class="btn alt" id="agCopy">${ic("copy","sm")}Copy for my Weekly Journal</button></div>
+   <span class="label">Session ${cur} (${now.length})</span>
+   <div class="list">${now.length?now.slice().reverse().map(mrow).join(""):`<p class="small muted">No moment for Session ${cur} yet.</p>`}</div>
    ${old.length?`<details class="noprint"><summary class="small muted">My moments from earlier sessions (${old.length})</summary><div class="list">${old.slice().reverse().map(mrow).join("")}</div></details>`:""}
-   <div class="alts"><div>${ic("cloud","sm")}<span><b>Digital:</b> Weekly Journal (Critical Incident)</span></div><div>${ic("print","sm")}<span><b>Paper:</b> Agency card</span></div></div>
   </div>`;
 }
 function wireAgency(){
-  let lastSt="";
-  const f=()=>{const txt=$("#agT").value.trim().replace(/\s+/g," ");
-    $("#agOut").textContent=txt||"Choose a start and finish your sentence.";
-    const w=txt.split(/\s+/).filter(Boolean).length;
-    const L=[w>=6?[true,`${w} words: clear and short.`]:[false,"Write at least six words."],
-      /\b(i|my|me)\b/i.test(txt)?[true,"It is about you (I / my)."]:[false,"Use “I” or “my”: it is your choice."],
-      AG_DIM==="F"?(/\b(will|want|plan|next|going to)\b/i.test(txt)?[true,"Future: you say what you will do."]:[false,"Future: use will, want to or next."]):
-      AG_DIM==="P"?(/\b(so|because|then)\b/i.test(txt)?[true,"Present: you say why you chose it (so / because)."]:[null,"Add why: …, so I… / because…"]):
-      (/\b(remember|last|before|used|when|my teacher)\b/i.test(txt)?[true,"Past: you name what you learned before."]:[null,"Past: say what you remember or did before."])];
-    $("#agChk").innerHTML=txt?checks(L):"";
-    aiNote("agAI",isOther("agS"));
-    return {txt,ok:L.every(x=>x[0]!==false)};
+  const f=()=>{const h=val("agH"),c=val("agC"),w=val("agW").replace(/^because\s+/i,"");
+    const ok=!!(h&&c&&w), txt=ok?AG_SENT[AG_DIM](h.replace(/[.,]\s*$/,""),c.replace(/[.,]\s*$/,""),w.replace(/[.]\s*$/,"")):"";
+    $("#agOut").textContent=txt||"Choose the three parts (or write your own with Other).";
+    return {txt,ok};
   };
-  wirePrac("agPr",AGPR,k=>AGD[k][1]+" · "+AGD[k][0]);
   document.querySelectorAll("[data-dim]").forEach(b=>b.onclick=()=>{AG_DIM=b.dataset.dim;render("tool:agency")});
-  wirePick("agS",()=>{const st=val("agS").replace(/…$/,"").trim(),ta=$("#agT");
-    if(st&&!isOther("agS")&&(!ta.value.trim()||ta.value.trim()===lastSt)){ta.value=st+" ";lastSt=st;ta.focus()}f()});
-  $("#agT").addEventListener("input",f); f();
-  let agWarned=false;
-  $("#agSave").onclick=()=>{const r=f(),m=me();if(!r.txt){toast("Write your moment first");$("#agT").focus();return}
-    if(!r.ok&&!agWarned){agWarned=true;const c=$("#agChk");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});toast("Fix the red line, then tap Save again (or tap Save again to keep it as it is).");return}
+  ["agH","agC","agW"].forEach(i=>wirePick(i,f)); f();
+  $("#agSave").onclick=()=>{const r=f(),m=me();if(!r.ok){toast("Choose the three parts first");return}
     const list=store.get("agency",[]); const it={d:AG_DIM,t:r.txt,s:current(),dt:todayISO()}; list.push(it); store.set("agency",list);
     if(m.n){sendTick(myClass(),current(),m.n,"agency",JSON.stringify({d:AGD[AG_DIM][0],t:r.txt})); activeDay()}
     logUse("agency",AG_DIM); toast(m.n?"Saved ⭐ Your teacher can see it.":"Saved on this phone ⭐"); render("tool:agency")};
-  $("#agCopy").onclick=()=>{const r=f();if(!r.txt){toast("Write your moment first");return}copy(`My agency moment (${AGD[AG_DIM][0]}): ${r.txt}`,"Copied. Paste it in your Weekly Journal.")};
-  wireAI("agAI",()=>AIP(`This is one "agency moment" from my teaching: a ${AGD[AG_DIM][0]} (${AGD[AG_DIM][1]}) teaching choice. Is it clear? Does it show my own choice and why?`,f().txt||"[my sentence]"),()=>{
-    const r=f(),a=AGF[AG_DIM];
-    return {vis:visual("agency").split('<div class="info"')[0],tip:r.txt?(r.ok?"Good. Now add one detail: which students, which tool, or which lesson.":"Look at the red line above and fix one thing."):`Start with “${esc(a.st[0])}” and finish it with your own moment.`,ex:esc(a.ex)}});
+  $("#agCopy").onclick=()=>{const r=f();if(!r.ok){toast("Choose the three parts first");return}copy(`My agency moment (${AGD[AG_DIM][0]}): ${r.txt}`,"Copied. Paste it in your Weekly Journal.")};
 }
 
 /* ---------- Get the app (QR, Add to Home Screen, Teams tab) ---------- */
@@ -1968,7 +2038,7 @@ function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
+ const v=[["v2.1.7 · 3 Dec 2026","Today in class now follows the real order of each session (Step 1 to Step 5). My Agency Moments is simpler: choose three parts from lists made for each session (or write your own), and the app writes your sentence. Checkpoint sessions show “Your own lesson”. More fields now have lists with Other (write your own)."],["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
  ["v2.1.0 · 13 Nov 2026","NEW: My Feedback Record (GROW): read your group’s Peer Check and, later, Ms. Zainab’s feedback; write your choice and your one goal for Microteaching 2, then Send. No paper needed."],
  ["v2.0.9 · 13 Nov 2026","Session 10 is open now. NEW: Peer Check (GROW): after each turn, rate your classmates with ✓ ~ ✗ on the 7 points, choose her best point and one tip, and send. Then tap “Show my feedback”. NEW: a badge for each phase in My Growth Path. My Tasks for Session 10: watch the videos, play the game, add your PLN post, and post your Checkpoint Card."],
  ["v2.0.8 · 13 Nov 2026","NEW on the home screen: Microteaching 1 Review. Ten stops, one for each session (1 to 10): open the LEARN card, answer Check myself, and play the session game (Sessions 6 to 10). Finish all ten and get your Microteaching 1 Card. Old sessions you review count for App Stars."],["v2.0.7 · 12 Nov 2026","Session 10 (Checkpoint I) is now on Tuesday 24 November. The home screen shows the next session date again. My Agency Moments: if a line is red, Save shows you the line; tap Save again to keep your moment as it is."],["v2.0.6 · 7 Nov 2026","Session 10 (Checkpoint I) is ready: the game My 15 Minutes (each part of your lesson opening with its minutes), Journal Helper ideas for Session 10, and your goal for Microteaching 2."],["v2.0.5 · 6 Nov 2026","Session 9 is now on Wednesday 11 November. Journal Helper ideas for Session 9 now match our new game on one screen (Baamboozle), and the Session 10 task is: prepare your 4 assignments."],["v2.0.4 · 5 Nov 2026","Session 9 is ready: the game The Recipe (Short, Show, Steps, Check), The Giving Tree word cards with sound, Journal Helper ideas for Session 9, and the task “Prepare your Lesson Opening Kit” for Session 10."],["v2.0.2 · 4 Nov 2026","LEARN › Check myself: your FIRST answer to each question is now saved in your teacher's Sheet with the session number (not a grade). Practise as much as you like: only the first try counts, and your best result is kept."],["v2.0 · 3 Nov 2026","New app icon. Steadier saving: your ticks stay on your phone until the Sheet confirms them (This device / Waiting / Synced), and they are sent again by themselves when the internet comes back. Clearer feedback in the games (a hint after a wrong answer, a short review at the end). My Tasks now gives you automatic feedback on your results. My Journey: tap a session, then Open Session to see its LEARN cards, games and tools. Check myself in LEARN now says why an answer is right and gives a hint. Session games are a Quick check (no marks); home cards are Practice. Better top bar on small phones."],["v1.9 · 30 Oct 2026","Session 8 is ready: the game Failure and Backup (each failure with its low-tech backup), The Nile River word cards with sound (Session Games and Word Cards), Journal Helper ideas for Session 8 (also the Monthly Journal), and the pre-session questions. Session 8 opens on 4 Nov 2026. Tool pages now say “Since Session …”."],
@@ -2405,7 +2475,7 @@ TOOL_SCREENS.planb=()=>shell("planb",["Tap the problem","Read the Plan B","Make 
  <div class="info" id="pbInfo">Tap a problem to see its Plan B.</div>
  <span class="label">${ic("buoy","sm")} My Plan B card</span>
  ${exBtns("pbEx","pbClr")}
- <div class="field"><label for="pbA">${L2("target","1 · My activity")}</label><input id="pbA" placeholder="students match food words in Teams Flashcards" autocomplete="off"><span class="model">${ic("bulb","sm")}<span>Model: <i>students match food words in Teams Flashcards</i></span></span></div>
+ ${pick("pbA","planb_a",["students match words in an app game","students see my word slide","students play a Baamboozle game","students write in a Slido word cloud","students watch a short video","students match food words in Teams Flashcards"],L2("target","1 · My activity"),"","","Choose…")}
  <div class="two">${pick("pb1","planb_prob",PROBS.map(p=>p[0]),L2("info","2 · If this fails…"),"","Model: <i>No internet</i>","Choose…")}${pick("pb2","planb_do",PROBS.map(p=>p[2]),L2("buoy","3 · I will…"),"","Model: <i>Use the paper version: printed cards or the book.</i>","Choose…")}</div>
  <div class="qcard"><b class="small">Do students still reach the same objective?</b><div class="yn"><button data-pby="1">Yes</button><button data-pby="0">No</button></div></div>
  <span class="label">My Plan B card</span><div class="out" id="pbOut"></div><div id="pbChk"></div>
@@ -2415,15 +2485,15 @@ TOOL_SCREENS.planb=()=>shell("planb",["Tap the problem","Read the Plan B","Make 
 TOOL_WIRE.planb=()=>{
   let same=null;
   document.querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>{const p=PROBS[+b.dataset.pb];$("#pbInfo").innerHTML=`<b>${esc(p[0])}</b> → ${esc(p[2])}<br><span class="ok">${ic("done","sm")} ${esc(p[3])}</span>`;setPick("pb1",p[0]);setPick("pb2",p[2]);f()});
-  const f=()=>{const a=$("#pbA").value.trim(),p=val("pb1"),d=val("pb2");
+  const f=()=>{const a=val("pbA"),p=val("pb1"),d=val("pb2");
     $("#pbOut").innerHTML=`My activity: ${esc(a||"___")}.<br>If <b>${esc(p||"___")}</b>, I will ${esc(d?d.charAt(0).toLowerCase()+d.slice(1):"___")}`;
     document.querySelectorAll("[data-pby]").forEach(b=>b.classList.toggle("on",same!==null&&b.dataset.pby===(same?"1":"0")));
     $("#pbChk").innerHTML=checks([a?[true,"Activity written."]:[false,"1: write your activity."],p?[true,"Problem chosen."]:[false,"2: choose what can fail."],d?[true,"Backup chosen."]:[false,"3: choose what you will do."],same===true?[true,"Same objective: a good Plan B (A4)."]:same===false?[false,"Change the backup so students reach the same objective."]:[null,"Answer: same objective?"]]);
     aiNote("planbAI",isOther("pb1")||isOther("pb2"));return `My Plan B card\nActivity: ${a}\nIf: ${p}\nI will: ${d}`};
-  wirePick("pb1",f);wirePick("pb2",f);$("#pbA").addEventListener("input",f);
+  wirePick("pb1",f);wirePick("pb2",f);wirePick("pbA",f);
   document.querySelectorAll("[data-pby]").forEach(b=>b.onclick=()=>{same=b.dataset.pby==="1";f()});
-  $("#pbEx").onclick=()=>{$("#pbA").value="students match food words in Teams Flashcards";setPick("pb1","No internet");setPick("pb2",PROBS[0][2]);same=true;f()};
-  $("#pbClr").onclick=()=>{$("#pbA").value="";setPick("pb1","");setPick("pb2","");same=null;f()};
+  $("#pbEx").onclick=()=>{setPick("pbA","students match food words in Teams Flashcards");setPick("pb1","No internet");setPick("pb2",PROBS[0][2]);same=true;f()};
+  $("#pbClr").onclick=()=>{setPick("pbA","");setPick("pb1","");setPick("pb2","");same=null;f()};
   $("#pbCopy").onclick=()=>{copy(f());logUse("planb","copy")};
   const kit=store.get("kit",{}),kn=()=>{const n=KIT.filter((_,i)=>store.get("kit",{})[i]).length;$("#kitN").textContent=`${n} of ${KIT.length} in your bag${n===KIT.length?" ⭐ Ready for school!":""}`};
   document.querySelectorAll("[data-kit]").forEach(x=>{x.checked=!!kit[x.dataset.kit];x.onchange=()=>{const k=store.get("kit",{});k[x.dataset.kit]=x.checked;store.set("kit",k);kn()}});kn();
@@ -3017,17 +3087,17 @@ TOOL_SCREENS.record=()=>shell("record",["Read the feedback from your group (and 
  <span class="label">${ic("teach","sm")} 2 · From Ms. Zainab</span><div id="rcTr"><p class="small muted">Loading…</p></div>
  <div class="row"><button class="btn alt" id="rcLoad">${ic("refresh","sm")}Refresh</button></div>
  <span class="label">${ic("bulb","sm")} 3 · My choice</span>
- <div class="two"><div class="field"><label for="rcC1">I chose…</label><input id="rcC1" placeholder="picture slides"></div><div class="field"><label for="rcC2">…because it helps students…</label><input id="rcC2" placeholder="see and hear the new words"></div></div>
+ <div class="two">${pick("rcC1","rec_c1",["picture slides","a matching game in the app","printed word cards","a timer on the screen","a Baamboozle game","a Slido word cloud","a short video"],"I chose…","","","Choose…")}${pick("rcC2","rec_c2",["see and hear the new words","remember the words","take part","check their answers","stay on time","enjoy the lesson"],"…because it helps students…","","","Choose…")}</div>
  <span class="label">${ic("flag","sm")} 4 · My one goal for Microteaching 2</span>
  <div class="two"><div class="field"><label for="rcG">In Microteaching 2, I will improve…</label><select id="rcG"><option value="">Choose a point…</option>${PEER_PTS.map(([c,t])=>`<option value="${c}">${c} ${esc(t)}</option>`).join("")}</select></div>
- <div class="field"><label for="rcBy">…by…</label><input id="rcBy" placeholder="saying the game number two times"></div></div>
- <div class="field"><label for="rcStep">My first step:</label><input id="rcStep" placeholder="practise my move lines with a timer"></div>
+ ${pick("rcBy","rec_by",["practising my opening with a timer","saying my objective slowly","using a picture for every word","asking one check question after each word","saying the game number two times","giving one short feedback line"],"…by…","","","Choose…")}</div>
+ ${pick("rcStep","rec_step",["practise my move lines with a timer","write my objective on a small card","prepare my Plan B before class","watch my video again","ask a classmate to watch me teach"],"My first step:","","","Choose…")}
  <div class="tip small">💡 Your tip from Peer Check is a good goal!</div>
  <div class="row"><button class="btn" id="rcSend">${ic("done","sm")}Send</button></div><div id="rcOut"></div>`,"keep one goal at a time and check it after each lesson you teach.");
 TOOL_WIRE.record=()=>{
   const m=me(), c=myClass(), S=10, k="rec|"+S;
   if(!m.n){$("#rcOut").innerHTML=`<div class="tip">First choose your name in <button class="linkb" data-go="tool:tasks">My Tasks</button>.</div>`}
-  const d=store.get(k,{}); ["C1","C2","G","By","Step"].forEach(x=>{if(d[x]) $("#rc"+x).value=d[x]});
+  const d=store.get(k,{}); ["C1","C2","By","Step"].forEach(x=>{wirePick("rc"+x,()=>{}); if(d[x]) setPick("rc"+x,d[x])}); if(d.G) $("#rcG").value=d.G;
   const load=async()=>{
     if(!m.n) return;
     const b=await loadTicks(c,S);
