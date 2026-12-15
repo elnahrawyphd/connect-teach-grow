@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Connect, Teach and Grow: a pocket toolkit for EFL student teachers (Ain Shams University).">
 <meta name="theme-color" content="#1463e0">
-<link rel="icon" href="icon-32.png?v=201" type="image/png" sizes="32x32">
-<link rel="icon" href="icon.svg?v=201" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png?v=201">
+<link rel="icon" href="icon-32.png?v=219" type="image/png" sizes="32x32">
+<link rel="icon" href="icon.svg?v=219" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png?v=219">
 <link rel="manifest" href="manifest.json">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Connect, Teach and Grow</title>
@@ -358,7 +358,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.1.8", updated:"3 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.1.9", updated:"15 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -396,7 +396,9 @@ const GAMES = {
     {step:"Home",type:"cards",optional:true,title:"The Giving Tree",how:"Tap a card to turn it: listen to the word, say it two times, then answer the question.",
      cards:[["🌳","tree","What did Tom love?"],["🪵","trunk","What is the main, thick part of a tree?"],["👑","crown","What did Tom make from the leaves?"],["💧","care for","How can we care for a tree?"],["🌿","branch","Where did the bird build its nest?"],["⛱️","shade","Where do we sit on a hot day?"],["😠","selfish","Was Tom kind or selfish?"],["🍃","leaves","What colour are the leaves?"],["🍎","apples","What did Tom eat?"],["🧗","climb","What did Tom like to do?"],["💪","strong","Is the tree weak or strong at the end?"]]}],
  10:[{step:"Step 2",type:"match",title:"My 15 Minutes",how:"Tap a part of your lesson opening, then tap its minutes.",
-     pairs:[["Hello + objective","0–2 minutes: say hello and today’s goal.","target"],["Warm-up","2–5 minutes: a picture and a question.","timer"],["My words","5–11 minutes: Show • Say • Use • Check.","book"],["Game + feedback","11–14 minutes, then Goodbye (14–15).","play"]]}]
+     pairs:[["Hello + objective","0–2 minutes: say hello and today’s goal.","target"],["Warm-up","2–5 minutes: a picture and a question.","timer"],["My words","5–11 minutes: Show • Say • Use • Check.","book"],["Game + feedback","11–14 minutes, then Goodbye (14–15).","play"]]}],
+ 11:[{step:"Step 2",type:"match",title:"Who Does What?",how:"Tap a role, then tap its job.",
+     pairs:[["Researcher","Finds one healthy habit in the book (page 38).","search"],["Writer","Types the sentence in the shared file.","journal"],["Editor","Checks the capital letter, the full stop, and the spelling.","check"],["Presenter","Reads the poster to the class.","chat"]]}]
 };
 const gameName=(s,g)=>`S${s} ${g.step} – ${g.title}`;
 const gameLink=(s,i)=>APP_URL+"#game:"+s+":"+(i||0);
@@ -471,7 +473,7 @@ const REUSE = {
  9:{pre:["What does a teacher say to start a new activity?","Why do students need short, clear instructions?"],pick:[["Idea","ICQs: check questions (British Council Voices)"],["Website","Cambridge English blog: Challenges in teaching young learners online"]]},
  8:{pre:["What can stop working in a class with technology?","What can a teacher do when the projector stops?"],pick:[["Idea","The Plan B Box"],["Website","British Council Voices: Tips for teaching in a low-tech classroom"]]},
  10:{pre:["What are the parts of a good lesson opening?","How can feedback help a new teacher?"],pick:[["Idea","Two Stars and a Wish (Saskatchewan Teachers’ Federation)"],["Website","Edutopia 60-Second Strategy: Peer Review"]]},
- 11:{pick:[["Website","Edutopia 60-Second Strategy: Cooperative Learning Roles"],["Tool","Microsoft co-authoring guide"]]},
+ 11:{pre:["Why do students need roles in group work?","How can students write together on one screen?"],pick:[["Website","Edutopia 60-Second Strategy: Cooperative Learning Roles"],["Tool","Microsoft co-authoring guide"]]},
  12:{pick:[["Website","HMH: What Is an Exit Ticket?"],["Idea","Word of the Day closure (The TEFL Org)"]]},
  13:{pick:[["Tool","Kahoot teacher guide"],["Website","Edutopia: 3 Tips for Better Peer Feedback"]]},
  14:{pre:["What is the difference between Augmentation and Modification?","Which activity from Sessions 11–13 changed the task the most for students?"],pick:[["Website","3P Learning: The SAMR Model Explained"],["Tool","Vocaroo (online voice recorder)"]]},
@@ -489,7 +491,7 @@ const AITRY = {
  8:{t:"A Plan B idea",tool:"Gemini",alt:"ChatGPT",task:"My activity uses technology. Give me one low-tech Plan B that keeps the same objective.",work:"[my activity and its tool]"},
  9:{t:"Make my instruction simple",tool:"Claude",alt:"Gemini",task:"Make my classroom instruction simple: eight words or fewer, for Grade 5 students.",work:"[my instruction]"},
  10:{t:"One small step for my goal",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Give me ONE small first step I can practise in 5 minutes at home for my goal. Simple English, maximum 20 words. (At home only: no AI during the rounds.)",work:"[my goal]"},
- 11:{t:"Check our sentences and steps",tool:"Claude",alt:"Gemini",task:"Check our group sentences and our task steps for Grade 5 students.",work:"[our sentences and steps]"},
+ 11:{t:"Is our task fair?",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Here is my group task for Grade 5 students. Is it fair for every student? Give me ONE small change. Simple English, maximum 30 words. (No names.)",work:"[our Task Brief, no names]"},
  12:{t:"Exit-ticket questions",tool:"Gemini",alt:"Copilot",task:"Write three short exit-ticket questions for my lesson, for Grade 5 students.",work:"[my lesson objective]"},
  13:{t:"Write my own live question",tool:"Gemini",alt:"ChatGPT",task:"Help me write one live check question with four short answers for my lesson.",work:"[my lesson topic]"},
  14:{t:"One tip for my upgrade",tool:"Gemini",alt:"Copilot",task:"Give me one tip to change my task so students work together (Modification). (No AI during the rounds.)",work:"[my activity]"},
@@ -606,7 +608,7 @@ const ic = (n,c="") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="tru
 
 /* ================= APP ICON (option A: TPACK spheres + network) ================= */
 function appIcon(u="a"){
-  return `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="icon-192.png?v=201" width="512" height="512"/></svg>`;
+  return `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="icon-192.png?v=219" width="512" height="512"/></svg>`;
 }
 
 /* ================= INDICATORS (one strip on every tool; the same data builds the Alignment Matrix) =================
@@ -652,7 +654,7 @@ const TOOLS = [
  {id:"words",sec:"teach",s:7,ic:"cards",t:"Word Cards",d:"Picture, word and sound in one click.",how:"Tap a card. The sound plays inside the page.",dig:"Cambridge Dictionary",paper:"Word cards",pv:["Picture + word + sound","Sentence frame under each word"],kw:"vocabulary word sound flashcards"},
  {id:"planb",sec:"teach",s:8,ic:"buoy",t:"Plan B Cards + School Day Kit",d:"What to do when something fails.",how:"Tap the problem. Read the Plan B.",dig:"Teams post",paper:"Plan B cards",pv:["No internet → paper version","No projector → book + board","Students finish early → extra task"],kw:"plan b contingency problem"},
  {id:"talk",sec:"teach",s:9,ic:"chat",t:"Teacher Talk",d:"Short, clear classroom English.",how:"Tap a phrase to hear it. Keep it under eight words.",dig:"Cambridge Dictionary",paper:"Phrase card",pv:["Open your books, please.","Work with your partner.","Hands up!"],kw:"classroom language instructions"},
- {id:"groups",sec:"teach",s:11,ic:"teams",t:"Group Maker",d:"Make groups in one click.",how:"Choose the group size. Tap Make groups.",dig:"Wheel of Names",paper:"Number slips",pv:["Groups of 2, 3 or 4","Roles: Leader, Checker, Timekeeper"],kw:"groups pairs collaboration"},
+ {id:"groups",sec:"teach",s:11,ic:"teams",t:"Group Maker",d:"Fair groups and a role card for everyone in one click.",how:"Tap Our class (or write names). Choose 3. Tap Make groups.",dig:"Wheel of Names",paper:"Count off 1, 2, 3",pv:["10 students: 3 + 3 + 4","Role cards: Reader, Writer, Speaker, Timekeeper"],kw:"groups pairs collaboration roles"},
  {id:"exit",sec:"check",s:12,ic:"ticket",t:"Exit Ticket Maker",d:"Three closing questions.",how:"Choose three questions. Copy them to Forms.",dig:"Microsoft Forms",paper:"Exit slip",pv:["One thing I learned…","One word I can spell…","One question I still have…"],kw:"closure exit ticket"},
  {id:"quick",sec:"check",s:13,ic:"traffic",t:"Quick Check + Feedback Starters",d:"Traffic light check and kind feedback.",how:"Students show green, yellow or red. Use a starter.",dig:"Teams reactions",paper:"Colour cards",pv:["Green: I can do it.","Yellow: I need one more example.","Red: Please help me."],kw:"feedback formative check"},
  {id:"games",sec:"check",s:6,ic:"play",t:"Session Games",d:"Play each session's game. Your score goes to your teacher.",how:"Choose a game. Play. Your score is saved when you finish.",dig:"Teams Learning Activities (Matching)",paper:"Game cards on paper (backup slide)",pv:["Session 6: Match It! The Warm-Up Recipe","Practice: Places in Our Community"],kw:"game games play matching flashcards quiz score"},
@@ -774,10 +776,10 @@ const AGX = {
   I:"In Session 8 my screen stopped, so today I brought my printed word cards to the checkpoint.",
   P:"My timekeeper said ‘Five minutes left’, so I skipped one example and moved to my game.",
   F:"In Microteaching 2, I will say my objective slowly at the start of the lesson."},
- 11:{solved:["“Two students did not share the tablet, so I gave each one a role: reader and writer.”","Present (practical-evaluative): a choice during group work.","What happened: two students did not share.","My choice: one role for each student.","Why: so both students worked on the same product."],
-  I:"Last time the pairs talked too much, so today I gave each pair one card only.",
-  P:"Two students did not share the tablet, so I gave each one a role: reader and writer.",
-  F:"Next year my class will make one shared poster for the school wall."}
+ 11:{solved:["“I chose one shared file because every student can write and I can see her name.”","Present (practical-evaluative): a choice during group work.","What happened: our group had to write one poster.","My choice: one shared file, one line each.","Why: every student can write and I can see her name."],
+  I:"Before, one student did all the group work, so today I gave each student a role.",
+  P:"I chose one shared file because every student can write and I can see her name.",
+  F:"Next time, I will give role cards before the task because students start faster."}
 };
 const agx = () => AGX[current()]||null;
 
@@ -807,10 +809,10 @@ const AGO = {
     P:{h:["My timekeeper said ‘Five minutes left’","My game link did not open","A student did not understand a word"],c:["skipped one example and moved to my game","used my Plan B card","showed the picture again and acted it out"]},
     F:{h:["Today my Peer Check gave me a tip","Today my opening took too long","Today my game worked well"],c:["say my objective slowly at the start","watch the time in each part","use a game to check every new word"]},
     w:["every student needs to play and get feedback","the lesson must stay on time","students need to know the goal"]},
- 11:{I:{h:["In Session 10 my Peer Check tip was about time","Before, one student did all the group work","In Session 10 my group helped me"],c:["used the timer for the group task","gave each student a role","asked my group to check our work"]},
-    P:{h:["Two students did not share the tablet","One group finished early","Our group product had mistakes"],c:["gave each one a role: reader and writer","gave them an extra task","asked the checker to read it again"]},
-    F:{h:["Today the group roles helped us","Today our shared product was good","Today one student did not take part"],c:["give a role to every student","make one shared product with my class","check that every student writes one part"]},
-    w:["everyone must work together","every student must take part","checking makes the product better"]},
+ 11:{I:{h:["Before, one student did all the group work","In Session 10 my Peer Check tip was about time","In Session 10 my group helped me"],c:["gave each student a role","used the timer for the group task","asked my group to check our work"]},
+    P:{h:["Our group had to write one poster","One student wanted to type everything","Our poster had mistakes"],c:["used one shared file","changed roles after each line","asked the editor to read it again"]},
+    F:{h:["Today the role cards helped us start","Today the shared file showed every name","Today one student did not take part"],c:["give role cards before the task","make one shared poster with my class","check that every student writes one line"]},
+    w:["every student can write and I can see her name","students start faster","every student must take part","checking makes the poster better"]},
  12:{I:{h:["In Session 11 the group work took long","Before, my lessons ended suddenly","In Session 11 the roles helped my group"],c:["planned five minutes for the closing","ended my lesson with an exit ticket","asked one student to sum up"]},
     P:{h:["The bell was near","Students forgot the main idea","My exit ticket was too long"],c:["asked one quick closing question","said the main idea with the class","made it one short question"]},
     F:{h:["Today the exit ticket showed what students learned","Today my closing was rushed","Today I learned a closing routine"],c:["end every lesson with an exit ticket","keep five minutes for the closing","use a closing routine every lesson"]},
@@ -991,7 +993,7 @@ function tasksFor(n){
    {k:"wk",w:n>=6?"During":"After",t:"Weekly Reflective Journal",u:L("Weekly Journal"),ty:"journal"}];
   if([4,8,12,16].includes(n)) t.push({k:"mo",w:n>=6?"During":"After",t:"Monthly Reflective Journal",u:L("Monthly Journal"),ty:"journal"});
   t.push({k:"pln",w:n>=7?"After":(n>=6?"During":"After"),t:n>=7?"Add your new PLN contribution (before the next session)":"Add your PLN contribution",u:L("Our PLN (Padlet)"),ty:"padlet"});
-  t.push({k:"sr",w:"After",t:"Watch the Summary & Review video",sub:"Also in Teams › Class Work › Session "+n,u:VIDEOS[n]||PLAYLIST||"",ty:"video"});
+  t.push({k:"sr",w:"After",t:n>=11?"Watch the Summary & Review video and write ONE YouTube comment":"Watch the Summary & Review video",sub:n>=11?"Comment: “Watched ✅ + one thing I remember: ___” (use an account with your name; a like is not enough)":"Also in Teams › Class Work › Session "+n,u:VIDEOS[n]||PLAYLIST||"",ty:"video"});
   (GAMES[n]||[]).forEach((g,i)=>t.push({k:g.optional?"fc":"game",w:g.optional?"Optional":"During",t:(g.optional?"Practice (optional): ":"Quick check (no marks): ")+g.title,sub:"In this app: "+gameName(n,g),ty:"play",gi:i}));
   (SESSION_TASKS[n]||[]).forEach(x=>t.push(Object.assign({},x,{u:x.u?L(x.u)||x.u:""})));
   if(FINISH_TASK[n]) t.push({k:"fin",w:"After",t:FINISH_TASK[n],ty:"check"});
@@ -1477,7 +1479,7 @@ function start(){
   const k=Math.min(store.get("tourStep",0),4), s=TOUR5[k];
   const cols=["var(--grow)","var(--plan)","var(--teach)","var(--check)","var(--learn)"];
   return `${topbar()}${backBtn()}<div class="panel">
-   ${k===0?`<img src="ctg-illustration.jpg?v=201" alt="Connect, Teach and Grow: Connectivism, TPACK and SAMR" class="illus">`:""}
+   ${k===0?`<img src="ctg-illustration.jpg?v=219" alt="Connect, Teach and Grow: Connectivism, TPACK and SAMR" class="illus">`:""}
    <span class="label">Start here · Step ${k+1} of 5</span><div class="steps">${TOUR5.map((_,i)=>`<span class="${i<=k?"on":""}"></span>`).join("")}</div>
    <div class="head"><span class="hico" style="background:${cols[k]}">${ic(s[0])}</span><h1>${s[1]}</h1></div>
    <p>${s[2]}</p>
@@ -1500,7 +1502,8 @@ const TODAY_STEPS = {
  7:[["1","Welcome: PLN Spotlight"],["2","Handout 2: The Presentation Recipe"],["2","Game: Why Does It Help?","game:7:0"],["3","My word slide (reply in Teams)"],["4","Mini-Teach: present my word"],TT_,AG_,WK_,PC_,BY_,["home","Word cards: Heart and Blood (optional)","game:7:1"]],
  8:[["1","Welcome: PLN Spotlight"],["2","Handout 2: What Can Fail? (Part 1)"],["2","Game: Failure and Backup","game:8:0"],["3","Handout 3: My Plan B Card (reply in Teams)"],["4","Mini-Teach: Failure Drill (Handout 2, Part 2)"],TT_,AG_,WK_,MO_,PC_,BY_,["home","Word cards: The Nile River (optional)","game:8:1"]],
  9:[["1","Welcome: PLN Spotlight"],["2","Handout 2: Fix the Teacher Talk"],["2","Game: The Recipe","game:9:0"],["3","My Transition Card"],["4","Mini-Teach: word, then game (Baamboozle)"],["4","Handout 4: Peer Check"],TT_,AG_,WK_,PC_,["5","Handout 7: My Lesson Opening Kit (for Session 10)"],BY_,["home","Word cards: The Giving Tree (optional)","game:9:1"]],
- 10:[["1","Welcome and Handout 2: Group Run Card"],["2","Game: My 15 Minutes","game:10:0"],["2","Final check of my Lesson Opening Kit (in groups)"],["3","Rounds 1 and 2: teach, then Peer Check","tool:peer"],["4","Rounds 3 and 4, then Peer Check","tool:peer"],["4","My Feedback Record: my one goal","tool:record"],TT_,AG_,WK_,PC_,BY_]
+ 10:[["1","Welcome and Handout 2: Group Run Card"],["2","Game: My 15 Minutes","game:10:0"],["2","Final check of my Lesson Opening Kit (in groups)"],["3","Rounds 1 and 2: teach, then Peer Check","tool:peer"],["4","Rounds 3 and 4, then Peer Check","tool:peer"],["4","My Feedback Record: my one goal","tool:record"],TT_,AG_,WK_,PC_,BY_],
+ 11:[["1","Welcome: our rules for Microteaching 2"],["1","PLN Spotlight and a real class"],["2","Four roles and a fair rule"],["2","Game: Who Does What?","game:11:0"],["2","Handout 2: Who Does What? (Part 1) and Keep, Change, Drop (Part 2)"],["3","Try It: one healthy habit each in the shared file"],["3","My group and my role card (Group Maker on the screen)"],["3","Handout 3: Our Task Brief"],["4","Mini-Teach: three writing rounds"],["4","Did everyone write?"],TT_,AG_,WK_,PC_,BY_]
 };
 function todaySteps(n){
   if(TODAY_STEPS[n]) return TODAY_STEPS[n];
@@ -1522,8 +1525,9 @@ function todayList(n){
   }).join("");
 }
 /* ---------- Today in class ---------- */
+const NEW_TODAY = {11:["groups"]};
 function today(arg){
-  const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=TOOLS.filter(t=>t.s===n);
+  const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=NEW_TODAY[n]?TOOLS.filter(t=>NEW_TODAY[n].includes(t.id)):TOOLS.filter(t=>t.s===n);
   if(arg && !isOpenS(n)) return `${topbar()}${backBtn()}<div class="panel"><div class="jcard" style="--c:${PHASES[PHASE(n)].c}"><span class="jico">${ic(PHASE_IC[PHASE(n)])}</span><span class="jtx"><span class="jph">Phase ${PHASE(n)} · ${esc(PHASES[PHASE(n)].n)}</span><h1 style="margin:0">Session ${n}: ${esc(SESSIONS[n])}</h1><span class="muted">${ic("lock","sm")} This session opens later${sessDate(n)?" ("+esc(niceDate(sessDate(n)))+")":""}.</span></span></div></div>`;
   const lc=CARDS.filter(c=>c.s===n);
   const quick=n>=6?[["Activities & Questions","Post answers and questions"]]:[["Activities & Questions","Post answers and questions"],["Our PLN (Padlet)","Our class network board"],["Three Takeaways","At the end of the session"]];
@@ -2031,14 +2035,15 @@ function matrix(){
    <p class="small muted">Checklist = Teaching Performance Observation Checklist (12 items). TAS = Teacher Agency Scale (27 items). The app is a program component, not a measurement instrument.</p></div>`;
 }
 /* ---------- Info screens ---------- */
-function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="label">About &amp; Cite</span><figure class="pmap"><img src="program-map.jpg?v=201" alt="The program at a glance: Connectivism, TPACK and SAMR for teacher agency, teaching performance and EFL teaching" class="illus"><figcaption>The program at a glance: Connectivism → TPACK → SAMR, for teacher agency and teaching performance in EFL.</figcaption></figure><div class="head">${appIcon("b").replace('<svg ','<svg style="width:64px;height:64px;flex:0 0 auto" ')}<h1>${APP.name}</h1></div>
+function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="label">About &amp; Cite</span><figure class="pmap"><img src="program-map.jpg?v=219" alt="The program at a glance: Connectivism, TPACK and SAMR for teacher agency, teaching performance and EFL teaching" class="illus"><figcaption>The program at a glance: Connectivism → TPACK → SAMR, for teacher agency and teaching performance in EFL.</figcaption></figure><div class="head">${appIcon("b").replace('<svg ','<svg style="width:64px;height:64px;flex:0 0 auto" ')}<h1>${APP.name}</h1></div>
  <p>A pocket toolkit for EFL student teachers. It supports planning, teaching, checking and professional growth, and keeps a simple reference of every big idea in the program.</p>
  <p>Part of the PhD program: <i>A Proposed Connectivism-Based Program Integrating TPACK and SAMR Models for Developing EFL Prospective Teachers' Teaching Performance and Agency</i>, Faculty of Women for Arts, Science, and Education, Ain Shams University, 2026–2027.</p>
  <span class="label">How to cite (APA 7)</span><div class="out small" id="cite">Ismail, Z. (2026). <i>${APP.name}</i> (Version ${APP.version}) [Web application]. Faculty of Women, Ain Shams University. ${esc(APP_URL)}</div>
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.1.8 · 3 Dec 2026","My Agency Moments: a short box at the top explains what an agency moment is and when to choose Before, Today or Next time."],["v2.1.7 · 3 Dec 2026","Today in class now follows the real order of each session (Step 1 to Step 5). My Agency Moments is simpler: choose three parts from lists made for each session (or write your own), and the app writes your sentence. Checkpoint sessions show “Your own lesson”. More fields now have lists with Other (write your own)."],["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
+ const v=[["v2.1.9 · 15 Dec 2026","Session 11: the game Who Does What? (match each role with its job). Group Maker: one click for our class (3 + 3 + 4) with role cards (Reader, Writer, Speaker, Timekeeper). New Journal Helper ideas and Agency examples for Session 11. My Tasks: after each session, watch the Summary & Review video and write ONE YouTube comment. New app icon."],
+ ["v2.1.8 · 3 Dec 2026","My Agency Moments: a short box at the top explains what an agency moment is and when to choose Before, Today or Next time."],["v2.1.7 · 3 Dec 2026","Today in class now follows the real order of each session (Step 1 to Step 5). My Agency Moments is simpler: choose three parts from lists made for each session (or write your own), and the app writes your sentence. Checkpoint sessions show “Your own lesson”. More fields now have lists with Other (write your own)."],["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
  ["v2.1.0 · 13 Nov 2026","NEW: My Feedback Record (GROW): read your group’s Peer Check and, later, Ms. Zainab’s feedback; write your choice and your one goal for Microteaching 2, then Send. No paper needed."],
  ["v2.0.9 · 13 Nov 2026","Session 10 is open now. NEW: Peer Check (GROW): after each turn, rate your classmates with ✓ ~ ✗ on the 7 points, choose her best point and one tip, and send. Then tap “Show my feedback”. NEW: a badge for each phase in My Growth Path. My Tasks for Session 10: watch the videos, play the game, add your PLN post, and post your Checkpoint Card."],
  ["v2.0.8 · 13 Nov 2026","NEW on the home screen: Microteaching 1 Review. Ten stops, one for each session (1 to 10): open the LEARN card, answer Check myself, and play the session game (Sessions 6 to 10). Finish all ten and get your Microteaching 1 Card. Old sessions you review count for App Stars."],["v2.0.7 · 12 Nov 2026","Session 10 (Checkpoint I) is now on Tuesday 24 November. The home screen shows the next session date again. My Agency Moments: if a line is red, Save shows you the line; tap Save again to keep your moment as it is."],["v2.0.6 · 7 Nov 2026","Session 10 (Checkpoint I) is ready: the game My 15 Minutes (each part of your lesson opening with its minutes), Journal Helper ideas for Session 10, and your goal for Microteaching 2."],["v2.0.5 · 6 Nov 2026","Session 9 is now on Wednesday 11 November. Journal Helper ideas for Session 9 now match our new game on one screen (Baamboozle), and the Session 10 task is: prepare your 4 assignments."],["v2.0.4 · 5 Nov 2026","Session 9 is ready: the game The Recipe (Short, Show, Steps, Check), The Giving Tree word cards with sound, Journal Helper ideas for Session 9, and the task “Prepare your Lesson Opening Kit” for Session 10."],["v2.0.2 · 4 Nov 2026","LEARN › Check myself: your FIRST answer to each question is now saved in your teacher's Sheet with the session number (not a grade). Practise as much as you like: only the first try counts, and your best result is kept."],["v2.0 · 3 Nov 2026","New app icon. Steadier saving: your ticks stay on your phone until the Sheet confirms them (This device / Waiting / Synced), and they are sent again by themselves when the internet comes back. Clearer feedback in the games (a hint after a wrong answer, a short review at the end). My Tasks now gives you automatic feedback on your results. My Journey: tap a session, then Open Session to see its LEARN cards, games and tools. Check myself in LEARN now says why an answer is right and gives a hint. Session games are a Quick check (no marks); home cards are Practice. Better top bar on small phones."],["v1.9 · 30 Oct 2026","Session 8 is ready: the game Failure and Backup (each failure with its low-tech backup), The Nile River word cards with sound (Session Games and Word Cards), Journal Helper ideas for Session 8 (also the Monthly Journal), and the pre-session questions. Session 8 opens on 4 Nov 2026. Tool pages now say “Since Session …”."],
@@ -2157,6 +2162,16 @@ const JH = {
   why:["students know the goal","it keeps my time","it is one of the 7 points","my tip showed me what to improve"],
   learned:["a lesson opening has five parts","feedback shows what to do next","one goal is easier than many goals","a timer helps me and my students"],
   next:["ask a check question after the move","say the game number two times","speak more slowly","make my objective measurable"]},
+ 11:{words:["roles","fair rule","shared file","Task Brief","writing round","my choice"],
+  rate:{network:"one shared file • my group’s roles",tpack:"a shared file + roles + a book topic",agency:"I chose the roles and the fair rule"},
+  surprised:["ten students can write in one file at the same time","the names show who wrote each line","a role card helps a shy student start","one student did all the work in the real class story"],
+  learn:["how to make a shared Word file in Teams","more group roles for Grade 5","how to make group work fair","how to check that every student writes"],
+  apply:["give a role card to every student","use one shared file for a group poster","say a fair rule before group work","look at the names to see who wrote"],
+  happened:["in our writing round, one student wanted to type everything","in our writing round, the file opened slowly","when we wrote our Task Brief, we chose the roles","when I was the timekeeper, I said “Two minutes left!”"],
+  did:["I gave each student a role","I said our fair rule: one line each","I changed the roles after each line","I asked the editor to check the spelling","I looked at the names next to the lines"],
+  why:["every student can write","group work is fair","I can see who wrote","the poster has no mistakes"],
+  learned:["roles make group work fair","a shared file changes the task (Modification)","a fair rule helps every student take part","the names show me who wrote"],
+  next:["give role cards before the task","say the fair rule two times","check the names after each round","give a group of three two roles for one student"]},
  8:{words:["Plan B","black screen","paper flashcard","the board","same goal","my choice"],
   rate:{network:"my Plan B reply • the Plan B Box",tpack:"Keep the goal, change the tool",agency:"I chose my backup"},
   surprised:["the lesson can go on when the screen turns black","a printed card works as well as a slide","my classmates did not stop in the drill","one paper card keeps the same goal"],
@@ -2526,27 +2541,34 @@ TOOL_WIRE.talk=()=>{
 };
 
 /* ---------- Group Maker (S11) ---------- */
-const ROLES=[["Leader","flag"],["Checker","check"],["Timekeeper","timer"],["Reporter","chat"]];
+const ROLES=[["Reader","book","reads the task aloud"],["Writer","journal","writes our work"],["Speaker","chat","says our work to the class"],["Timekeeper","timer","keeps the time"]];
+/* role cards by group size: 4 = one role each; 3 = the reader also keeps the time; 2 = two roles each; 5+ = a helper checks the spelling */
+const roleFor=(size,j)=>{const R=ROLES;
+  if(size===3) return [[R[0][0]+" + "+R[3][0],R[0][1],R[0][2]+" and "+R[3][2]],R[1],R[2]][j];
+  if(size===2) return [[R[0][0]+" + "+R[2][0],R[0][1],R[0][2]+" and "+R[2][2]],[R[1][0]+" + "+R[3][0],R[1][1],R[1][2]+" and "+R[3][2]]][j];
+  return R[j]||["Helper","check","checks the spelling"]};
 TOOL_SCREENS.groups=()=>shell("groups",["Write or paste names","Choose the group size","Tap Make groups"],`
  ${exBtns("grEx","grClr")}
  <div class="field"><label for="grN">${L2("teams","Names (one per line or with commas)")}</label><textarea id="grN" placeholder="Ali, Mona, Omar, Salma, Youssef, Hana"></textarea><span class="model">${ic("bulb","sm")}<span>Model: <i>Ali, Mona, Omar, Salma, Youssef, Hana</i></span></span></div>
- <div class="two">${pick("gr1","groups_size",["2","3","4"],L2("layers","Students in each group"),"","Model: <i>3</i>")}<div class="field"><label><input type="checkbox" id="grR" checked style="width:22px;height:22px;vertical-align:middle"> ${L2("flag","Give roles")}</label><span class="model">${ic("bulb","sm")}<span>Leader · Checker · Timekeeper · Reporter</span></span></div></div>
- <button class="btn" id="grGo">${ic("shuffle","sm")}Make groups</button>
- <div id="grOut" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px"></div>
+ <div class="two">${pick("gr1","groups_size",["2","3","4"],L2("layers","Students in each group"),"","Model: <i>3</i>")}<div class="field"><label><input type="checkbox" id="grR" checked style="width:22px;height:22px;vertical-align:middle"> ${L2("flag","Give role cards")}</label><span class="model">${ic("bulb","sm")}<span>Reader · Writer · Speaker · Timekeeper (a group of 3: the reader also keeps the time)</span></span></div></div>
+ <div class="tip small">${ic("bulb","sm")} 10 students + groups of 3 = <b>3 + 3 + 4</b>. One click: <b>Our class</b>, then <b>Make groups</b>.</div>
+ <div class="row"><button class="btn alt" id="grCls">${ic("teams","sm")}Our class</button><button class="btn" id="grGo">${ic("shuffle","sm")}Make groups</button></div>
+ <div id="grOut" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px"></div>
  ${actRow("grCopy","")}`,"give each role a card. Change the roles next time, so every student leads once.");
 TOOL_WIRE.groups=()=>{
   let G=store.get("gr_last",[]);
   $("#grN").value=store.get("gr_names","");$("#grN").addEventListener("input",()=>store.set("gr_names",$("#grN").value));
-  const show=()=>{$("#grOut").innerHTML=G.map((g,i)=>`<div class="qcard"><b>${ic("teams","sm")} Group ${String.fromCharCode(65+i)}</b>${g.map((n,j)=>`<span>${esc(n)}${$("#grR").checked&&ROLES[j]?` <span class="pill">${ic(ROLES[j][1],"sm")}${ROLES[j][0]}</span>`:""}</span>`).join("")}</div>`).join("")};
+  const show=()=>{$("#grOut").innerHTML=G.map((g,i)=>`<div class="qcard" style="border-top:6px solid ${["#2FA58C","#7A2E6E","#E07A1F","#1E88E5"][i%4]}"><b style="font-size:1.15rem">${ic("teams","sm")} Group ${i+1} · ${g.length} students</b>${g.map((n,j)=>{const r=roleFor(g.length,j);return `<span style="display:block;margin-top:4px"><b>${esc(n)}</b>${$("#grR").checked?`<br><span class="pill">${ic(r[1],"sm")}${esc(r[0])}</span><br><span class="small muted">${esc(r[2])}</span>`:""}</span>`}).join("")}</div>`).join("")};
   wirePick("gr1",()=>aiNote("groupsAI",isOther("gr1")));
   $("#grGo").onclick=()=>{const n=namesFrom($("#grN").value),k=Math.max(2,parseInt(val("gr1"))||3);if(n.length<2){toast("Write at least two names");return}
     const a=n.slice().sort(()=>Math.random()-.5);G=[];for(let i=0;i<a.length;i+=k)G.push(a.slice(i,i+k));
     if(G.length>1&&G[G.length-1].length===1){G[G.length-2].push(G.pop()[0])}store.set("gr_last",G);show();logUse("groups","make")};
   $("#grR").onchange=show;
+  $("#grCls").onclick=()=>{const n=names(myClass());if(!n.length){toast("Your class list is not loaded. Write the names, one per line.");return}$("#grN").value=n.join(", ");store.set("gr_names",$("#grN").value);setPick("gr1","3")};
   $("#grEx").onclick=()=>{$("#grN").value=EX_KIDS.slice(0,9).join(", ");store.set("gr_names",$("#grN").value);setPick("gr1","3")};
   $("#grClr").onclick=()=>{G=[];store.set("gr_last",[]);show()};
-  $("#grCopy").onclick=()=>{copy(G.map((g,i)=>`Group ${String.fromCharCode(65+i)}: `+g.map((n,j)=>n+($("#grR").checked&&ROLES[j]?` (${ROLES[j][0]})`:"")).join(", ")).join("\n"));logUse("groups","copy")};
-  wireAI("groupsAI",()=>AIP(AITRY[11].task,AITRY[11].work),()=>({tip:"Groups of three work well: everyone talks. Give one role each.",ex:"Leader reads, Checker checks spelling, Timekeeper watches the timer."}));
+  $("#grCopy").onclick=()=>{copy(G.map((g,i)=>`Group ${i+1}: `+g.map((n,j)=>n+($("#grR").checked?` (${roleFor(g.length,j)[0]})`:"")).join(", ")).join("\n"));logUse("groups","copy")};
+  wireAI("groupsAI",()=>AIP(AITRY[11].task,AITRY[11].work),()=>({tip:"Groups of three work well: everyone talks. Give one role each.",ex:"Reader reads the task, Writer writes, Speaker says it, Timekeeper watches the timer."}));
   show();
 };
 
@@ -2815,7 +2837,7 @@ function mentor(){
    ${!DEMO&&NET!==true?`<div class="tip small"><b>${NET===false?"Not connected:":"Checking…"}</b> ${NET===false?"changes stay on this device. Wait for the Connected chip before you open a session.":"wait for the Connected chip."}</div>`:""}
    <div class="row"><button class="btn" id="mOpenNext" ${openUpTo(cc)>=18?"disabled":""}>${ic("play","sm")}Open Session ${Math.min(openUpTo(cc)+1,18)}</button>
    <div class="field" style="flex:1;min-width:150px"><label for="mOpen">Or choose a number</label><select id="mOpen">${Array.from({length:18},(_,i)=>i+1).map(x=>`<option value="${x}" ${x===openUpTo(cc)?"selected":""}>Session ${x}</option>`).join("")}</select></div><button class="btn alt" id="mOpenGo" style="align-self:flex-end">${ic("calendar","sm")}Open</button></div></div>
-   <div class="panel" style="border:2px solid #c2185b"><span class="label">${ic("star","sm")} Session 10 · Checkpoint I</span><p>Rate each lesson from your videos with drop-down menus. Each student sees your strength and tip in My Feedback Record.</p><div class="row"><button class="btn" data-go="tfb">${ic("teach","sm")}Trainer Feedback</button></div></div>
+   <div class="panel" style="border:2px solid #c2185b"><span class="label">${ic("star","sm")} Session 10 · Checkpoint I</span><p>Rate each lesson from your videos with drop-down menus. Each student sees your strength and tip in My Feedback Record.</p><div class="row"><button class="btn" data-go="tfb">${ic("teach","sm")}Trainer Feedback</button><button class="btn alt" data-go="tfbsent">${ic("done","sm")}Feedback sent</button></div></div>
    <div class="panel" style="border:2px solid var(--accent)"><span class="label">${ic("star","sm")} Read-only</span><p>See each student’s Growth Path: her stars, and what is done or missing in every session.</p><div class="row"><button class="btn" data-go="sview">${ic("groups","sm")}Student View</button></div></div>
    <div class="panel"><span class="label">${MENTOR.name}</span><h1>Follow-up board</h1>
    <div class="two">
@@ -3148,6 +3170,28 @@ function wireSv(){
   document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{SV.sel=+b.dataset.sv;render("sview")});
 }
 
+function tfbSent(){
+  const c=store.get("mC",myClass());
+  return `${topbar()}${backBtn("mentor",MENTOR.name)}<div class="panel" id="tfsp"><span class="label">${MENTOR.name} · Session 10 · read only</span><h1>Feedback sent</h1>
+  <div class="tip small">What each student really received (from the Sheet). ✅ = she wrote her goal in My Feedback Record. Nothing can be changed here: to change a feedback, use Trainer Feedback.</div>
+  <div class="row"><button class="btn alt" id="tfsLoad">${ic("refresh","sm")}Refresh</button></div><div id="tfsOut"><p class="small muted">Loading…</p></div></div>`;
+}
+function wireTfbSent(){
+  const c=store.get("mC",myClass()), nm=names(c);
+  const load=async()=>{
+    const b=await loadTicks(c,10), loc=store.get("tfb|10",{});
+    if(!b||b.__agg){$("#tfsOut").innerHTML=`<p class="small muted">Not available now (no internet, or the Sheet cannot be reached).</p>`;return}
+    let nSent=0,nGoal=0;
+    const rows=nm.map(n=>{const r=b[n]||{}, t=parseV(r.tfb), g=parseV(r.recd);
+      if(t.b) nSent++; if(g.G) nGoal++;
+      const pend=!t.b&&loc[n]?`<span class="small warn">Saved on this device but not in the Sheet yet: open Trainer Feedback and Send again.</span>`:"";
+      return `<div class="qcard" style="border-left:6px solid ${t.b?"var(--accent)":"#bbb"}"><b>${esc(n)}</b> ${t.b?ic("done","sm")+" sent":"— not sent"}${g.G?" · ✅ goal written":""}
+      ${t.b?`<br><span class="small">${PEER_PTS.map(([k],i)=>k+" "+((t.r||[])[i]??"–")).join(" · ")} · Card ${t.card===""||t.card==null?"–":t.card}</span><br>⭐ ${esc(ptText(t.b))}<br>💡 ${esc(tipText(t.t))}${t.x?`<br>✍️ ${esc(t.x)}`:""}`:""}
+      ${g.G?`<br><span class="small">🎯 Her goal: ${esc(ptText(g.G))} by ${esc(g.By||"")} · first step: ${esc(g.Step||"")}</span>`:""}${pend}</div>`}).join("");
+    $("#tfsOut").innerHTML=`<p><b>${nSent} of ${nm.length}</b> students have your feedback · <b>${nGoal}</b> wrote their goal.</p>`+rows;
+  };
+  $("#tfsLoad").onclick=load; load();
+}
 function tfbScreen(){
   const c=store.get("mC",myClass()), nm=names(c), d=store.get("tfb|10",{});
   const sel=(id,opts)=>`<select id="${id}"><option value="">–</option>${opts}</select>`;
@@ -3200,6 +3244,7 @@ function render(r){
   else if(kind==="report") html=report(); else if(kind==="matrix") html=matrix();
   else if(kind==="mentor") html=mentor();
   else if(kind==="tfb") html=mentorOn?tfbScreen():mentor();
+  else if(kind==="tfbsent") html=mentorOn?tfbSent():mentor();
   else if(kind==="sview") html=mentorOn?svScreen():mentor();
   else if(kind==="game") html=gameScreen(+arg,+(arg2||0));
   else if(kind==="rev1") html=rev1Screen();
@@ -3223,6 +3268,7 @@ function render(r){
   if(kind==="start") wireStart();
   if(kind==="mentor") wireMentor(); else {wireMentor._auto=false; clearInterval(MAUTO)}
   if(kind==="tfb"&&mentorOn) wireTfb();
+  if(kind==="tfbsent"&&mentorOn) wireTfbSent();
   if(kind==="sview"&&mentorOn) wireSv();
   if(kind==="game") wireGame(+arg,+(arg2||0));
   if(kind==="rev1") wireRev1();
