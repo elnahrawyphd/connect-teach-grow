@@ -363,7 +363,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.2.1", updated:"25 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.3.0", updated:"25 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -407,7 +407,11 @@ const GAMES = {
  12:[{step:"Step 2",type:"quiz",title:"Right or Wrong Closure?",how:"Read each ending of a lesson. Tap Right or Wrong. A good closure: every student shares, and the teacher sees it.",
      hint:"Ask two questions: Does every student share? Does the teacher see it? Two yes = Right.",
      qs:[{q:"“The bell! OK, goodbye.”",o:["Right","Wrong"],a:1,why:"Wrong: no student shares anything."},{q:"“Write one new word from today on the exit ticket.”",o:["Right","Wrong"],a:0,why:"Right: every student writes, and the teacher sees all the answers."},{q:"“Any questions? No? Goodbye.”",o:["Right","Wrong"],a:1,why:"Wrong: the teacher does not know who learned."},{q:"“Show me 1, 2, or 3 fingers: how well can you use the word ‘smart’?”",o:["Right","Wrong"],a:0,why:"Right: every student shows, quickly."},{q:"“Now we start a new reading.”",o:["Right","Wrong"],a:1,why:"Wrong: new work at the end, and no summary."}],
-     pairs:[["“The bell! OK, goodbye.”","Wrong: no student shares anything."],["“Write one new word from today on the exit ticket.”","Right: every student writes, and the teacher sees all the answers."],["“Any questions? No? Goodbye.”","Wrong: the teacher does not know who learned."],["“Show me 1, 2, or 3 fingers: how well can you use the word ‘smart’?”","Right: every student shows, quickly."],["“Now we start a new reading.”","Wrong: new work at the end, and no summary."]]}]
+     pairs:[["“The bell! OK, goodbye.”","Wrong: no student shares anything."],["“Write one new word from today on the exit ticket.”","Right: every student writes, and the teacher sees all the answers."],["“Any questions? No? Goodbye.”","Wrong: the teacher does not know who learned."],["“Show me 1, 2, or 3 fingers: how well can you use the word ‘smart’?”","Right: every student shows, quickly."],["“Now we start a new reading.”","Wrong: new work at the end, and no summary."]]}],
+ 13:[{step:"Step 2",type:"quiz",title:"Read the Bars, Decide Now",how:"Read how many students are right. What do you do now? Tap one decision.",
+     hint:"Most are right = move on. About half = one more example. Few = re-teach now.",
+     qs:[{q:"9 of 10 students are right.",o:["Move on", "One more example", "Re-teach now"],a:0,why:"Most are right, so I move on."},{q:"2 of 10 students are right.",o:["Move on", "One more example", "Re-teach now"],a:2,why:"Few are right, so I re-teach now."},{q:"5 of 10 students are right.",o:["Move on", "One more example", "Re-teach now"],a:1,why:"About half are right: one more example, then I ask again."},{q:"27 of 30 students are right.",o:["Move on", "One more example", "Re-teach now"],a:0,why:"Most are right, so I move on."},{q:"7 of 30 students are right.",o:["Move on", "One more example", "Re-teach now"],a:2,why:"Few are right, so I re-teach now."}],
+     pairs:[["9 of 10 students are right.","Move on: Most are right, so I move on."],["2 of 10 students are right.","Re-teach now: Few are right, so I re-teach now."],["5 of 10 students are right.","One more example: About half are right: one more example, then I ask again."],["27 of 30 students are right.","Move on: Most are right, so I move on."],["7 of 30 students are right.","Re-teach now: Few are right, so I re-teach now."]]}]
 };
 const gameName=(s,g)=>`S${s} ${g.step} – ${g.title}`;
 const gameLink=(s,i)=>APP_URL+"#game:"+s+":"+(i||0);
@@ -484,7 +488,7 @@ const REUSE = {
  10:{pre:["What are the parts of a good lesson opening?","How can feedback help a new teacher?"],pick:[["Idea","Two Stars and a Wish (Saskatchewan Teachers’ Federation)"],["Website","Edutopia 60-Second Strategy: Peer Review"]]},
  11:{pre:["Why do students need roles in group work?","How can students write together on one screen?"],pick:[["Website","Edutopia 60-Second Strategy: Cooperative Learning Roles"],["Tool","Microsoft co-authoring guide"]]},
  12:{pre:["What is a lesson closure?","Why do teachers use an exit ticket?"],pick:[["Website","HMH: What Is an Exit Ticket?"],["Idea","Word of the Day closure (The TEFL Org)"]]},
- 13:{pick:[["Tool","Kahoot teacher guide"],["Website","Edutopia: 3 Tips for Better Peer Feedback"]]},
+ 13:{pre:["How can a teacher know, during the lesson, that students understand?", "What can a teacher do when many students answer wrong?"],pick:[["Tool","Kahoot!: How to make a kahoot"],["Website","Edutopia: 3 Tips for Better Peer Feedback"]]},
  14:{pre:["What is the difference between Augmentation and Modification?","Which activity from Sessions 11–13 changed the task the most for students?"],pick:[["Website","3P Learning: The SAMR Model Explained"],["Tool","Vocaroo (online voice recorder)"]]},
  15:{pick:[["Website","Kathy Schrock: SAMR"],["Tool","Book Creator"]]},
  16:{pick:[["Idea","Backward Design (EdGlossary)"],["Website","TeachingEnglish: Lesson plans"]]},
@@ -502,7 +506,7 @@ const AITRY = {
  10:{t:"One small step for my goal",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Give me ONE small first step I can practise in 5 minutes at home for my goal. Simple English, maximum 20 words. (At home only: no AI during the rounds.)",work:"[my goal]"},
  11:{t:"Is our task fair?",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Here is my group task for Grade 5 students. Is it fair for every student? Give me ONE small change. Simple English, maximum 30 words. (No names.)",work:"[our Task Brief, no names]"},
  12:{t:"Improve our exit ticket",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Here is my exit ticket for Grade 5 students, Egypt’s New City. Are the questions clear and short? Suggest ONE small change. Simple English, maximum 30 words. (No names.)",work:"[our two questions, no names]"},
- 13:{t:"Write my own live question",tool:"Gemini",alt:"ChatGPT",task:"Help me write one live check question with four short answers for my lesson.",work:"[my lesson topic]"},
+ 13:{t:"Write a live question",tool:"Gemini",alt:"Claude",task:"I am a student teacher. Write ONE quiz question for Grade 5 students about my lesson topic. Give three short choices and only one right answer. Simple English. (No names.)",work:"[my lesson topic]"},
  14:{t:"One tip for my upgrade",tool:"Gemini",alt:"Copilot",task:"Give me one tip to change my task so students work together (Modification). (No AI during the rounds.)",work:"[my activity]"},
  15:{t:"Redefinition ideas",tool:"Gemini",alt:"ChatGPT",task:"Give me two Redefinition ideas: a task with a real audience outside the class that needs technology.",work:"[my unit and lesson]"},
  16:{t:"A first draft of my plan lines",tool:"Gemini",alt:"Claude",task:"Write a first draft of these lesson plan lines in simple English. I will check and change them.",work:"[my objective and steps]"},
@@ -665,6 +669,7 @@ const TOOLS = [
  {id:"talk",sec:"teach",s:9,ic:"chat",t:"Teacher Talk",d:"Short, clear classroom English.",how:"Tap a phrase to hear it. Keep it under eight words.",dig:"Cambridge Dictionary",paper:"Phrase card",pv:["Open your books, please.","Work with your partner.","Hands up!"],kw:"classroom language instructions"},
  {id:"groups",sec:"teach",s:11,ic:"teams",t:"Group Maker",d:"Fair groups and a role card for everyone in one click.",how:"Tap Our class (or write names). Choose 3. Tap Make groups.",dig:"Wheel of Names",paper:"Count off 1, 2, 3",pv:["10 students: 3 + 3 + 4","Role cards: Reader, Writer, Speaker, Timekeeper"],kw:"groups pairs collaboration roles"},
  {id:"exit",sec:"check",s:12,ic:"ticket",t:"Exit Ticket Maker",d:"Two quick questions, 3 minutes, and a decision (like Handout 3).",how:"Write the topic and the three words. Tap Copy. Paste in Forms.",dig:"Microsoft Forms",paper:"Exit slip",pv:["Which new word did you learn? (choice)","One question I still have","Most chose ___, so next lesson I will ___."],kw:"closure exit ticket chart decision forms"},
+ {id:"pulse",sec:"check",s:13,ic:"traffic",t:"Pulse",d:"Clear, Almost, or Not yet: one tap, live count.",how:"Students tap one face. The teacher sees the numbers and decides now.",dig:"Teams reactions",paper:"Thumbs up, sideways, down",pv:["Clear · Almost · Not yet","The class screen shows numbers only"],kw:"pulse check clear not yet live count formative"},
  {id:"quick",sec:"check",s:13,ic:"traffic",t:"Quick Check + Feedback Starters",d:"Traffic light check and kind feedback.",how:"Students show green, yellow or red. Use a starter.",dig:"Teams reactions",paper:"Colour cards",pv:["Green: I can do it.","Yellow: I need one more example.","Red: Please help me."],kw:"feedback formative check"},
  {id:"games",sec:"check",s:6,ic:"play",t:"Session Games",d:"Play each session's game. Your score goes to your teacher.",how:"Choose a game. Play. Your score is saved when you finish.",dig:"Teams Learning Activities (Matching)",paper:"Game cards on paper (backup slide)",pv:["Session 6: Match It! The Warm-Up Recipe","Practice: Places in Our Community"],kw:"game games play matching flashcards quiz score"},
  {id:"tasks",sec:"grow",s:5,ic:"tasks",t:"My Tasks",d:"What to do before, during and after.",how:"Choose your class and name. Tick each task.",dig:"Teams post",paper:"Task list in the handouts",kw:"tracker homework journal ai try"},
@@ -792,7 +797,11 @@ const AGX = {
  12:{solved:["“I chose a Forms exit ticket because I can see every student’s answer in one chart.”","Present (practical-evaluative): a choice at the end of a lesson.","What happened: the lesson was near the bell.","My choice: a 3-minute exit ticket in Forms.","Why: I can see every student’s answer in one chart."],
   I:"Before, my lessons ended when the bell rang, so today I planned 3 minutes for closure.",
   P:"I chose a Forms exit ticket because I can see every student’s answer in one chart.",
-  F:"Next time, I will read the chart before I plan the next lesson."}
+  F:"Next time, I will read the chart before I plan the next lesson."},
+ 13:{solved:["“Only 3 of 7 students were right, so I gave one more example because they needed help now.”","Present (practical-evaluative): a choice during the lesson.","What happened: only 3 of 7 students were right.","My choice: one more example, at once.","Why: they needed help now."],
+  I:"Before, I asked “Do you understand?”, so today I asked one live question.",
+  P:"Only 3 of 7 students were right, so I gave one more example because they needed help now.",
+  F:"Next time, I will use a rating form because clear points make feedback fair."}
 };
 const agx = () => AGX[current()]||null;
 
@@ -830,10 +839,10 @@ const AGO = {
     P:{h:["Our group had to close the lesson in 3 minutes","The bell was near","Most students chose “not sure”"],c:["chose a Forms exit ticket","asked one quick closing question","decided to teach the word again"]},
     F:{h:["Today the chart showed what every student learned","Today our closure took too long","Today I learned four closure moves"],c:["read the chart before I plan the next lesson","keep 3 minutes for closure","end every lesson with Say, Show, Write, or Decide"]},
     w:["I can see every student’s answer in one chart","I need to know what students learned","every student must share before the bell","the next lesson starts from what students know"]},
- 13:{I:{h:["In Session 12 the exit ticket showed mistakes","Before, I gave feedback only at the end","In Session 12 my closing question helped me"],c:["checked answers during the lesson","gave feedback after each task","used a quick check in the middle"]},
-    P:{h:["Many students chose the wrong answer","One student was quiet","The quick check showed a hard word"],c:["explained it again with an example","asked her an easy question first","taught the hard word again"]},
-    F:{h:["Today the quick check showed me who needs help","Today my feedback was clear","Today I learned feedback starters"],c:["check learning during every lesson","use a feedback starter for each answer","follow up with students who need help"]},
-    w:["I can help students in time","students need to know how to improve","no student should be left behind"]},
+ 13:{I:{h:["Before, I asked “Do you understand?”","In Session 12 the chart helped me plan the next lesson","Before, my feedback was only “Good”"],c:["asked one live question","read the bars before I moved on","used clear points from 1 to 4"]},
+    P:{h:["Only 3 of 7 students were right","Most students were right","Some students tapped “Not yet”"],c:["gave one more example","moved on","said the rule again with one example"]},
+    F:{h:["Today the bars showed who needs help","Today our form had one new point","Today I learned three decisions"],c:["ask one live question before I move on","use a rating form in group work","decide now, not after the lesson"]},
+    w:["they needed help now","I can see every student’s answer","clear points make feedback fair","I do not want to lose any student"]},
  14:{I:{h:["In Session 10 my goal was about time","In Session 13 I practised quick checks","In Session 11 the roles helped my group"],c:["worked on my Microteaching goal","added a quick check to my lesson","gave roles in my group task"]},
     P:{h:["My timekeeper said ‘Five minutes left’","My tool did not open","Students gave wrong answers"],c:["moved to my closing on time","used my Plan B","gave feedback with an example"]},
     F:{h:["Today my Peer Check gave me a new tip","Today my quick check worked well","Today I reached my goal"],c:["choose a new goal for my teaching","use quick checks in every lesson","try a higher SAMR level"]},
@@ -1516,6 +1525,7 @@ const TODAY_STEPS = {
  8:[["1","Welcome: PLN Spotlight"],["2","Handout 2: What Can Fail? (Part 1)"],["2","Game: Failure and Backup","game:8:0"],["3","Handout 3: My Plan B Card (reply in Teams)"],["4","Mini-Teach: Failure Drill (Handout 2, Part 2)"],TT_,AG_,WK_,MO_,PC_,BY_,["home","Word cards: The Nile River (optional)","game:8:1"]],
  9:[["1","Welcome: PLN Spotlight"],["2","Handout 2: Fix the Teacher Talk"],["2","Game: The Recipe","game:9:0"],["3","My Transition Card"],["4","Mini-Teach: word, then game (Baamboozle)"],["4","Handout 4: Peer Check"],TT_,AG_,WK_,PC_,["5","Handout 7: My Lesson Opening Kit (for Session 10)"],BY_,["home","Word cards: The Giving Tree (optional)","game:9:1"]],
  10:[["1","Welcome and Handout 2: Group Run Card"],["2","Game: My 15 Minutes","game:10:0"],["2","Final check of my Lesson Opening Kit (in groups)"],["3","Rounds 1 and 2: teach, then Peer Check","tool:peer"],["4","Rounds 3 and 4, then Peer Check","tool:peer"],["4","My Feedback Record: my one goal","tool:record"],TT_,AG_,WK_,PC_,BY_],
+ 13:[["1","Remember Session 12"],["1","PLN Spotlight and a real class: “Do You Understand?”"],["2","Try It: join the live quiz (Kahoot!)"],["2","Game: Read the Bars, Decide Now","game:13:0"],["2","Handout 2: Read the Bars, Decide Now (Part 1 and Part 2)"],["2","Pulse: how clear is this?","tool:pulse"],["3","Handout 3: Our Peer-Review Form (Part 1)"],["3","Handout 3: Our Live Question (Part 2)"],["4","Mini-Teach: one live question for each group"],["4","Read our ratings"],TT_,AG_,WK_,PC_,BY_,["home","Checkpoint II: choose your own lesson and tool"]],
  12:[["1","Remember Session 11"],["1","PLN Spotlight and a real class: The Bell Rings"],["2","Four closure moves: Say, Show, Write, Decide"],["2","Game: Right or Wrong Closure?","game:12:0"],["2","Handout 2: Closure Check (Part 1 and Part 2)"],["3","Try It: answer Ms. Zainab’s exit ticket"],["3","Read the chart, then decide"],["3","Handout 3: My Exit Ticket (in groups)"],["4","Mini-Teach: 3-minute closures (Task Timer)","tool:timer"],["4","The No-Repeat Round","tool:picker"],TT_,AG_,WK_,MO_,PC_,BY_],
  11:[["1","Welcome: our rules for Microteaching 2"],["1","PLN Spotlight and a real class"],["2","Four roles and a fair rule"],["2","Game: Who Does What?","game:11:0"],["2","Handout 2: Who Does What? (Part 1) and Keep, Change, Drop (Part 2)"],["3","Try It: one healthy habit each in the shared file"],["3","My group and my role card (Group Maker on the screen)"],["3","Handout 3: Our Task Brief"],["4","Mini-Teach: three writing rounds"],["4","Did everyone write?"],TT_,AG_,WK_,PC_,BY_]
 };
@@ -1539,7 +1549,7 @@ function todayList(n){
   }).join("");
 }
 /* ---------- Today in class ---------- */
-const NEW_TODAY = {11:["groups"],12:["timer"]};
+const NEW_TODAY = {11:["groups"],12:["timer"],13:["pulse"]};
 function today(arg){
   const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=NEW_TODAY[n]?TOOLS.filter(t=>NEW_TODAY[n].includes(t.id)):TOOLS.filter(t=>t.s===n);
   if(arg && !isOpenS(n)) return `${topbar()}${backBtn()}<div class="panel"><div class="jcard" style="--c:${PHASES[PHASE(n)].c}"><span class="jico">${ic(PHASE_IC[PHASE(n)])}</span><span class="jtx"><span class="jph">Phase ${PHASE(n)} · ${esc(PHASES[PHASE(n)].n)}</span><h1 style="margin:0">Session ${n}: ${esc(SESSIONS[n])}</h1><span class="muted">${ic("lock","sm")} This session opens later${sessDate(n)?" ("+esc(niceDate(sessDate(n)))+")":""}.</span></span></div></div>`;
@@ -2056,7 +2066,8 @@ function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.2.1 · 25 Dec 2026","Exit Ticket Maker now matches Handout 3: write the topic and three words; the choice question, “One question I still have”, the 3-minute time, the decision (“Most chose ___, so next lesson I will ___.”) and your My choice line are ready. Tap Copy and paste in Forms."],
+ const v=[["v2.3.0 · 25 Dec 2026","Session 13: the game Read the Bars, Decide Now (move on, one more example, or re-teach now). NEW: Pulse: tap Clear, Almost, or Not yet, and the teacher sees a live count without names. New Journal Helper ideas and Agency examples for Session 13."],
+ ["v2.2.1 · 25 Dec 2026","Exit Ticket Maker now matches Handout 3: write the topic and three words; the choice question, “One question I still have”, the 3-minute time, the decision (“Most chose ___, so next lesson I will ___.”) and your My choice line are ready. Tap Copy and paste in Forms."],
  ["v2.2.0 · 20 Dec 2026","Session 12: the game Right or Wrong Closure? (tap Right or Wrong for each lesson ending). NEW: Task Timer: write the task, tap a time, and everyone sees the task, a green, yellow, and red bar, and “Two minutes left” / “One minute left”. New Journal Helper ideas (also for the Monthly Journal, Sessions 9 to 12) and Agency examples for Session 12."],
  ["v2.1.9 · 15 Dec 2026","Session 11: the game Who Does What? (match each role with its job). Group Maker: one click for our class (3 + 3 + 4) with role cards (Reader, Writer, Speaker, Timekeeper). New Journal Helper ideas and Agency examples for Session 11. My Tasks: after each session, watch the Summary & Review video and write ONE YouTube comment. New app icon."],
  ["v2.1.8 · 3 Dec 2026","My Agency Moments: a short box at the top explains what an agency moment is and when to choose Before, Today or Next time."],["v2.1.7 · 3 Dec 2026","Today in class now follows the real order of each session (Step 1 to Step 5). My Agency Moments is simpler: choose three parts from lists made for each session (or write your own), and the app writes your sentence. Checkpoint sessions show “Your own lesson”. More fields now have lists with Other (write your own)."],["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
@@ -2178,6 +2189,16 @@ const JH = {
   why:["students know the goal","it keeps my time","it is one of the 7 points","my tip showed me what to improve"],
   learned:["a lesson opening has five parts","feedback shows what to do next","one goal is easier than many goals","a timer helps me and my students"],
   next:["ask a check question after the move","say the game number two times","speak more slowly","make my objective measurable"]},
+ 13:{words:["live question","bars","decide now","re-teach","rating 1 to 4","my choice"],
+  rate:{network:"a live quiz • my group’s form",tpack:"live bars + re-teaching + “than” sentences",agency:"I chose our new point and our decision"},
+  surprised:["everyone said “Yes” but the bars said “No”","I saw all the answers in one second","a number without a clear point is not feedback","my classmates rated us kindly"],
+  learn:["how to make my own kahoot","how to re-teach in one minute","more points for a peer-review form","how to help students who say “Not yet”"],
+  apply:["ask one live question before I move on","read the bars and decide now","use a rating form with three clear points","say “I liked ___. Next time, ___.”"],
+  happened:["in our Mini-Teach, only 3 of 7 students were right","in our Mini-Teach, most students were right","when we changed the form, we chose a new point","when I read our ratings, one point was low"],
+  did:["I gave one more example","I said the rule again","I said “So now I will move on”","I chose Speed as our new point","I read the bars aloud"],
+  why:["they needed help now","students need time to think","clear points make feedback fair","every answer is on my screen"],
+  learned:["“Do you understand?” is not a real check","the bars tell me what to do now","a good form says what a 4 looks like","kind feedback has one next step"],
+  next:["say the rule before the example","wait more before I show the answer","make my own live question","speak louder and slower"]},
  12:{words:["closure","exit ticket","chart","decision","3 minutes","my choice"],
   rate:{network:"an exit ticket • a chart • my group’s ticket",tpack:"a Forms ticket + closure moves + book words",agency:"I chose our question and our decision"},
   surprised:["the chart grew while we answered","a closure can be only 3 minutes","only one student remembered the word steel","the teacher in the real class just said “OK, goodbye!”"],
@@ -2649,6 +2670,41 @@ TOOL_WIRE.exit=()=>{
 /* ---------- Quick Check (traffic light) + Feedback Starters (S13) ---------- */
 let QC={g:0,y:0,r:0};
 const FB1=["I saw…","I liked…","You did well when…"],FB2=["Next time, …","Try to…","One more thing: …"];
+let PU={h:null,base:null,s:0,busy:false};
+const PUL=[["c","😊","Clear","I can do it","var(--ok)"],["a","😐","Almost","One more example","var(--accent)"],["n","✋","Not yet","Please say it again","var(--warn)"]];
+TOOL_SCREENS.pulse=()=>{const m=me(),nm=names(myClass());return shell("pulse",["Choose your name (one time)","Tap ONE face. Be honest!","The teacher reads the numbers and decides now"],`
+ ${m.n?`<p class="small muted">${ic("person","sm")} ${esc(m.n)}</p>`:`<div class="field"><label for="puMe">Choose your name</label><select id="puMe"><option value="">Choose your name</option>${nm.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`}
+ <span class="label">How clear is this?</span>
+ <div class="row">${PUL.map(([k,e,t,d,c])=>`<button class="btn" data-pu="${k}" aria-pressed="false" style="background:${c};color:${k==="a"?"#1b1b1b":"#fff"};flex:1;min-width:96px;flex-direction:column;padding:16px 8px"><span style="font-size:2rem" aria-hidden="true">${e}</span><b>${t}</b><span class="small">${d}</span></button>`).join("")}</div>
+ <div class="info" id="puMsg" aria-live="polite">The class screen shows numbers only, no names.</div>
+ <details id="puT"><summary class="btn alt">${ic("teach","sm")}Teacher view: live count</summary>
+ <div class="stack" style="margin-top:10px"><button class="btn" id="puNew">${ic("play","sm")}Start a new pulse</button>
+ <div id="puBox" hidden>${PUL.map(([k,e,t,d,c])=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><b style="min-width:92px">${e} ${t}</b><div style="flex:1;height:30px;background:var(--soft);border-radius:8px;overflow:hidden"><span id="puB_${k}" style="display:block;height:100%;width:0;background:${c};transition:width .5s"></span></div><b id="puN_${k}" style="font-size:1.6rem;min-width:34px;text-align:right">0</b></div>`).join("")}
+ <div class="info" id="puDec" aria-live="polite">Waiting for answers…</div></div></div></details>`,"see quiet students too: one tap from everyone, then decide now.")};
+TOOL_WIRE.pulse=()=>{
+  const s=current(), c=myClass(), N=names(c).length;
+  document.querySelectorAll("[data-pu]").forEach(b=>b.onclick=()=>{
+    const sel=$("#puMe"), n=me().n||(sel?sel.value:"");
+    if(!n){toast("Choose your name first");if(sel)sel.focus();return}
+    if(!me().n) store.set("me",{c,n});
+    document.querySelectorAll("[data-pu]").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.outline=on?"4px solid var(--ink)":"none";x.style.opacity=on?1:.55});
+    const v=b.dataset.pu+"|"+Date.now(); store.set("pulse",{s,v});
+    $("#puMsg").textContent="Sending…";
+    sendTick(c,s,n,"pulse",v).then(ok=>{const e=$("#puMsg");if(e)e.innerHTML=ok?"<b>Sent ✓</b> Look at the teacher’s screen. You can change your answer.":DEMO?"Demo: nothing is sent.":"Saved on this phone. If the internet is slow, show your thumb: up, sideways, or down."});
+  });
+  const show=d=>{if(!$("#puBox"))return;const q={c:0,a:0,n:0};
+    Object.entries(d||{}).forEach(([n,r])=>{const v=r&&r.pulse?String(r.pulse):"";if(v&&v!==(PU.base||{})[n]&&q[v[0]]!==undefined)q[v[0]]++});
+    const t=q.c+q.a+q.n;["c","a","n"].forEach(k=>{$("#puN_"+k).textContent=q[k];$("#puB_"+k).style.width=(t?100*q[k]/t:0)+"%"});
+    $("#puDec").innerHTML=!t?"Waiting for answers…":`<b>${t} of ${N} answered.</b> `+(q.c/t>=2/3?`<b class="ok">So now I will move on.</b>`:q.n/t<1/2?`<b>So now I will give one more example.</b>`:`<b class="warn">So now I will say it again in a new way.</b>`)};
+  const poll=async()=>{if(ROUTE!=="tool:pulse"){clearInterval(PU.h);return} if(PU.busy)return;PU.busy=true;const d=await loadTicks(c,s);PU.busy=false;if(d&&!d.__agg)show(d);else if($("#puDec"))$("#puDec").textContent=DEMO?"Demo class.":"Cannot reach the Sheet. Use thumbs: up, sideways, down."};
+  clearInterval(PU.h);
+  $("#puNew").onclick=async()=>{const b=$("#puNew");b.disabled=true;
+    if(DEMO){PU.base={};$("#puBox").hidden=false;show({a:{pulse:"c|1"},b:{pulse:"c|1"},c:{pulse:"c|1"},d:{pulse:"a|1"},e:{pulse:"c|1"},f:{pulse:"n|1"},g:{pulse:"c|1"}});b.disabled=false;return}
+    if(NET!==true) await connect(); const d=await loadTicks(c,s); if(!$("#puNew"))return; b.disabled=false;
+    if(!d||d.__agg){$("#puBox").hidden=false;$("#puDec").textContent="Cannot reach the Sheet. Use thumbs: up, sideways, down.";return}
+    PU.base={};Object.entries(d).forEach(([n,r])=>{if(r&&r.pulse)PU.base[n]=String(r.pulse)});
+    $("#puBox").hidden=false;b.innerHTML=ic("refresh","sm")+"Start again";show({});toast("Students can tap now");clearInterval(PU.h);PU.h=setInterval(poll,4000);logUse("pulse","start")};
+};
 TOOL_SCREENS.quick=()=>shell("quick",["Students show a colour","Tap the colours you see","Decide now"],`
  <div class="row">${[["g","Green","I can do it","var(--ok)"],["y","Yellow","One more example","var(--accent)"],["r","Red","Please help me","var(--warn)"]].map(([k,t,d,c])=>`<button class="btn" data-qc="${k}" style="background:${c};color:#1b1b1b;flex:1;min-width:100px;flex-direction:column;padding:14px"><b style="font-size:1.4rem" data-qn="${k}">0</b>${t}<span class="small">${d}</span></button>`).join("")}</div>
  <div class="bar" style="height:16px;display:flex"><span id="qcG" style="background:var(--ok);border-radius:0;width:0"></span><span id="qcY" style="background:var(--accent);border-radius:0;width:0"></span><span id="qcR" style="background:var(--warn);border-radius:0;width:0"></span></div>
