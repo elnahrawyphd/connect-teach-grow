@@ -363,7 +363,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.2.0", updated:"20 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.2.1", updated:"25 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -664,7 +664,7 @@ const TOOLS = [
  {id:"planb",sec:"teach",s:8,ic:"buoy",t:"Plan B Cards + School Day Kit",d:"What to do when something fails.",how:"Tap the problem. Read the Plan B.",dig:"Teams post",paper:"Plan B cards",pv:["No internet → paper version","No projector → book + board","Students finish early → extra task"],kw:"plan b contingency problem"},
  {id:"talk",sec:"teach",s:9,ic:"chat",t:"Teacher Talk",d:"Short, clear classroom English.",how:"Tap a phrase to hear it. Keep it under eight words.",dig:"Cambridge Dictionary",paper:"Phrase card",pv:["Open your books, please.","Work with your partner.","Hands up!"],kw:"classroom language instructions"},
  {id:"groups",sec:"teach",s:11,ic:"teams",t:"Group Maker",d:"Fair groups and a role card for everyone in one click.",how:"Tap Our class (or write names). Choose 3. Tap Make groups.",dig:"Wheel of Names",paper:"Count off 1, 2, 3",pv:["10 students: 3 + 3 + 4","Role cards: Reader, Writer, Speaker, Timekeeper"],kw:"groups pairs collaboration roles"},
- {id:"exit",sec:"check",s:12,ic:"ticket",t:"Exit Ticket Maker",d:"Three closing questions.",how:"Choose three questions. Copy them to Forms.",dig:"Microsoft Forms",paper:"Exit slip",pv:["One thing I learned…","One word I can spell…","One question I still have…"],kw:"closure exit ticket"},
+ {id:"exit",sec:"check",s:12,ic:"ticket",t:"Exit Ticket Maker",d:"Two quick questions, 3 minutes, and a decision (like Handout 3).",how:"Write the topic and the three words. Tap Copy. Paste in Forms.",dig:"Microsoft Forms",paper:"Exit slip",pv:["Which new word did you learn? (choice)","One question I still have","Most chose ___, so next lesson I will ___."],kw:"closure exit ticket chart decision forms"},
  {id:"quick",sec:"check",s:13,ic:"traffic",t:"Quick Check + Feedback Starters",d:"Traffic light check and kind feedback.",how:"Students show green, yellow or red. Use a starter.",dig:"Teams reactions",paper:"Colour cards",pv:["Green: I can do it.","Yellow: I need one more example.","Red: Please help me."],kw:"feedback formative check"},
  {id:"games",sec:"check",s:6,ic:"play",t:"Session Games",d:"Play each session's game. Your score goes to your teacher.",how:"Choose a game. Play. Your score is saved when you finish.",dig:"Teams Learning Activities (Matching)",paper:"Game cards on paper (backup slide)",pv:["Session 6: Match It! The Warm-Up Recipe","Practice: Places in Our Community"],kw:"game games play matching flashcards quiz score"},
  {id:"tasks",sec:"grow",s:5,ic:"tasks",t:"My Tasks",d:"What to do before, during and after.",how:"Choose your class and name. Tick each task.",dig:"Teams post",paper:"Task list in the handouts",kw:"tracker homework journal ai try"},
@@ -2056,7 +2056,8 @@ function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.2.0 · 20 Dec 2026","Session 12: the game Right or Wrong Closure? (tap Right or Wrong for each lesson ending). NEW: Task Timer: write the task, tap a time, and everyone sees the task, a green, yellow, and red bar, and “Two minutes left” / “One minute left”. New Journal Helper ideas (also for the Monthly Journal, Sessions 9 to 12) and Agency examples for Session 12."],
+ const v=[["v2.2.1 · 25 Dec 2026","Exit Ticket Maker now matches Handout 3: write the topic and three words; the choice question, “One question I still have”, the 3-minute time, the decision (“Most chose ___, so next lesson I will ___.”) and your My choice line are ready. Tap Copy and paste in Forms."],
+ ["v2.2.0 · 20 Dec 2026","Session 12: the game Right or Wrong Closure? (tap Right or Wrong for each lesson ending). NEW: Task Timer: write the task, tap a time, and everyone sees the task, a green, yellow, and red bar, and “Two minutes left” / “One minute left”. New Journal Helper ideas (also for the Monthly Journal, Sessions 9 to 12) and Agency examples for Session 12."],
  ["v2.1.9 · 15 Dec 2026","Session 11: the game Who Does What? (match each role with its job). Group Maker: one click for our class (3 + 3 + 4) with role cards (Reader, Writer, Speaker, Timekeeper). New Journal Helper ideas and Agency examples for Session 11. My Tasks: after each session, watch the Summary & Review video and write ONE YouTube comment. New app icon."],
  ["v2.1.8 · 3 Dec 2026","My Agency Moments: a short box at the top explains what an agency moment is and when to choose Before, Today or Next time."],["v2.1.7 · 3 Dec 2026","Today in class now follows the real order of each session (Step 1 to Step 5). My Agency Moments is simpler: choose three parts from lists made for each session (or write your own), and the app writes your sentence. Checkpoint sessions show “Your own lesson”. More fields now have lists with Other (write your own)."],["v2.1.6 · 3 Dec 2026","A direct link for guests (supervisors and examiners): adding #demo to the app address opens the Program map with a sample class (Student A–I). No real student data is shown, and nothing is sent."],["v2.1.5 · 2 Dec 2026","My Agency Moments: the example now changes with each session, and the screen shows today’s moments first (earlier ones are in a closed list)."],["v2.1.4 · 30 Nov 2026","Session 10 (Checkpoint I) is on Wednesday 2 December: the last session of Microteaching 1. The review path is now called Microteaching 1 Review, and your goal is your goal for Microteaching 2."],["v2.1.3 · 17 Nov 2026","Microteaching 1 Review is open now on the home screen. NEW: each of the 10 stops ends with a short situation from a school in Egypt: What would you do? Write your answer, then tap Show a model answer to compare."],["v2.1.2 · 14 Nov 2026","Stars now come from real work: Pre-Session answers and PLN posts are checked against Padlet by the teacher (green ✓ checked / red not found). Games, Peer Check, My Feedback Record and attendance were already automatic."],["v2.1.1 · 14 Nov 2026","Mentor Desk: Student View (read-only Growth Path of each student)."],
  ["v2.1.0 · 13 Nov 2026","NEW: My Feedback Record (GROW): read your group’s Peer Check and, later, Ms. Zainab’s feedback; write your choice and your one goal for Microteaching 2, then Send. No paper needed."],
@@ -2607,26 +2608,41 @@ TOOL_WIRE.groups=()=>{
 };
 
 /* ---------- Exit Ticket Maker (S12) ---------- */
-const EXQ=["One thing I learned today is…","One new word I can spell is…","One question I still have is…","Write one sentence with today's word.","Draw and label one new word.","How do you feel about today's lesson? 😀 😐 😟"];
-TOOL_SCREENS.exit=()=>shell("exit",["Write the topic","Choose three questions","Copy them to Forms"],`
- ${solved("Grade 5 · Egypt's New City · 3-minute exit ticket",[["ticket","One thing I learned today is…"],["journal","Write one sentence with today's word."],["info","One question I still have is…"],["traffic","Decide: most correct → move on · some → one more example · few → re-teach."]])}
+const EXQ1=["Which new word did you learn today?","Which word is new for you today?","Which fact do you remember from today?"];
+const EXQ2=["One question I still have:","One thing I still find difficult:"];
+const EXQ3=["Write one sentence with today's word.","How do you feel about today's lesson? 😀 😐 😟","One thing I learned today is…"];
+const EXDO=["practise the words most students did not choose","teach the word again with a picture","start with a short game of the new words","answer the questions students still have"];
+const EXWHY=["it makes the chart at once","every student answers","I can see every answer in one place","it takes only 3 minutes"];
+TOOL_SCREENS.exit=()=>shell("exit",["Write the topic and three words","Check the two questions","Copy, then paste in Forms"],`
+ ${solved("Grade 5 · Egypt's New City · a 3-minute exit ticket",[["ticket","Q1 (choice): Which new word did you learn today? smart • steel • reduce • not sure"],["info","Q2 (short answer): One question I still have:"],["timer","Time: 3 minutes, before the bell."],["target","Decision: Most chose “smart”, so next lesson I will practise “steel” and “reduce”."]])}
  ${exBtns("exEx","exClr")}
  <div class="field"><label for="exT">${L2("book","Lesson topic")}</label><input id="exT" placeholder="Egypt's New City" autocomplete="off"><span class="model">${ic("bulb","sm")}<span>Model: <i>Egypt's New City</i></span></span></div>
- ${[1,2,3].map(i=>pick("ex"+i,"exit_q",EXQ,L2("ticket","Question "+i),"","Model: <i>"+esc(EXQ[i-1])+"</i>","Choose…")).join("")}
+ <div class="field"><label for="exW">${L2("journal","Three words from the lesson (the choices)")}</label><input id="exW" placeholder="smart, steel, reduce" autocomplete="off"><span class="model">${ic("bulb","sm")}<span>Write them with commas. “not sure” is added for you.</span></span></div>
+ ${pick("ex1","exit_q1",EXQ1,L2("ticket","Question 1 (a choice)"),"","Model: <i>"+esc(EXQ1[0])+"</i>","")}
+ ${pick("ex2","exit_q2",EXQ2,L2("info","Question 2 (a short answer)"),"","Model: <i>"+esc(EXQ2[0])+"</i>","")}
+ ${pick("ex3","exit_q3",EXQ3,L2("layers","Question 3 (optional)"),"","Leave it empty for a 2-question ticket.","No third question")}
+ ${pick("exD","exit_do",EXDO,L2("target","Decision: Most chose ___, so next lesson I will…"),"","Model: <i>"+esc(EXDO[0])+"</i>","")}
+ ${pick("exY","exit_why",EXWHY,L2("bulb","My choice: I chose Microsoft Forms because…"),"","Model: <i>"+esc(EXWHY[0])+"</i>","")}
  <span class="label">My exit ticket</span><div class="out" id="exOut"></div><div id="exChk"></div>
- ${actRow("exCopy","exOut",`<a class="lk" href="https://forms.office.com" target="_blank" rel="noopener">${ic("ext","sm")}Open Microsoft Forms</a>`)}`,"read the answers the same day. They tell you how to start the next lesson.");
+ ${actRow("exCopy","exOut",`<a class="lk" href="https://forms.office.com" target="_blank" rel="noopener">${ic("ext","sm")}Open Microsoft Forms</a>`)}`,"read the chart the same day. Say: “Most chose ___, so next lesson I will ___.” Never write family names in a form.");
 TOOL_WIRE.exit=()=>{
-  const f=()=>{const t=$("#exT").value.trim(),q=[1,2,3].map(i=>val("ex"+i));
-    $("#exOut").innerHTML=`<b>Exit ticket · ${esc(t||"___")}</b><ol class="steps2">${q.map(x=>`<li>${esc(x||"___")}</li>`).join("")}</ol>`;
-    const set=q.filter(Boolean);
-    $("#exChk").innerHTML=checks([t?[true,"Topic written."]:[false,"Write the lesson topic."],set.length===3?[true,"Three questions."]:[false,`Choose ${3-set.length} more question(s).`],
-      new Set(set).size===set.length?[true,"No question twice."]:[false,"Two questions are the same. Change one."],set.every(x=>x.split(/\s+/).length<=14)?[true,"Short questions."]:[null,"One question is long. Keep it short."]]);
-    aiNote("exitAI",[1,2,3].some(i=>isOther("ex"+i)));return `Exit ticket: ${t}\n`+q.map((x,i)=>`${i+1}. ${x}`).join("\n")};
-  [1,2,3].forEach(i=>wirePick("ex"+i,f));$("#exT").addEventListener("input",f);
-  $("#exEx").onclick=()=>{$("#exT").value="Egypt's New City";setPick("ex1",EXQ[0]);setPick("ex2",EXQ[3]);setPick("ex3",EXQ[2]);f()};
-  $("#exClr").onclick=()=>{$("#exT").value="";[1,2,3].forEach(i=>setPick("ex"+i,""));f()};
+  const words=()=>$("#exW").value.split(/[,،;]+/).map(x=>x.trim()).filter(Boolean).slice(0,4);
+  const f=()=>{const t=$("#exT").value.trim(),w=words(),q1=val("ex1"),q2=val("ex2"),q3=val("ex3"),dd=val("exD"),wy=val("exY");
+    const ch=w.concat(["not sure"]);
+    $("#exOut").innerHTML=`<b>Exit ticket · ${esc(t||"___")}</b><ol class="steps2"><li>${esc(q1||"___")} <i>(choice: ${esc(ch.join(" • "))})</i></li><li>${esc(q2||"___")} <i>(short answer)</i></li>${q3?`<li>${esc(q3)}</li>`:""}</ol>
+      <p>${ic("timer","sm")} Time: 3 minutes, before the bell.</p><p>${ic("target","sm")} Decision: Most chose ___, so next lesson I will ${esc(dd||"___")}.</p><p>${ic("bulb","sm")} My choice: I chose Microsoft Forms because ${esc(wy||"___")}.</p>`;
+    $("#exChk").innerHTML=checks([t?[true,"Topic written."]:[false,"Write the lesson topic."],
+      w.length>=3?[true,"Three choices + “not sure”."]:[false,`Write ${3-w.length} more word(s) for the choices.`],
+      q1&&q2?[true,"Two short questions."]:[false,"Choose Question 1 and Question 2."],
+      dd?[true,"Decision ready."]:[false,"Choose what you will do next lesson."],
+      [q1,q2,q3].filter(Boolean).every(x=>x.split(/\s+/).length<=14)?[true,"Short questions."]:[null,"One question is long. Keep it short."]]);
+    aiNote("exitAI",["ex1","ex2","ex3"].some(isOther));
+    return `Exit ticket: ${t}\n1. ${q1} (choice: ${ch.join(" / ")})\n2. ${q2} (short answer)`+(q3?`\n3. ${q3}`:"")+`\nTime: 3 minutes, before the bell.\nDecision: Most chose ___, so next lesson I will ${dd||"___"}.\nMy choice: I chose Microsoft Forms because ${wy||"___"}.`};
+  ["ex1","ex2","ex3","exD","exY"].forEach(i=>wirePick(i,f));$("#exT").addEventListener("input",f);$("#exW").addEventListener("input",f);
+  $("#exEx").onclick=()=>{$("#exT").value="Egypt's New City";$("#exW").value="smart, steel, reduce";setPick("ex1",EXQ1[0]);setPick("ex2",EXQ2[0]);setPick("ex3","");setPick("exD",EXDO[0]);setPick("exY",EXWHY[0]);f()};
+  $("#exClr").onclick=()=>{$("#exT").value="";$("#exW").value="";setPick("ex3","");setPick("ex1",EXQ1[0]);setPick("ex2",EXQ2[0]);setPick("exD",EXDO[0]);setPick("exY",EXWHY[0]);f()};
   $("#exCopy").onclick=()=>{copy(f());logUse("exit","copy")};
-  wireAI("exitAI",()=>AIP(AITRY[12].task,f()),()=>({tip:"Mix the questions: one to show learning, one to use the word, one to ask.",ex:"Learned · Use the word · Question."}));
+  wireAI("exitAI",()=>AIP(AITRY[12].task,f()),()=>({tip:"Keep two short questions: one choice to show learning, one short answer to ask.",ex:"Choice · Question · Decision."}));
   f();
 };
 
