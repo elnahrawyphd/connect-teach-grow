@@ -228,7 +228,7 @@ textarea{min-height:96px}
 .guide b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#1b1b1b;font-size:.8rem}
 .linkb{background:none;border:0;color:var(--plan);text-decoration:underline;padding:0;font-size:inherit}
 .qcard{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.yn{display:flex;gap:8px}
+.yn{flex-wrap:wrap;display:flex;gap:8px}
 .tmtask{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:4px 0 6px;min-height:1.2em}
 .tmbar{height:16px;border-radius:9px;background:var(--soft);overflow:hidden;max-width:520px;margin:8px auto 4px}.tmbar i{display:block;height:100%;width:100%;background:#2e9d5b;transition:width .9s linear}
 .tmmsg{font-weight:800;font-size:1.25rem;min-height:1.4em;color:#b23a48}.tmmsg.pop{animation:tmpop .6s ease}@keyframes tmpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -363,7 +363,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.5.0", updated:"27 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.6.0", updated:"27 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -415,7 +415,11 @@ const GAMES = {
  15:[{step:"Step 2",type:"quiz",title:"M or R?",how:"Read each task. Is it M or R? Ask the three questions: new product? real audience? impossible on paper?",
      hint:"Who sees the work? Only our class = M. People outside the class, and paper cannot do it = R.",
      qs:[{"q": "Students record a podcast. A class in another school listens.", "o": ["M: Modification", "R: Redefinition"], "a": 1, "why": "R: a new product, a real audience, and paper has no voice."}, {"q": "Students write one story together in a shared file, for our class.", "o": ["M: Modification", "R: Redefinition"], "a": 0, "why": "M: they work together, but only our class reads it."}, {"q": "Students comment on each other’s sentences on Padlet, in class.", "o": ["M: Modification", "R: Redefinition"], "a": 0, "why": "M: the task changes, but nobody outside the class sees it."}, {"q": "Students make a video tour of a village. Their families watch it at home.", "o": ["M: Modification", "R: Redefinition"], "a": 1, "why": "R: a new product, a real audience, and paper cannot move or speak."}, {"q": "Students make a digital poster with their voices. Visitors to the school listen.", "o": ["M: Modification", "R: Redefinition"], "a": 1, "why": "R: a new product, a real audience, and paper has no voice."}],
-     pairs:[["Students record a podcast. A class in another school listens.", "Redefinition: a new product, a real audience, and paper has no voice."], ["Students write one story together in a shared file, for our class.", "Modification: they work together, but only our class reads it."], ["Students comment on each other’s sentences on Padlet, in class.", "Modification: the task changes, but nobody outside the class sees it."], ["Students make a video tour of a village. Their families watch it at home.", "Redefinition: a new product, a real audience, and paper cannot move or speak."], ["Students make a digital poster with their voices. Visitors to the school listen.", "Redefinition: a new product, a real audience, and paper has no voice."]]}]
+     pairs:[["Students record a podcast. A class in another school listens.", "Redefinition: a new product, a real audience, and paper has no voice."], ["Students write one story together in a shared file, for our class.", "Modification: they work together, but only our class reads it."], ["Students comment on each other’s sentences on Padlet, in class.", "Modification: the task changes, but nobody outside the class sees it."], ["Students make a video tour of a village. Their families watch it at home.", "Redefinition: a new product, a real audience, and paper cannot move or speak."], ["Students make a digital poster with their voices. Visitors to the school listen.", "Redefinition: a new product, a real audience, and paper has no voice."]]}],
+ 16:[{step:"Step 2",type:"quiz",title:"Where Does It Go?",how:"Read each activity. Which part of the lesson is it?",
+     hint:"Warm-up = start. Presentation = new words. Practice = students make one thing together. Quick check = the teacher sees what they know. Closure = the last minutes.",
+     qs:[{"q": "Students look at a food picture and vote for their favourite in Slido.", "o": ["Warm-up", "Practice", "Closure"], "a": 0, "why": "A3: it starts the lesson and uses what students know."}, {"q": "The teacher shows a picture, says the word, and uses it in a sentence.", "o": ["Warm-up", "Presentation", "End task"], "a": 1, "why": "B1: students meet the new words, step by step."}, {"q": "Students write one class menu together in a shared file.", "o": ["Presentation", "Practice", "Closure"], "a": 1, "why": "B2: students make one thing together."}, {"q": "Students answer one live question. The teacher looks at the bars and decides.", "o": ["Warm-up", "Quick check", "End task"], "a": 1, "why": "C1: the answers tell the teacher what to do next."}, {"q": "Students write one new word on an exit ticket.", "o": ["Presentation", "Practice", "Closure"], "a": 2, "why": "B3: students say what they learned."}],
+     pairs:[["Students look at a food picture and vote for their favourite in Slido.", "Warm-up: A3: it starts the lesson and uses what students know."], ["The teacher shows a picture, says the word, and uses it in a sentence.", "Presentation: B1: students meet the new words, step by step."], ["Students write one class menu together in a shared file.", "Practice: B2: students make one thing together."], ["Students answer one live question. The teacher looks at the bars and decides.", "Quick check: C1: the answers tell the teacher what to do next."], ["Students write one new word on an exit ticket.", "Closure: B3: students say what they learned."]]}]
 };
 const gameName=(s,g)=>`S${s} ${g.step} – ${g.title}`;
 const gameLink=(s,i)=>APP_URL+"#game:"+s+":"+(i||0);
@@ -495,7 +499,7 @@ const REUSE = {
  13:{pre:["How can a teacher know, during the lesson, that students understand?", "What can a teacher do when many students answer wrong?"],pick:[["Tool","Kahoot!: How to make a kahoot"],["Website","Edutopia: 3 Tips for Better Peer Feedback"]]},
  14:{pre:["What is the difference between Augmentation and Modification?", "How can a teacher move a task up to Modification?"],pick:[["Website","3P Learning: The SAMR Model Explained"],["Tool","Vocaroo (online voice recorder)"]]},
  15:{pre:["What is a Redefinition task?", "Who can see or hear students’ work outside the class?"],pick:[["Website","Edutopia: SAMR, a powerful model"],["Tool","Book Creator (digital books with voice)"]]},
- 16:{pick:[["Idea","Backward Design (EdGlossary)"],["Website","TeachingEnglish: Lesson plans"]]},
+ 16:{pre:["What do we write first in a lesson plan?", "What is Plan B?"],pick:[["Idea","Backward design: start with the end (EdGlossary)"],["Website","TeachingEnglish: a ready primary plan"]]},
  17:{pick:[["Tool","Wakelet"],["Website","TeachingEnglish: Organising Classroom Observation"]]},
  18:{pick:[["Group","NileTESOL"],["Tool","Microsoft To Do"]]}
 };
@@ -513,7 +517,7 @@ const AITRY = {
  13:{t:"Write a live question",tool:"Gemini",alt:"Claude",task:"I am a student teacher. Write ONE quiz question for Grade 5 students about my lesson topic. Give three short choices and only one right answer. Simple English. (No names.)",work:"[my lesson topic]"},
  14:{t:"My first step to Redefinition",tool:"Gemini",alt:"Claude",task:"I am a student teacher. Give me ONE small first step I can do this week for my Redefinition goal. Use simple English. Maximum 20 words. (At home. No names.)",work:"[my goal]"},
  15:{t:"Redefinition ideas",tool:"Gemini",alt:"Claude",task:"Give me two ideas for an end-of-unit task: students make something new with technology, and people outside the class see or hear it. One simple sentence for each idea.",work:"[my unit and lesson]"},
- 16:{t:"A first draft of my plan lines",tool:"Gemini",alt:"Claude",task:"Write a first draft of these lesson plan lines in simple English. I will check and change them.",work:"[my objective and steps]"},
+ 16:{t:"Ideas for my practice step",tool:"Gemini",alt:"Claude",task:"Look at my lesson plan. Tell me if my end task matches my objective. Then give me two ideas for the practice step: students make one thing together in 12 minutes. Use very simple English.",work:"[my objective and steps]"},
  17:{t:"Reflection: where did AI help me?",tool:"",alt:"",task:"Think back: where did AI help me in this program? Where did I check or change what it gave me?",work:"[my answer]"},
  18:{t:"Ask my own handouts",tool:"NotebookLM",alt:"Gemini",task:"Here is one question about my program handouts. Answer only from the handouts.",work:"[my question]"}
 };
@@ -533,7 +537,7 @@ const EX = {
  own:{l:"Your own lesson, from any of the primary-stage English books. Example: classroom objects",A:"Grade 4 students",B:"name",X:"five classroom objects",C:"using real objects",D:"with at least 4 out of 5 correct"},
  field:{l:"My field training next year",A:"Grade 4 students",B:"ask and answer about",X:"their favourite day",C:"in pairs",D:"within three minutes"}
 };
-const TOPIC = {5:"food",6:"places",7:"body",8:"nile",9:"giving",10:"own",11:"healthy",12:"city",13:"metals",14:"own",15:"villages",16:"earth",17:"earth",18:"field"};
+const TOPIC = {5:"food",6:"places",7:"body",8:"nile",9:"giving",10:"own",11:"healthy",12:"city",13:"metals",14:"own",15:"villages",16:"own",17:"own",18:"field"};
 const exFor = n => EX[TOPIC[n]] || EX.food;
 
 /* Session-specific tasks (filled from each session plan; more are added with each batch) */
@@ -547,7 +551,7 @@ const SESSION_TASKS = {
      {k:"peer",w:"During",t:"Peer Check: rate two classmates today",sub:"In this app: GROW › Peer Check (it shows their names)",u:"#tool:peer",ty:"star"},
      {k:"rec",w:"During",t:"My Feedback Record: my choice + my Redefinition goal",sub:"In this app: GROW › My Feedback Record",u:"#tool:record",ty:"check"}],
  15:[{k:"s15",w:"During",t:"Finish My Redefinition Task (Handout 3)",sub:"In this app: PLAN › My Redefinition Task. Keep it for Session 16.",u:"#tool:redef",ty:"bulb"}],
- 16:[{k:"s16",w:"After",t:"Turn in your lesson plan in Teams Assignments",ty:"layers"}],
+ 16:[{k:"s16",w:"After",t:"Post my full lesson plan on Padlet (before Session 17)",sub:"Micro-Teaching Padlet › section “S16 | My Lesson Plan”. Copy it from PLAN › Lesson Plan Builder, or add a photo of Handouts 3 and 4.",u:"#tool:lp",ty:"layers"}],
  18:[{k:"s18",w:"After",t:"Finish My PLN Plan (Handout 3)",ty:"net"}]
 };
 
@@ -667,7 +671,7 @@ const TOOLS = [
  {id:"abcd",sec:"plan",s:5,ic:"target",t:"ABCD Objective Builder",d:"Build a clear, measurable objective.",how:"Choose A, B, C and D. Copy your objective.",dig:"Teams post in Activities",paper:"ABCD card (handout)",kw:"objective aim goal bloom verb"},
  {id:"samr",sec:"plan",s:14,always:true,ic:"ladder",t:"SAMR Ladder Checker",d:"Choose four boxes and see your SAMR level at once.",how:"Choose the four boxes. See your level on the ladder. Raise it one step.",dig:"Handout table",paper:"SAMR ladder card",kw:"samr level substitution augmentation modification redefinition"},
  {id:"redef",sec:"plan",s:15,always:true,ic:"bulb",t:"My Redefinition Task",d:"Choose from the lists, and the app writes your task card.",how:"Choose what, for whom, the tool, and why it is impossible on paper. Copy your card.",dig:"Teams reply",paper:"Handout 3",kw:"redefinition idea real audience talking book"},
- {id:"lp",sec:"plan",s:16,ic:"layers",t:"Lesson Plan Builder",d:"Put all parts together in one plan.",how:"Fill the parts. Copy or download your plan.",dig:"Word template",paper:"Plan sheet",pv:["Objective (ABCD) → Warm-up → Presentation → Practice → Check → Closure.","TPACK and SAMR line for each tool.","Plan B line for each step."],kw:"lesson plan"},
+ {id:"lp",sec:"plan",s:16,ic:"layers",t:"Lesson Plan Builder",d:"Choose from the lists, and the app writes your 45-minute plan, your Why Table, and your Plan B.",how:"Fill Part 1 to Part 3. Copy your plan and post it.",dig:"Padlet post",paper:"Handouts 3 and 4",pv:["Objective → six steps → 45 minutes.","Why Table: TPACK and SAMR for every tool.","Plan B: the same objective without the tool."],kw:"lesson plan 45 minutes why table tpack samr plan b"},
  {id:"warm",sec:"teach",s:6,ic:"sun",t:"Warm-Up Bank",d:"Quick warm-ups by book unit.",how:"Choose a unit. Pick a two-minute warm-up.",dig:"Teams post",paper:"Warm-up cards",pv:["What's missing? (pictures)","Sing and point","Odd one out"],kw:"warm up starter"},
  {id:"timer",sec:"teach",s:6,ic:"timer",t:"Task Timer",d:"The task and a big clock on the screen. Everyone sees the time.",how:"Choose the task. Tap a time. Tap Full screen.",dig:"Online Stopwatch",paper:"Wall clock",pv:["The task + the time on the screen","Green, yellow, red · “One minute left” · bell × 3"],kw:"time clock timer task closure"},
  {id:"picker",sec:"teach",s:6,ic:"shuffle",t:"Name Picker",d:"Choose a student fairly.",how:"Type or paste names. Tap Pick.",dig:"Wheel of Names",paper:"Name slips",pv:["Each name once before repeating","Big name on screen"],kw:"random name wheel"},
@@ -859,10 +863,10 @@ const AGO = {
     P:{h:["My first idea was too big","My task was still M, not R","I had two tools"],c:["made the task smaller","added people outside the class","chose the tool that serves my goal"]},
     F:{h:["Today I wrote my first Redefinition task","Today my partner asked who will see the work","Today I saw a talking book"],c:["use it at the end of a unit","think about the audience first","make one page before I ask my students"]},
     w:["students are proud of real work","every student must finish it","a test on paper does not show everything","families can hear their children’s English"]},
- 16:{I:{h:["In Session 15 I planned a Redefinition task","In Session 5 I wrote ABCD objectives","In Session 8 I prepared a Plan B"],c:["added my task to my lesson plan","wrote my objective with ABCD","added a Plan B to my plan"]},
-    P:{h:["My plan had too many activities","My tool did not match my objective","My timing was not clear"],c:["took out one activity","changed the tool","wrote minutes for each part"]},
-    F:{h:["Today I planned a full lesson","Today my plan matched my objective","Today I used the Lesson Plan Builder"],c:["plan every lesson with the objective first","choose tools that match my objective","use the Lesson Plan Builder for my plans"]},
-    w:["each part must serve the goal","a clear plan makes a clear lesson","I want to be ready for my class"]},
+ 16:{I:{h:["In Session 14 my lesson was only 20 minutes","In Session 15 I designed an end task","In Session 8 I learned to use a Plan B"],c:["added an end task to my lesson","built a complete lesson on it","wrote a Plan B for one tool"]},
+    P:{h:["My plan was longer than 45 minutes","My end task did not match my objective","I got a Surprise Card"],c:["made one step shorter","changed the end task","used paper cards and kept the same objective"]},
+    F:{h:["Today I got a Surprise Card","Today I wrote my first full plan","Today I said why I chose every tool"],c:["prepare paper cards before the lesson","start with the objective and the end task","ask “Why this tool?” before every lesson"]},
+    w:["I want a complete lesson","students need time to speak","the internet can stop","every step must help the objective"]},
  17:{I:{h:["In Session 16 I planned my full lesson","In Session 14 I chose a new goal","In Session 8 I learned to use a Plan B"],c:["taught my lesson from my plan","worked on my goal","kept my Plan B ready"]},
     P:{h:["My time was running out","A student did not understand","My tool did not open"],c:["moved to my closing","gave another example","used my Plan B"]},
     F:{h:["Today I taught a full lesson","Today my peers praised my clear talk","Today my timing was better"],c:["keep improving my timing","try one new tool each month","ask a colleague to watch my lesson"]},
@@ -1342,7 +1346,7 @@ function logUse(tool,v){
   if(DEMO || !SHEET_URL || NET!==true || SCRIPT_V<3) return;
   const m=me(); post({a:"usage",c:myClass(),n:m.n||"",t:tool,v:String(v||"").slice(0,200)}).catch(()=>{});
 }
-const OTHER_NAMES={abcd_A:"ABCD · Audience",abcd_B:"ABCD · Verb",abcd_C:"ABCD · Condition",abcd_D:"ABCD · Degree",samr_do:"SAMR · What students do",samr_tool:"SAMR · Tool",samr_how:"SAMR · How students work",samr_who:"SAMR · Who sees it",mentor_note:"Mentor notes",redef_idea:"Redefinition · Idea",redef_aud:"Redefinition · Audience",redef_pb:"Redefinition · Plan B",agency_st:"Agency · Starter",thanks_why:"Thanks · Reason",prob_kind:"Report · Problem"};
+const OTHER_NAMES={abcd_A:"ABCD · Audience",abcd_B:"ABCD · Verb",abcd_C:"ABCD · Condition",abcd_D:"ABCD · Degree",samr_do:"SAMR · What students do",samr_tool:"SAMR · Tool",samr_how:"SAMR · How students work",samr_who:"SAMR · Who sees it",mentor_note:"Mentor notes",redef_idea:"Redefinition · Idea",redef_aud:"Redefinition · Audience",redef_pb:"Redefinition · Plan B",lp_title:"Plan · Lesson",lp_obj:"Plan · Objective",lp_tool:"Plan · Tool",lp_help:"Plan · Why",lp_bact:"Plan · Plan B",agency_st:"Agency · Starter",thanks_why:"Thanks · Reason",prob_kind:"Report · Problem"};
 async function loadUsage(c){try{return await getJSON(`?a=usage&cls=${enc(c)}`)}catch(e){return null}}
 async function loadCounts(c){try{return await getJSON(`?a=counts&cls=${enc(c)}`)}catch(e){return null}}
 
@@ -1528,6 +1532,7 @@ function wireStart(){
 /* Today in class: the real order of each session (from the taught plans and slides). Add the list for each new session when it is built. */
 const TT_=["5","Three Takeaways","tt"], AG_=["5","My Agency Moment","tool:agency"], WK_=["5","Weekly Journal","wk"], MO_=["5","Monthly Journal","mo"], PC_=["5","Our PLN: comment on one classmate’s post","pln"], BY_=["5","Before You Leave: tick My Tasks","tool:tasks"];
 const TODAY_STEPS = {
+ 16:[["1","PLN Spotlight, and my first lesson plan"],["1","My parts: my Session 14 lesson and my Session 15 task"],["1","A real mentor: “Bring me your full plan”"],["2","Start with the end: objective, end task, steps"],["2","Game: Where Does It Go?","game:16:0"],["2","Handout 2: My Lesson Map (Part 1), Find the Mistake (Part 2)"],["3","Handout 3: My 45-Minute Plan (Part 1 and Part 2)","tool:lp"],["3","Handout 4: My Why Table and Plan B","tool:lp"],["4","Mini-Teach: My Plan Talk and a Surprise Card. Answer with the Reply Bank","tool:reply"],["4","Back to Handout 4: my card and my partner’s reply"],TT_,AG_,WK_,MO_,PC_,BY_,["home","Post my full plan on Padlet before Session 17","tool:lp"]],
  15:[["1","A picture that speaks for me"],["1","PLN Spotlight, and my Session 14 goal","tool:record"],["1","A real class: the paper test"],["2","The R Test: three questions"],["2","Game: M or R?","game:15:0"],["2","Handout 2: M or R? (Part 1 and Part 2)"],["3","Two tools, one goal"],["3","Handout 3: My Redefinition Task (Part 1 and Part 2)","tool:redef"],["4","Mini-Teach: My Task Talk. Answer with the Reply Bank","tool:reply"],["4","Back to Handout 3: my partner’s reply"],TT_,AG_,WK_,PC_,BY_,["home","Keep Handout 3 for Session 16"]],
  6:[["1","Welcome: PLN Spotlight and the Slido word cloud"],["2","Handout 2: The Warm-Up Recipe"],["2","Game: Match It! The Warm-Up Recipe","game:6:0"],["2","Handout 2: Which Level? (SAMR)"],["3","Handout 3: My Warm-Up Card (reply in Teams)"],["3","Warm-Up Bank: more ideas (optional)","tool:warm"],["4","Mini-Teach: my warm-up on time","tool:timer"],TT_,AG_,WK_,["5","Our PLN: add one idea now","pln"],BY_,["home","Word cards: Places in Our Community (optional)","game:6:1"]],
  7:[["1","Welcome: PLN Spotlight"],["2","Handout 2: The Presentation Recipe"],["2","Game: Why Does It Help?","game:7:0"],["3","My word slide (reply in Teams)"],["4","Mini-Teach: present my word"],TT_,AG_,WK_,PC_,BY_,["home","Word cards: Heart and Blood (optional)","game:7:1"]],
@@ -1559,7 +1564,7 @@ function todayList(n){
   }).join("");
 }
 /* ---------- Today in class ---------- */
-const NEW_TODAY = {11:["groups"],12:["timer"],13:["pulse"],14:["samr"],15:["redef","reply"]};
+const NEW_TODAY = {11:["groups"],12:["timer"],13:["pulse"],14:["samr"],15:["redef","reply"],16:["lp"]};
 function today(arg){
   const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=NEW_TODAY[n]?TOOLS.filter(t=>NEW_TODAY[n].includes(t.id)):TOOLS.filter(t=>t.s===n);
   if(arg && !isOpenS(n)) return `${topbar()}${backBtn()}<div class="panel"><div class="jcard" style="--c:${PHASES[PHASE(n)].c}"><span class="jico">${ic(PHASE_IC[PHASE(n)])}</span><span class="jtx"><span class="jph">Phase ${PHASE(n)} · ${esc(PHASES[PHASE(n)].n)}</span><h1 style="margin:0">Session ${n}: ${esc(SESSIONS[n])}</h1><span class="muted">${ic("lock","sm")} This session opens later${sessDate(n)?" ("+esc(niceDate(sessDate(n)))+")":""}.</span></span></div></div>`;
@@ -2093,7 +2098,7 @@ function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.5.0 · 27 Dec 2026","Session 15 (Redefinition): a new game, M or R?; My Redefinition Task (choose from the lists, and the app writes your card); and the Reply Bank, ready sentences to answer a classmate in any session. New Journal Helper ideas and Agency examples."],["v2.4.0 · 27 Dec 2026","Session 14 (Checkpoint II): Peer Check has the points for Checkpoint II, and it shows whom you rate today. My Feedback Record: your choice and your Redefinition goal. Your Session 10 feedback is still there. New Journal Helper ideas and Agency examples for Session 14."],["v2.3.2 · 27 Dec 2026","Session 12: five new lesson endings in the game Right or Wrong Closure?"],["v2.3.1 · 25 Dec 2026","Session 13: the live quiz is ready in Kahoot! and in Slido. Your teacher tells you which one."],["v2.3.0 · 25 Dec 2026","Session 13: the game Read the Bars, Decide Now (move on, one more example, or re-teach now). NEW: Pulse: tap Clear, Almost, or Not yet, and the teacher sees a live count without names. New Journal Helper ideas and Agency examples for Session 13."],
+ const v=[["v2.6.0 · 27 Dec 2026","Session 16 (full lesson plan): the Lesson Plan Builder writes your 45-minute plan, your Why Table, and your Plan B, and it keeps your plan on your phone; a new game, Where Does It Go?; new Journal Helper ideas (also for the Monthly Journal, Sessions 13 to 16) and Agency examples."],["v2.5.0 · 27 Dec 2026","Session 15 (Redefinition): a new game, M or R?; My Redefinition Task (choose from the lists, and the app writes your card); and the Reply Bank, ready sentences to answer a classmate in any session. New Journal Helper ideas and Agency examples."],["v2.4.0 · 27 Dec 2026","Session 14 (Checkpoint II): Peer Check has the points for Checkpoint II, and it shows whom you rate today. My Feedback Record: your choice and your Redefinition goal. Your Session 10 feedback is still there. New Journal Helper ideas and Agency examples for Session 14."],["v2.3.2 · 27 Dec 2026","Session 12: five new lesson endings in the game Right or Wrong Closure?"],["v2.3.1 · 25 Dec 2026","Session 13: the live quiz is ready in Kahoot! and in Slido. Your teacher tells you which one."],["v2.3.0 · 25 Dec 2026","Session 13: the game Read the Bars, Decide Now (move on, one more example, or re-teach now). NEW: Pulse: tap Clear, Almost, or Not yet, and the teacher sees a live count without names. New Journal Helper ideas and Agency examples for Session 13."],
  ["v2.2.1 · 25 Dec 2026","Exit Ticket Maker now matches Handout 3: write the topic and three words; the choice question, “One question I still have”, the 3-minute time, the decision (“Most chose ___, so next lesson I will ___.”) and your My choice line are ready. Tap Copy and paste in Forms."],
  ["v2.2.0 · 20 Dec 2026","Session 12: the game Right or Wrong Closure? (tap Right or Wrong for each lesson ending). NEW: Task Timer: write the task, tap a time, and everyone sees the task, a green, yellow, and red bar, and “Two minutes left” / “One minute left”. New Journal Helper ideas (also for the Monthly Journal, Sessions 9 to 12) and Agency examples for Session 12."],
  ["v2.1.9 · 15 Dec 2026","Session 11: the game Who Does What? (match each role with its job). Group Maker: one click for our class (3 + 3 + 4) with role cards (Reader, Writer, Speaker, Timekeeper). New Journal Helper ideas and Agency examples for Session 11. My Tasks: after each session, watch the Summary & Review video and write ONE YouTube comment. New app icon."],
@@ -2216,6 +2221,16 @@ const JH = {
   why:["students know the goal","it keeps my time","it is one of the 7 points","my tip showed me what to improve"],
   learned:["a lesson opening has five parts","feedback shows what to do next","one goal is easier than many goals","a timer helps me and my students"],
   next:["ask a check question after the move","say the game number two times","speak more slowly","make my objective measurable"]},
+ 16:{words:["start with the end", "lesson map", "my full plan", "my Why Table", "Plan B", "Surprise Card"],
+  rate:{network:"my partner’s reply • a ready plan on TeachingEnglish",tpack:"my Why Table: tool + teaching + English",agency:"I chose my lesson, my tools and my Plan B"},
+  surprised:["one plan can have all twelve points","the end task comes before the steps","I already had many parts of my plan","my Surprise Card was easy with a Plan B"],
+  learn:["how to plan a lesson in less time","how to keep the time in class","more end tasks for my grade","how to change a plan during the lesson"],
+  apply:["write the objective and the end task first","write one reason for every tool","prepare a Plan B for every lesson","check that my plan is 45 minutes"],
+  happened:["when I wrote my plan, it was longer than 45 minutes","when I checked my plan, my end task did not match my objective","in my plan talk, my card said “The internet stops”","in the Why Table, I had no reason for one tool"],
+  did:["I made the presentation shorter","I changed the end task","I used paper cards and kept the same objective","I took out the tool"],
+  why:["students need time to speak","the end task must show the objective","students can still learn without the tool","every tool must help students"],
+  learned:["a good plan starts with the end","a complete plan is only small parts together","a Plan B keeps the same objective","a tool without a reason is not useful"],
+  next:["start with the objective and the end task","prepare my cards before the lesson","teach my plan at home with a timer","read my partner’s tip before I teach"]},
  15:{words:["new product", "real audience", "impossible on paper", "talking book", "my task card", "my choice"],
   rate:{network:"my partner’s reply • the Edutopia SAMR article",tpack:"a talking book + students’ voices + the village words",agency:"I chose my product, my audience and my tool"},
   surprised:["a class poster is M, not R","a simple tool can be better than a colourful tool","families can be the audience of a school task","my partner asked a very good question"],
@@ -2676,7 +2691,7 @@ TOOL_WIRE.groups=()=>{
 };
 
 /* ---------- Exit Ticket Maker (S12) ---------- */
-const EXQ1=["Which new word did you learn today?","Which word is new for you today?","Which fact do you remember from today?","Which word is still difficult for you?"];
+const EXQ1=["Which new word did you learn today?","Which word is new for you today?","Which fact do you remember from today?","Which word is still difficult for you?","Which part of my lesson did you like?"];
 const EXQ2=["One question I still have:","One thing I still find difficult:"];
 const EXQ3=["Write one sentence with today's word.","How do you feel about today's lesson? 😀 😐 😟","One thing I learned today is…"];
 const EXDO=["practise the words most students did not choose","teach the word again with a picture","start with a short game of the new words","answer the questions students still have"];
@@ -2721,7 +2736,7 @@ const FB1=["I saw…","I liked…","You did well when…"],FB2=["Next time, …"
 const RB1=["it is clear", "students speak English", "students work together", "students make something new"];
 const RB2=[["S", "because the tool only replaces paper"], ["A", "because the tool adds help"], ["M", "because the tool changes the task"], ["R", "because the task is impossible without the tool"]];
 const RB3=["Who will see the students’ work?", "What will students do first?", "Next time, you can add a picture", "Next time, you can add an example", "Next time, you can add more time"];
-const RB_PAIR={15:[["Habiba", "Sagda"], ["Nour", "Aya"], ["Sondos", "Alaa O."], ["Georgina", "Rahma"], ["Maram", "Alaa M."]]};
+const RB_PAIR={16:[["Sagda", "Nour"], ["Aya", "Sondos"], ["Alaa O.", "Georgina"], ["Rahma", "Maram"], ["Alaa M.", "Habiba"]],15:[["Habiba", "Sagda"], ["Nour", "Aya"], ["Sondos", "Alaa O."], ["Georgina", "Rahma"], ["Maram", "Alaa M."]]};
 const rbPartner=()=>{const p=(RB_PAIR[current()]||[]).find(x=>x.includes(me().n));return p?p.find(x=>x!==me().n):""};
 TOOL_SCREENS.reply=()=>{const t=TOOLS.find(x=>x.id==="reply"),p=rbPartner();return `${topbar()}${backBtn("sec:check",SECS.check.t)}<div class="panel" id="replyp">
  ${secHead("check","Reply Bank","CHECK · Since Session 15 · for every session")}
@@ -2808,34 +2823,83 @@ TOOL_WIRE.quick=()=>{
   dq();f();
 };
 
-/* ---------- Lesson Plan Builder (S16) ---------- */
-const STAGES=[["Warm-up","sun",5,"What's missing? with six food pictures"],["Presentation","cards",10,"Show, Say, Use, Check for six food words"],["Practice","teams",15,"pairs match words and pictures in Teams Flashcards"],["Check","traffic",10,"traffic-light check and one question"],["Closure","ticket",5,"exit ticket: one word I learned"]];
-const LPTOOLS=["picture cards","Teams Flashcards","Padlet","Microsoft Forms","the book and the board","a short video","one shared Word file","Kahoot"];
-TOOL_SCREENS.lp=()=>shell("lp",["Paste your objective","Fill each part with time and tool","Check the total (45 minutes)"],`
+/* ---------- Lesson Plan Builder (S16, v2.6.0): the plan, the Why Table, and Plan B (Handouts 3 and 4) ---------- */
+const LPS=[["Warm-up and revision", "sun", 5, "A3", ["vote for a picture and say why", "guess the word from a picture", "answer one question about the last lesson", "say what they know about the topic"]], ["Presentation", "cards", 10, "B1", ["look, listen, and repeat five new words", "listen to a short dialogue and repeat", "match new words and pictures with the teacher"]], ["Practice", "teams", 12, "B2", ["write one class list together", "write one class poster together", "make one short dialogue together", "write three sentences together"]], ["Quick check", "traffic", 5, "C1 + C2", ["answer one live question, and I give short feedback", "choose the right picture, and I help the weak students", "check a classmate’s sentence with two points"]], ["End task", "star", 10, "C3", ["record two sentences for a class in another school", "make one page of a talking book for families at home", "make a short video tour for younger students", "make a digital poster with their voices for visitors"]], ["Closure", "ticket", 3, "B3", ["write one new word on an exit ticket", "say one thing they learned", "finish the sentence “Today I learned ___”"]]];
+const LPWHY=[["talk about words they know", "answer at the same time", "use what they learned before"], ["hear the right sound and see the meaning", "see and hear a clear model"], ["write together in one place", "use the new words together", "help each other"], ["show me what they understand at once", "see their own mistakes"], ["speak to a real audience outside the class", "be proud of their English"], ["remember one new word", "think about the lesson"]];
+const LPTOOL=["no technology", "Slido", "PowerPoint with sound", "a shared Word file", "Padlet", "Microsoft Forms", "Kahoot!", "Vocaroo", "Book Creator", "Canva", "a phone camera", "a short video"];
+const LPT=["My Favourite Food","Animals Around Us","My Daily Routine","Classroom Objects","The Weather","Places in My Village"];
+const LPO=["say two sentences about the topic, using picture cards, with no more than one mistake","name five new words, using picture cards, with at least 4 out of 5 correct","write two sentences about the topic, using a sentence frame, with correct spelling","ask and answer two questions, in pairs, within three minutes"];
+const LPWO=["rice, fish, chicken, salad, soup","cat, dog, bird, cow, donkey","sunny, windy, cloudy, rainy, cold","ruler, pencil, bag, book, eraser","field, cottage, barn, main square"];
+const LPSE=["My favourite food is ___. I like it because it is ___.","This is a ___. It can ___.","I have a ___. It is ___.","It is ___ today.","In my village, there is a ___."];
+const LPMA=["picture cards","student’s book","slides with sound","a poll","a shared file","worksheet"], LPSG=["pair work","work groups","discussion","role playing","brainstorming","individual"];
+const LPB=["use paper cards","write on the board","take my students to speak to the class next door","use one phone for a group","give a paper worksheet"], LPSTILL=["say two sentences","use the new words","write two sentences","answer the same question"];
+const LPEX={W:"a new lesson",L:"My Favourite Food",G:"Grade 4",O:LPO[0].replace("the topic","their favourite food"),V:LPWO[0],E:LPSE[0],ma:[0,1,2,3,4],sg:[1,2],
+ st:[["vote for a food picture and say why",5,"Slido","TPK","A","talk about food they know"],["look, listen, and repeat five new words",10,"PowerPoint with sound","TCK","A","hear the right sound and see the meaning"],["write one class menu together",12,"a shared Word file","TPACK","M","write the food words together in one menu"],["answer one live question, and I give short feedback",5,"Slido","TPK","A","show me what they understand at once"],["record two sentences for a class in another school",10,"Vocaroo","TPACK","R","speak to a real audience outside the class"],["write one new word on an exit ticket",3,"Microsoft Forms","TPK","A","remember one new word"]],
+ bt:"Vocaroo",ba:"take my students to speak to the class next door",bs:"say two sentences",mt:"yes"};
+const lpChips=(id,a)=>`<div class="row" id="${id}">${a.map((x,k)=>`<label class="small" style="display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><input type="checkbox" data-c="${k}" style="flex:0 0 20px;width:20px;height:20px;margin:0">${esc(x)}</label>`).join("")}</div>`;
+TOOL_SCREENS.lp=()=>{const last=store.get("lastObj",""),sv=LPO.slice();return shell("lp",["Part 1: my lesson and my objective","Part 2: six steps, and why I chose every tool","Part 3: Plan B. Then copy and post"],`
  <div class="flow" id="lpFlow"></div>
+ <div class="info">${ic("done","sm")} Your plan is saved on this phone. You can stop and finish it at home.</div>
  ${exBtns("lpEx","lpClr")}
- <div class="field"><label for="lpO">${L2("target","Objective (ABCD)")}</label><textarea id="lpO" style="min-height:70px" placeholder="Grade 5 students will name six food words using picture cards with at least 5 out of 6 correct."></textarea><span class="model">${ic("bulb","sm")}<span>Model: from the ABCD Builder. <button class="linkb" id="lpLoad">Use my last ABCD objective</button></span></span></div>
- ${STAGES.map(([s,i,m,ex],k)=>`<div class="qcard"><b>${ic(i,"sm")} ${s}</b><input id="lpT${k}" placeholder="${esc(ex)}" aria-label="${s}: activity" autocomplete="off"><div class="two">${pick("lpU"+k,"lp_tool",LPTOOLS,"Tool","","",'Choose…')}<div class="field"><label for="lpM${k}">Minutes</label><input id="lpM${k}" type="number" min="0" max="45" value="${m}"></div></div></div>`).join("")}
- <div class="field"><label for="lpB">${L2("buoy","Plan B (one line)")}</label><input id="lpB" placeholder="If the internet stops, students match paper cards." autocomplete="off"></div>
+ <span class="label">Part 1 · My lesson</span>
+ <div class="two">
+  ${pick("lpW","lp_which",["my Session 14 lesson","a new lesson"],L2("flag","I use…"),"","My Session 14 lesson is easier: many parts are ready.","Choose…")}
+  ${pick("lpL","lp_title",LPT,L2("book","Lesson title"),"","Model: <i>My Favourite Food</i>","Choose…")}
+  ${pick("lpG","lp_grade",[1,2,3,4,5,6].map(g=>"Grade "+g),L2("person","Grade"),"","Any of the primary-stage English books","Choose…")}
+  ${pick("lpO","lp_obj",sv,L2("target","1 · Objective: students will…"),"","Model: <i>say two sentences about their favourite food, using picture cards, with no more than one mistake</i>","Choose…")}
+ </div>
+ ${last?`<button class="linkb" id="lpLoad">Use my last ABCD objective</button>`:""}
+ <span class="label">2 · Materials</span>${lpChips("lpMa",LPMA)}
+ <span class="label">3 · Strategies</span>${lpChips("lpSg",LPSG)}
+ <div class="two">
+  ${pick("lpV","lp_words",LPWO,L2("cards","4a · New words"),"","Five words are enough.","Choose…")}
+  ${pick("lpE","lp_sent",LPSE,L2("chat","4b · New sentence"),"","Model: <i>My favourite food is ___.</i>","Choose…")}
+ </div>
+ <span class="label">Part 2 · 5 · My six steps, and why</span>
+ ${LPS.map(([n,i,m,c,a],k)=>`<div class="qcard"><b>${ic(i,"sm")} ${n} <span class="pill">${c}</span></b>
+  ${pick("lpA"+k,"lp_act"+k,a,"Students…","","","Choose…")}
+  <div class="two">${pick("lpU"+k,"lp_tool",LPTOOL,"Tool","","","Choose…")}<div class="field"><label for="lpM${k}">Minutes</label><input id="lpM${k}" type="number" inputmode="numeric" min="0" max="45" value="${m}"></div></div>
+  <div id="lpY${k}"><div class="two">${pick("lpP"+k,"lp_tp",[{v:"TPK",t:"TPK: tool + way of teaching"},{v:"TCK",t:"TCK: tool + English"},{v:"TPACK",t:"TPACK: all three together"}],"TPACK","","","Choose…")}${pick("lpR"+k,"lp_sa",[{v:"S",t:"S: only replaces paper"},{v:"A",t:"A: adds help"},{v:"M",t:"M: changes the task"},{v:"R",t:"R: impossible without the tool"}],"SAMR","","","Choose…")}</div>
+  ${pick("lpH"+k,"lp_help",LPWHY[k],"I chose it because it helps students…","","","Choose…")}</div></div>`).join("")}
+ <div class="qcard"><b>${ic("target","sm")} Does your end task show your objective?</b><div class="yn"><button data-lpm="yes">Yes</button><button data-lpm="no">Not yet</button></div><div id="lpMt"></div></div>
+ <span class="label">Part 3 · Plan B</span>
+ <div class="two">${pick("lpBt","lp_btool",LPTOOL.slice(1),L2("info","If this does not work…"),"","Model: <i>Vocaroo</i>","Choose…")}${pick("lpBa","lp_bact",LPB,L2("buoy","I will…"),"","Model: <i>take my students to speak to the class next door</i>","Choose…")}${pick("lpBs","lp_bstill",LPSTILL,L2("target","Students still…"),"","The same objective. Model: <i>say two sentences</i>","Choose…")}</div>
  <span class="label">My lesson plan</span><div class="out small" id="lpOut" style="white-space:pre-wrap"></div><div id="lpChk"></div>
- ${actRow("lpCopy","")}`,"write the plan the day before, check the total time, and print one copy for your mentor teacher.");
+ ${actRow("lpCopy","")}
+ <p class="small">${ic("ext","sm")} Then post it: <a class="lk" href="https://padlet.com/zainabismail1/micro-teaching-2026-2027-s023jekhw6ij0qmcq77a" target="_blank" rel="noopener">Micro-Teaching Padlet</a> › section “S16 | My Lesson Plan” › + › Paste.</p>`,"write the plan the day before, check the total time, and print one copy for your mentor teacher.")};
 TOOL_WIRE.lp=()=>{
-  const f=()=>{const o=$("#lpO").value.trim(),rows=STAGES.map((s,k)=>({s:s[0],i:s[1],t:$("#lpT"+k).value.trim(),u:val("lpU"+k),m:+$("#lpM"+k).value||0})),tot=rows.reduce((a,r)=>a+r.m,0),pb=$("#lpB").value.trim();
-    $("#lpFlow").innerHTML=rows.map((r,k)=>`<span class="fstep" style="--c:${["var(--learn)","var(--plan)","var(--teach)","var(--check)","var(--grow)"][k]};cursor:default">${ic(r.i)}<b>${r.s}</b><span class="small">${r.m} min</span></span>`).join(`<span class="farr">→</span>`)+`<span class="pill ${tot===45?"ok":""}" style="margin-left:6px">${tot} / 45 min</span>`;
-    const txt=`LESSON PLAN\nObjective: ${o}\n`+rows.map(r=>`${r.s} (${r.m} min): ${r.t}${r.u?" · Tool: "+r.u:""}`).join("\n")+`\nPlan B: ${pb}\nTotal: ${tot} minutes`;
+  const F=["W","L","G","O","V","E","Bt","Ba","Bs"]; let mt="", busy=true;
+  const chk=id=>[...document.querySelectorAll("#"+id+" [data-c]")].filter(x=>x.checked).map(x=>+x.dataset.c);
+  const setC=(id,a)=>document.querySelectorAll("#"+id+" [data-c]").forEach(x=>x.checked=(a||[]).includes(+x.dataset.c));
+  const f=()=>{
+    const v=Object.fromEntries(F.map(k=>[k,val("lp"+k)])), z=x=>x||"___", dot=x=>/[.!?]$/.test(x)?x:x+".";
+    const R=LPS.map((x,k)=>({n:x[0],i:x[1],c:x[3],a:val("lpA"+k),m:+$("#lpM"+k).value||0,u:val("lpU"+k),p:val("lpP"+k),r:val("lpR"+k),h:val("lpH"+k)})), tot=R.reduce((a,r)=>a+r.m,0), T=R.filter(r=>r.u&&r.u!=="no technology");
+    LPS.forEach((_,k)=>{$("#lpY"+k).hidden=R[k].u==="no technology"});
+    const ma=chk("lpMa"),sg=chk("lpSg");
+    const cols=["var(--learn)","var(--plan)","var(--teach)","var(--check)","var(--accent)","var(--grow)"];
+    $("#lpFlow").innerHTML=R.map((r,k)=>`<span class="fstep" style="--c:${cols[k]};cursor:default;${k===4?"color:#1b1b1b":""}">${ic(r.i)}<b>${r.n.replace(" and revision","")}</b><span class="small">${r.m} min</span></span>`).join("")+`<span class="pill ${tot===45?"ok":""}" style="margin-left:6px">${tot} / 45 min</span>`;
+    const txt=`MY LESSON PLAN (45 minutes)\nLesson: ${z(v.L)} · ${z(v.G)}${v.W?` (${v.W})`:""}\n1. Objective (A1): By the end of the lesson, students will ${dot(z(v.O))}\n2. Materials (A2): ${ma.map(k=>LPMA[k]).join(", ")||"___"}\n3. Strategies: ${sg.map(k=>LPSG[k]).join(", ")||"___"}\n4. New words: ${z(v.V)}\n   New sentence: ${z(v.E)}\n5. Procedures\n`+R.map(r=>`   ${r.n} (${r.m} min, ${r.c}): Students ${dot(z(r.a))}`).join("\n")+`\n   Total: ${tot} minutes\n\nMY WHY TABLE\n`+(T.length?T.map(r=>`   ${r.n}: ${r.u} · ${z(r.p)} · ${z(r.r)} · it helps students ${dot(z(r.h))}`).join("\n"):"   ___")+`\n\nMY PLAN B (A4)\n   If ${z(v.Bt)} does not work, I will ${z(v.Ba)}. Students still ${dot(z(v.Bs))}`;
     $("#lpOut").textContent=txt;
-    const v=o.toLowerCase().match(/will ([a-z ]+?)\s/);const vc=v?verbCheck(v[1].split(" ")[0]):[false,""];
-    $("#lpChk").innerHTML=checks([o?(/\bwill\b/i.test(o)&&vc[0]!==false?[true,"Objective in ABCD form."]:[false,"Objective: use “… will + a verb you can see …” (ABCD Builder)."]):[false,"Write or load your objective."],
-      rows.every(r=>r.t)?[true,"Every part has an activity."]:[false,"Fill every part."],tot===45?[true,"Total: 45 minutes."]:[false,`Total: ${tot} minutes. Make it 45.`],pb?[true,"Plan B ready (A4)."]:[false,"Add a Plan B line."]]);
-    aiNote("lpAI",STAGES.some((_,k)=>isOther("lpU"+k)));return txt};
-  STAGES.forEach((_,k)=>{wirePick("lpU"+k,f);$("#lpT"+k).addEventListener("input",f);$("#lpM"+k).addEventListener("input",f)});
-  ["lpO","lpB"].forEach(i=>$("#"+i).addEventListener("input",f));
-  $("#lpLoad").onclick=()=>{const o=store.get("lastObj","");if(!o){toast("Copy an objective in the ABCD Builder first");return}$("#lpO").value=o;f()};
-  $("#lpEx").onclick=()=>{$("#lpO").value="Grade 5 students will name six food words using picture cards with at least 5 out of 6 correct.";STAGES.forEach((s,k)=>{$("#lpT"+k).value=s[3];$("#lpM"+k).value=s[2]});["picture cards","picture cards","Teams Flashcards","the book and the board","Microsoft Forms"].forEach((u,k)=>setPick("lpU"+k,u));$("#lpB").value="If the internet stops, students match paper cards.";f()};
-  $("#lpClr").onclick=()=>{["lpO","lpB"].forEach(i=>$("#"+i).value="");STAGES.forEach((s,k)=>{$("#lpT"+k).value="";setPick("lpU"+k,"");$("#lpM"+k).value=s[2]});f()};
-  $("#lpCopy").onclick=()=>{copy(f());logUse("lp","copy")};
-  wireAI("lpAI",()=>AIP(AITRY[16].task,f()),()=>({tip:"Start from the objective. Every part must help students reach D (the degree).",ex:"Objective: name 6 words → Practice: match 6 words → Check: say 6 words."}));
-  f();
+    document.querySelectorAll("[data-lpm]").forEach(b=>b.classList.toggle("on",b.dataset.lpm===mt));
+    $("#lpMt").innerHTML=mt==="no"?`<p class="small">Read the verb in your objective: say, write, or name? In the end task, students must do the same thing.</p>`:"";
+    $("#lpChk").innerHTML=checks([v.L&&v.G?[true,"Lesson and grade."]:[false,"Part 1: choose your lesson and grade."],v.O?[true,"Objective (A1)."]:[false,"Part 1: choose or write your objective."],
+      R.every(r=>r.a)?[true,"Six steps are full."]:[false,"Part 2: fill all six steps."],tot===45?[true,"Total: 45 minutes."]:[false,`Total: ${tot} minutes. Make it 45.`],
+      T.length&&T.every(r=>r.p&&r.r&&r.h)?[true,"Every tool has a Why."]:[false,"Part 2: every tool needs TPACK, SAMR, and one reason."],
+      mt==="yes"?[true,"The end task shows the objective."]:[false,"Check: does your end task show your objective?"],v.Bt&&v.Ba&&v.Bs?[true,"Plan B is ready (A4)."]:[false,"Part 3: write your Plan B."]]);
+    aiNote("lpAI",F.some(k=>isOther("lp"+k))||LPS.some((_,k)=>isOther("lpA"+k)||isOther("lpU"+k)));
+    if(!busy) store.set("lp16",{...v,mt,ma,sg,st:R.map(r=>[r.a,r.m,r.u,r.p,r.r,r.h])});
+    return txt};
+  const fill=d=>{busy=true;F.forEach(k=>setPick("lp"+k,(d[k]!==undefined?d[k]:({Bt:d.bt,Ba:d.ba,Bs:d.bs})[k])||""));setC("lpMa",d.ma);setC("lpSg",d.sg);mt=d.mt||"";LPS.forEach((x,k)=>{const r=(d.st||[])[k]||["",x[2],"","","",""];setPick("lpA"+k,r[0]);$("#lpM"+k).value=r[1];setPick("lpU"+k,r[2]);setPick("lpP"+k,r[3]);setPick("lpR"+k,r[4]);setPick("lpH"+k,r[5])});busy=false;f()};
+  F.forEach(k=>wirePick("lp"+k,f));
+  LPS.forEach((_,k)=>{["A","U","P","R","H"].forEach(q=>wirePick("lp"+q+k,f));$("#lpM"+k).addEventListener("input",f)});
+  document.querySelectorAll("#lpMa [data-c],#lpSg [data-c]").forEach(x=>x.onchange=f);
+  document.querySelectorAll("[data-lpm]").forEach(b=>b.onclick=()=>{mt=b.dataset.lpm;f()});
+  if($("#lpLoad")) $("#lpLoad").onclick=()=>{setPick("lpO",store.get("lastObj","").replace(/^.*? will /,"").replace(/\.$/,""));f()};
+  $("#lpEx").onclick=()=>{const c=store.get("lp16",null);if(c&&c.L&&c.L!==LPEX.L&&!confirm("The example will replace your plan. Continue?"))return;fill(LPEX);toast("Mona’s plan is here. Change it for your lesson.")};
+  $("#lpClr").onclick=()=>{const c=store.get("lp16",null);if(c&&c.L&&c.L!==LPEX.L&&!confirm("Start again and delete your plan?"))return;fill({})};
+  $("#lpCopy").onclick=()=>{copy(f(),"Plan copied. Paste it in your Padlet post.");logUse("lp","copy")};
+  wireAI("lpAI",()=>AIP(AITRY[16].task,f()),()=>({tip:"Start with the end: read your objective, then your end task. Students must do the same thing in both.",ex:"Objective: SAY two sentences. End task: RECORD two sentences."}));
+  fill(store.get("lp16",null)||{});
 };
 
 /* ---------- Turn Board + Ready for Mini-Teach? (S10) ---------- */
@@ -2947,7 +3011,7 @@ CARDS.push(
  C("formative",13,"traffic","Formative Check","formative",["Check during the lesson, not only at the end.","Ask → See → Decide.","Move on, one more example, or re-teach now."],"Many students show yellow, so the teacher gives one more example.","a quick check takes one minute and saves a whole lesson.",[{q:"Many red cards. You…",o:["move on","re-teach now","finish"],a:1},{q:"A formative check is…",o:["a final exam","a quick check to decide","homework"],a:1}],{tool:"quick"}),
  C("upgrade",14,"ladder","From A to M","upgrade",["Augmentation improves the task; Modification changes it.","Two easy ways to M: students make ONE thing together, or comment on each other’s work.","Then add a quick check and decide now."],"Session 10: a quiz on the screen (A). Now: students write three sentences together in one file (M).","small changes can change the task: let students work together.",[{q:"Students write together in one file:",o:["A","M","S"],a:1},{q:"A quiz that only replaces paper is…",o:["S or A","R","M"],a:0}],{tool:"samr"}),
  C("redefine",15,"bulb","Redefinition","redefine",["A new task that needs technology.","A real audience outside the class sees or hears it.","Keep a Plan B on paper."],"Students make a talking book about an Egyptian village and share it with families.","ask the families first and keep students' names private.",[{q:"Which is R?",o:["a worksheet on screen","a voice tour families hear","a quiz"],a:1},{q:"R needs…",o:["a real audience","only a new tool","no plan"],a:0}],{src:"Puentedura (2006).",tool:"redef"}),
- C("lplan",16,"layers","Lesson Planning","lplan",["Start with the objective.","Warm-up → Presentation → Practice → Check → Closure.","Add times (45 minutes) and a Plan B."],"Objective: name six food words → Practice: match six words → Check: say six words.","plan the end first: how will you know students reached the objective?",[{q:"What comes first in a plan?",o:["The closure","The objective","The tools"],a:1},{q:"A school lesson is about…",o:["45 minutes","10 minutes","2 hours"],a:0}],{tool:"lp"}),
+ C("lplan",16,"layers","Lesson Planning","lplan",["Start with the end: the objective, then the end task.","Warm-up → Presentation → Practice → Quick check → End task → Closure.","Add minutes (45), a Why for every tool, and a Plan B."],"Objective: name six food words → Practice: match six words → Check: say six words.","plan the end first: how will you know students reached the objective?",[{q:"What comes first in a plan?",o:["The closure","The objective","The tools"],a:1},{q:"A school lesson is about…",o:["45 minutes","10 minutes","2 hours"],a:0}],{tool:"lp"}),
  C("observe",17,"eye","Observation (12 indicators)","observe",["The checklist has three domains.","Planning (A1–A4), Implementation (B1–B5), Assessment (C1–C3).","Your final lesson shows all of them."],"Your objective is A1, your warm-up A3, your Plan B A4, your exit ticket B3.","ask your mentor which indicator to improve first.",[{q:"Plan B is…",o:["A4","C1","B2"],a:0},{q:"Teacher language is…",o:["B5","A2","C3"],a:0}]),
  C("vision",18,"telescope","My Teacher Vision","vision",["Then: where I started.","Now: what I can do.","Next: the teacher I will become (projective agency)."],"Then: I was afraid to teach. Now: I teach with a Plan B. Next: I will share my students' work with families.","write your vision on the first page of your field-training notebook.",[{q:"“Next year I will…” is…",o:["Iterational","Projective","Practical"],a:1},{q:"Your PLN after the program…",o:["stops","keeps growing","is deleted"],a:1}],{tool:"idea"})
 );
