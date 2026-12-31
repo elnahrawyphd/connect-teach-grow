@@ -114,6 +114,23 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 [data-gr].hintc{outline:3px dashed var(--accent);outline-offset:2px}
 .pmap{margin:0 0 8px;text-align:center}.pmap figcaption{font-size:.9rem;color:var(--muted);margin-top:-4px}
 .illus{display:block;width:min(320px,80%);height:auto;margin:6px auto 12px;border-radius:22px}
+.vsrow{display:flex;gap:12px;align-items:flex-end}
+.vsrow svg.omar{flex:0 0 auto;width:112px;height:auto}
+.bub{position:relative;background:color-mix(in srgb,var(--c,#0077d9) 12%,var(--card));border:2px solid var(--c,#0077d9);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:1.22rem;font-weight:700;flex:1;min-width:0}
+.bub small{display:block;font-weight:700;color:var(--muted);font-size:.8rem;letter-spacing:.02em}
+.bub.me{border-radius:18px 18px 4px 18px;font-weight:600;font-size:1.05rem;margin-left:34px}
+.vsopt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:1.05rem}
+.vsopt::before{content:"";flex:0 0 auto;width:20px;height:20px;margin-top:3px;border-radius:50%;border:2px solid var(--muted)}
+.vsopt.on{border-color:var(--grow);background:color-mix(in srgb,var(--grow) 10%,var(--card))}
+.vsopt.on::before{border:6px solid var(--grow)}
+.vslv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end}
+.vslv span{border-radius:10px 10px 0 0;background:var(--soft);color:var(--muted);font-weight:700;text-align:center;padding:8px 4px}
+.vslv span:nth-child(2){padding-top:18px}.vslv span:nth-child(3){padding-top:28px}
+.vslv span.on{background:var(--grow);color:var(--onTile)}
+.mystars{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.mystars .big{font-family:var(--display);font-size:2.8rem;font-weight:800;line-height:1}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.srow:last-child{border-bottom:0}
+.srow b{white-space:nowrap}
 .gscore{text-align:center;font-family:var(--display);font-size:2.6rem;font-weight:800;color:var(--ok)}
 .gname{font-family:var(--display);font-weight:800;font-size:1.05rem}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
@@ -363,7 +380,7 @@ ol.steps2{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= SETTINGS (edit here) ================= */
-const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.8.0", updated:"28 Dec 2026" };
+const APP = { name:"Connect, Teach and Grow", short:"CTG", tagline:"Plan · Teach · Check · Grow · Learn", version:"2.9.0", updated:"31 Dec 2026" };
 const APP_URL = "https://elnahrawyphd.github.io/connect-teach-grow/";
 const MENTOR = { name:"Mentor Desk", pin:"1818" };
 const mpin = v => {try{if(v===undefined) return sessionStorage.getItem("ctg_mpin")||""; if(v) sessionStorage.setItem("ctg_mpin",v); else sessionStorage.removeItem("ctg_mpin")}catch(e){return ""}};
@@ -425,6 +442,36 @@ const GAMES = {
      qs:[{"q": "My first lesson was too fast. I remember it, and I learned from it.", "o": ["Then", "Now", "Next"], "a": 0, "why": "Your past teaches you."}, {"q": "The link stops. I choose paper cards.", "o": ["Then", "Now", "Next"], "a": 1, "why": "You choose and act in the lesson."}, {"q": "Next year, my students will record a talking book.", "o": ["Then", "Now", "Next"], "a": 2, "why": "You plan your future teaching."}, {"q": "I read my peer’s tip from Session 10 before I plan.", "o": ["Then", "Now", "Next"], "a": 0, "why": "You use an old experience."}, {"q": "Every month, I will learn one new tool.", "o": ["Then", "Now", "Next"], "a": 2, "why": "You plan how to keep learning."}],
      pairs:[["My first lesson was too fast. I remember it, and I learned from it.", "Then: Your past teaches you."], ["The link stops. I choose paper cards.", "Now: You choose and act in the lesson."], ["Next year, my students will record a talking book.", "Next: You plan your future teaching."], ["I read my peer’s tip from Session 10 before I plan.", "Then: You use an old experience."], ["Every month, I will learn one new tool.", "Next: You plan how to keep learning."]]}]
 };
+/* v2.9.0: Virtual Student. Always the same student: Omar, Grade 5. All replies are ready and reviewed; no AI runs in the app.
+   r = replies from Good to Strongest: t reply, a Omar's answer, w what works, g to grow.
+   why = [reason, [fits Good, fits Better, fits Strongest], what to say when it does not fit]; fit = a fitting reason for each reply. */
+const VLV=["Good","Better","Strongest"];
+const VS = {
+ 11:{step:"Step 3",title:"Omar asks about the group task",
+  ctx:"Your class writes the healthy habits poster in groups. Mona types. Omar puts up his hand.",
+  line:"Teacher, Mona is writing. What do I do?",
+  next:"In Step 4, a student in your writing round can ask you the same question.",
+  r:[{t:"Everyone works in the group, Omar. Sit with Mona and help her with the poster, please.",
+      a:"OK, teacher. But… what do I write?",
+      w:"You bring Omar into the group. He knows he must take part.",
+      g:"Give him one clear job: “You are the researcher.”"},
+     {t:"You are the researcher, Omar. Open page 38 and find one healthy habit for the poster.",
+      a:"OK! I find one habit. And then?",
+      w:"Omar has one clear job and one page. He can start now.",
+      g:"Add the fair rule: he types one line too. Then check: “What is your job?”"},
+     {t:"You are the researcher: find one habit on page 38. Then type your line. What is your job?",
+      a:"I am the researcher! I find one habit, and I type my line.",
+      w:"One clear job, the fair rule (he types a line too), and a check question. You know that he understands.",
+      g:"In Step 4, do this with every student in the team: a job, the fair rule, and a check question."}],
+  why:[["every student must take part",[1,1,1],""],
+       ["working with a friend helps Omar",[1,0,0],"This reply gives Omar his own job. It does not ask a friend to help him."],
+       ["Omar needs one clear job",[0,1,1],"This reply does not give Omar a clear job yet."],
+       ["every student must type a line",[0,0,1],"This reply does not tell Omar to type a line."],
+       ["I want to check that Omar understands",[0,0,1],"This reply does not have a check question."]],
+  fit:["working with a friend helps Omar","Omar needs one clear job","I want to check that Omar understands"],
+  model:"my students need short, clear words"}
+};
+const vsName=s=>`S${s} ${VS[s].step} – Virtual Student: ${VS[s].title}`;
 const gameName=(s,g)=>`S${s} ${g.step} – ${g.title}`;
 const gameLink=(s,i)=>APP_URL+"#game:"+s+":"+(i||0);
 const sessDate=s=>SESSION_DATES[s]||NEXT_DATES[s]||"";
@@ -433,7 +480,7 @@ const present=v=>truthy(v)||isAuto(v);
 /* v2.1.2: real performance. The teacher's check (v_<task> = ok / no) wins over the student's tick. */
 const VER=["pre","pln","tt","wk","mo"];
 const vState=(st,k)=>{const v=st&&st["v_"+k];return v==="ok"?"ok":v==="no"?"no":""};
-const isDone=(st,t)=>{st=st||{};const v=VER.includes(t.k)?vState(st,t.k):"";if(v)return v==="ok";return present(st[t.k])||(t.k==="game"&&!!st.gscore)};
+const isDone=(st,t)=>{st=st||{};const v=VER.includes(t.k)?vState(st,t.k):"";if(v)return v==="ok";return present(st[t.k])||(t.k==="game"&&!!st.gscore)||(t.k==="vs"&&!!(st.vsr||st.vsp))};
 const VHELP={pre:"Answer the two questions in a comment under post N.1 on the Micro-Teaching Padlet.",pln:"Add a new post in YOUR section of Our PLN (Padlet).",tt:"Send the Three Takeaways form.",wk:"Send the Weekly Journal form.",mo:"Send the Monthly Journal form."};
 const vBadge=(st,t,s)=>{const v=VER.includes(t.k)?vState(st,t.k):"";if(v==="ok")return `<span class="small" style="color:#1b7f3b;font-weight:700">✓ Checked by your teacher</span>`;if(v==="no")return `<span class="small" style="color:#c62828;font-weight:700">✗ Your teacher could not find it yet. ${esc((VHELP[t.k]||"").replace("N.1",s+".1"))}</span>`;return ""};
 const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -516,7 +563,7 @@ const AITRY = {
  8:{t:"A Plan B idea",tool:"Gemini",alt:"ChatGPT",task:"My activity uses technology. Give me one low-tech Plan B that keeps the same objective.",work:"[my activity and its tool]"},
  9:{t:"Make my instruction simple",tool:"Claude",alt:"Gemini",task:"Make my classroom instruction simple: eight words or fewer, for Grade 5 students.",work:"[my instruction]"},
  10:{t:"One small step for my goal",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Give me ONE small first step I can practise in 5 minutes at home for my goal. Simple English, maximum 20 words. (At home only: no AI during the rounds.)",work:"[my goal]"},
- 11:{t:"Is our task fair?",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Here is my group task for Grade 5 students. Is it fair for every student? Give me ONE small change. Simple English, maximum 30 words. (No names.)",work:"[our Task Brief, no names]"},
+ 11:{t:"Talk to Omar about our task",tool:"Gemini",alt:"Copilot",raw:true,task:"Play a role with me. You are Omar, a Grade 5 student in Egypt. Your English is simple: one short sentence each time. I am your teacher. My group task: [our Task Brief, no names]. Ask me ONE question about the task, then wait for my answer. Do this three times. Then stop the role and tell me: Does every student have a job? What ONE small change can I make? Simple English, maximum 30 words."},
  12:{t:"Improve our exit ticket",tool:"Claude",alt:"Gemini",task:"I am a student teacher. Here is my exit ticket for Grade 5 students, Egypt’s New City. Are the questions clear and short? Suggest ONE small change. Simple English, maximum 30 words. (No names.)",work:"[our two questions, no names]"},
  13:{t:"Write a live question",tool:"Gemini",alt:"Claude",task:"I am a student teacher. Write ONE quiz question for Grade 5 students about my lesson topic. Give three short choices and only one right answer. Simple English. (No names.)",work:"[my lesson topic]"},
  14:{t:"My first step to Redefinition",tool:"Gemini",alt:"Claude",task:"I am a student teacher. Give me ONE small first step I can do this week for my Redefinition goal. Use simple English. Maximum 20 words. (At home. No names.)",work:"[my goal]"},
@@ -668,6 +715,7 @@ const IND = {
  agency:{pi:[],tp:"—",sa:"N/A",ag:"IPF",agi:"A2 · B7 · C1",cn:"Decision-making as learning"},
  turns:{pi:["B1","B2","B3","B4","B5"],tp:"TPACK",sa:"A / M",ag:"P",agi:"B1",cn:"Learning through networks"},
  mycard:{pi:[],tp:"—",sa:"N/A",ag:"I",agi:"A6",cn:"Maintaining connections"},
+ vs:{pi:["B2","B5"],tp:"TPK",sa:"A",ag:"P",agi:"B3 · B7",cn:"Decision-making as learning"},
  idea:{pi:["C3"],tp:"TPACK",sa:"R",ag:"F",agi:"C1",cn:"Capacity to know more"}
 };
 const TPD = {TK:"Technology Knowledge",PK:"Pedagogical Knowledge",CK:"Content Knowledge",TPK:"Technological Pedagogical Knowledge",TCK:"Technological Content Knowledge",PCK:"Pedagogical Content Knowledge",TPACK:"Technology + Pedagogy + Content together"};
@@ -686,6 +734,7 @@ const TOOLS = [
  {id:"planb",sec:"teach",s:8,ic:"buoy",t:"Plan B Cards + School Day Kit",d:"What to do when something fails.",how:"Tap the problem. Read the Plan B.",dig:"Teams post",paper:"Plan B cards",pv:["No internet → paper version","No projector → book + board","Students finish early → extra task"],kw:"plan b contingency problem"},
  {id:"talk",sec:"teach",s:9,ic:"chat",t:"Teacher Talk",d:"Short, clear classroom English.",how:"Tap a phrase to hear it. Keep it under eight words.",dig:"Cambridge Dictionary",paper:"Phrase card",pv:["Open your books, please.","Work with your partner.","Hands up!"],kw:"classroom language instructions"},
  {id:"groups",sec:"teach",s:11,ic:"teams",t:"Group Maker",d:"Fair groups and a role card for everyone in one click.",how:"Tap Our class (or write names). Choose 3. Tap Make groups.",dig:"Wheel of Names",paper:"Count off 1, 2, 3",pv:["10 students: 3 + 3 + 4","Role cards: Reader, Writer, Speaker, Timekeeper"],kw:"groups pairs collaboration roles"},
+ {id:"vs",sec:"teach",s:11,ic:"chat",t:"Virtual Student",d:"Omar, Grade 5, says one sentence. You choose a reply and say why.",how:"Read what Omar says. Choose one reply. Say why. Tap Save.",dig:"AI Try: talk to Omar in Gemini or Copilot",paper:"Say the reply aloud (backup slide)",pv:["Omar: “Teacher, Mona is writing. What do I do?”","I chose this reply because ___."],kw:"virtual student omar reply feedback stars practice role play"},
  {id:"exit",sec:"check",s:12,ic:"ticket",t:"Exit Ticket Maker",d:"Two quick questions, 3 minutes, and a decision (like Handout 3).",how:"Write the topic and the three words. Tap Copy. Paste in Forms.",dig:"Microsoft Forms",paper:"Exit slip",pv:["Which new word did you learn? (choice)","One question I still have","Most chose ___, so next lesson I will ___."],kw:"closure exit ticket chart decision forms"},
  {id:"pulse",sec:"check",s:13,ic:"traffic",t:"Pulse",d:"Clear, Almost, or Not yet: one tap, live count.",how:"Students tap one face. The teacher sees the numbers and decides now.",dig:"Teams reactions",paper:"Thumbs up, sideways, down",pv:["Clear · Almost · Not yet","The class screen shows numbers only"],kw:"pulse check clear not yet live count formative"},
  {id:"quick",sec:"check",s:13,ic:"traffic",t:"Quick Check + Feedback Starters",d:"Traffic light check and kind feedback.",how:"Students show green, yellow or red. Use a starter.",dig:"Teams reactions",paper:"Colour cards",pv:["Green: I can do it.","Yellow: I need one more example.","Red: Please help me."],kw:"feedback formative check"},
@@ -1036,11 +1085,39 @@ function tasksFor(n){
   t.push({k:"pln",w:n>=7?"After":(n>=6?"During":"After"),t:n===18?"Post MY VISION on Our PLN (your new post this week), and write one comment":n>=7?"Add your new PLN contribution (before the next session)":"Add your PLN contribution",u:L("Our PLN (Padlet)"),ty:"padlet"});
   t.push({k:"sr",w:"After",t:n>=11?"Watch the Summary & Review video and write ONE YouTube comment":"Watch the Summary & Review video",sub:n>=11?"Comment: “Watched ✅ + one thing I remember: ___” (use an account with your name; a like is not enough)":"Also in Teams › Class Work › Session "+n,u:VIDEOS[n]||PLAYLIST||"",ty:"video"});
   (GAMES[n]||[]).forEach((g,i)=>t.push({k:g.optional?"fc":"game",w:g.optional?"Optional":"During",t:(g.optional?"Practice (optional): ":"Quick check (no marks): ")+g.title,sub:"In this app: "+gameName(n,g),ty:"play",gi:i}));
+  if(VS[n]) t.push({k:"vs",w:"During",t:"Virtual Student: "+VS[n].title,sub:"In this app: choose a reply, say why, and Save. The app ticks it for you.",ty:"chat"});
   (SESSION_TASKS[n]||[]).forEach(x=>t.push(Object.assign({},x,{u:x.u?L(x.u)||x.u:""})));
   if(FINISH_TASK[n]) t.push({k:"fin",w:"After",t:FINISH_TASK[n],ty:"check"});
   t.push({k:"ai",w:"Optional",t:AITRY[n]?"AI Try: "+AITRY[n].t:"AI Try (if your teacher shared one)",ty:"ai"});
   return t;
 }
+/* v2.9.0: My Stars. One balance from Session 11. Computed from the student's own rows:
+   vsr = first Virtual Student reply {l level 1-3, r reason 1 fits / 0 not yet / 2 own words, why, s stars} · vsp = practice after the session closed
+   gfirst = first score of the session game ("3 of 4") · xopen = opened again by the teacher (an excuse) */
+const STAR_FROM=11, VS_MAX=5, GAME_MAX=3;
+const KEEPTXT=["vsr","vsp","gfirst"];
+function mergeRow(o,mine,pending){Object.entries(mine||{}).forEach(([k,v])=>{if((pending||[]).includes(k))return;
+  if(/^v_/.test(k)) o[k]=String(v);
+  else if(KEEPTXT.includes(k)){if(v) o[k]=String(v)}
+  else if(k==="gscore"){if(/^\d+\/\d+$/.test(String(v))) o[k]=String(v)}
+  else o[k]=truthy(v)});return o}
+const pj=v=>{try{const o=JSON.parse(v);return o&&typeof o==="object"?o:null}catch(e){return null}};
+const reallyOpen=c=>DEMO?openUpTo(c):Math.max(Number((CFG.open||{})[c])||0,RELEASED_UP_TO);
+/* a session closes for stars when the next session opens; the teacher can open it again for one student */
+const starClosed=(c,s,row)=>reallyOpen(c)>s && !truthy((row||{}).xopen);
+const coreTasks=s=>required(tasksFor(s)).filter(t=>t.k!=="game"&&t.k!=="vs");
+const mainGame=s=>(GAMES[s]||[]).some(g=>!g.optional);
+function gameStars(v){const m=/^(\d+) of (\d+)$/.exec(String(v||""));return m?2+(m[1]===m[2]?1:0):0}
+function starsFor(row,s){row=row||{};const v=pj(row.vsr),ct=coreTasks(s),vs=v?Math.min(VS_MAX,Number(v.s)||0):0,game=mainGame(s)?gameStars(row.gfirst):0,tasks=ct.filter(t=>isDone(row,t)).length,gift=truthy(row.ai)?1:0;
+  return {v,vs,game,tasks,gift,vsMax:VS[s]?VS_MAX:0,gameMax:mainGame(s)?GAME_MAX:0,tasksMax:ct.length,max:(VS[s]?VS_MAX:0)+(mainGame(s)?GAME_MAX:0)+ct.length,total:vs+game+tasks+gift}}
+const starSessions=()=>{const a=[];for(let x=STAR_FROM;x<=current();x++)a.push(x);return a};
+const myRow=(s,n)=>{const m=me();return store.get(tKey(myClass(),n||m.n,s),{})};
+const myStars=()=>me().n?starSessions().reduce((a,x)=>a+starsFor(myRow(x),x).total,0):0;
+/* read my own row of a session from the Sheet (another phone, a teacher check, an excuse) */
+async function pullRow(s){const m=me(),c=myClass();if(DEMO||!m.n)return false;const d=await loadTicks(c,s);if(!d||d.__agg)return false;const mine=d[m.n]||{};confirmQueue(c,s,m.n,mine);
+  const o=store.get(tKey(c,m.n,s),{}),b=JSON.stringify(o),pend=store.get("queue",[]).filter(x=>x.c===c&&String(x.s)===String(s)&&x.n===m.n).map(x=>x.k);
+  if(mine.xopen===undefined) delete o.xopen;
+  mergeRow(o,mine,pend);store.set(tKey(c,m.n,s),o);return JSON.stringify(o)!==b}
 const tKey = (c,n,s) => `t|${c}|${n}|${s}`;
 const mKey=(c,s)=>`m|${c}|${s}`;
 const required = list => list.filter(t=>t.w!=="Optional");
@@ -1383,6 +1460,8 @@ function home(){
     <button class="hcard" style="--c:#d94f00;color:var(--ink);text-align:left;font:inherit" data-go="today"><span class="hico">${ic("sun")}</span><span class="txt"><span class="label">1 · Today in class</span><b>Everything for Session ${n}, in order</b><span class="small muted">Step 1 to Step 5, in the same order as the session</span></span>${ic("right","sm")}</button>
     ${games.length?`<div class="list">${games.map((g,i)=>`<button class="item newc" style="--nc:${newCol(i)}" data-go="game:${n}:${i}"><span class="ico">${ic(g.type==="cards"?"cards":"play")}</span><span class="txt"><b>${esc(g.title)}</b><span class="small muted">${esc(g.step)}${g.optional?" · Optional":""}</span></span><span class="pill new">${ic("star","sm")}NEW</span></button>`).join("")}</div>`:""}
     <button class="hcard" style="--c:#a020c8;color:var(--ink);text-align:left;font:inherit" data-go="tool:tasks"><span class="hico">${ic("tasks")}</span><span class="txt"><span class="label">2 · My Tasks</span><b>${m.n?`${esc(m.n)}: ${done} of ${list.length} tasks done${done===list.length?" ⭐":""}`:"Choose your name and tick your tasks"}</b><span class="bar" aria-hidden="true" style="margin-top:4px"><span style="width:${list.length?Math.round(100*done/list.length):0}%"></span></span></span>${ic("right","sm")}</button>
+    ${VS[n]?`<button class="item newc" style="--nc:#0a8f6c" data-go="vs:${n}"><span class="ico">${ic("chat")}</span><span class="txt"><b>Virtual Student: ${esc(VS[n].title)}</b><span class="small muted">${esc(VS[n].step)} · up to 5 ⭐ on your first try</span></span><span class="pill new">${ic("star","sm")}NEW</span></button>`:""}
+    ${n>=STAR_FROM&&m.n?`<button class="hcard" style="--c:#b06e00;color:var(--ink);text-align:left;font:inherit" data-go="tool:growth"><span class="hico">${ic("star")}</span><span class="txt"><span class="label">My Stars</span><b>${myStars()} ⭐ from Session 11 to today</b><span class="small muted">Tap to see how you earned them. Only you and your teacher follow them.</span></span>${ic("right","sm")}</button>`:""}
     ${current()>=10?peerCard()+recCard():""}${rev1Card()}
     <span class="label">3 · Tools</span>
     <div class="tiles">${["plan","teach","check","grow"].map(k=>`<button class="tile t-${k}" data-go="sec:${k}">${ic(SECS[k].ic,"lg")}<b>${SECS[k].t}</b><span>${SECS[k].d}</span></button>`).join("")}
@@ -1400,7 +1479,7 @@ function home(){
     <p class="small muted" style="text-align:center">${APP.name} v${APP.version} · ${APP.tagline}</p>
   </div>`;
 }
-const HELP=[["I need an objective","tool:abcd","target"],["What do I do this week?","tool:tasks","tasks"],["Is my activity S, A, M or R?","tool:samr","ladder"],["I need a Redefinition idea","tool:redef","bulb"],["What can I say to my classmate?","tool:reply","chat"],["I forgot TPACK","card:tpack","venn"],["What is my PLN?","card:pln","net"],["I need a warm-up","tool:warm","sun"],["I need Plan B","tool:planb","buoy"]];
+const HELP=[["I need an objective","tool:abcd","target"],["What do I do this week?","tool:tasks","tasks"],["Is my activity S, A, M or R?","tool:samr","ladder"],["A student asks me. What do I say?","tool:vs","chat"],["I need a Redefinition idea","tool:redef","bulb"],["What can I say to my classmate?","tool:reply","chat"],["I forgot TPACK","card:tpack","venn"],["What is my PLN?","card:pln","net"],["I need a warm-up","tool:warm","sun"],["I need Plan B","tool:planb","buoy"]];
 /* v1.7: search screen (small search icon in the top bar) */
 function searchScreen(){
   return `${topbar()}${backBtn()}<div class="panel"><span class="label">${ic("search","sm")} Search</span><h1>What do you need?</h1>
@@ -1551,7 +1630,7 @@ const TODAY_STEPS = {
  14:[["1","How do I feel today?"],["1","PLN Spotlight and a real class: the mentor’s comment"],["1","Handout 2: Group Run Card (groups, rounds, roles, my 20 minutes)"],["2","Is my task Modification? SAMR Ladder Checker","tool:samr"],["2","Show my kit to my group"],["3","Rounds 1 and 2: teach (Task Timer)","tool:timer"],["3","After each round: Peer Check","tool:peer"],["4","Round 3: teach, then Peer Check","tool:peer"],["4","My Feedback Record: my Redefinition goal","tool:record"],["4","One closing question: what do I do better now?"],TT_,AG_,WK_,PC_,["5","NEW: Vocaroo, my voice in one link"],BY_],
  13:[["1","Remember Session 12"],["1","PLN Spotlight and a real class: “Do You Understand?”"],["2","Try It: join the live quiz (Kahoot! or Slido)"],["2","Game: Read the Bars, Decide Now","game:13:0"],["2","Handout 2: Read the Bars, Decide Now (Part 1 and Part 2)"],["2","Pulse: how clear is this?","tool:pulse"],["3","Handout 3: Our Peer-Review Form (Part 1)"],["3","Handout 3: Our Live Question (Part 2)"],["4","Mini-Teach: one live question for each group"],["4","Read our ratings"],TT_,AG_,WK_,PC_,BY_,["home","Checkpoint II: choose your own lesson and tool"]],
  12:[["1","Remember Session 11"],["1","PLN Spotlight and a real class: The Bell Rings"],["2","Four closure moves: Say, Show, Write, Decide"],["2","Game: Right or Wrong Closure?","game:12:0"],["2","Handout 2: Closure Check (Part 1 and Part 2)"],["3","Try It: answer Ms. Zainab’s exit ticket"],["3","Read the chart, then decide"],["3","Handout 3: My Exit Ticket (in groups)"],["4","Mini-Teach: 3-minute closures (Task Timer)","tool:timer"],["4","The No-Repeat Round","tool:picker"],TT_,AG_,WK_,MO_,PC_,BY_],
- 11:[["1","Welcome: our rules for Microteaching 2"],["1","PLN Spotlight and a real class"],["2","Four roles and a fair rule"],["2","Game: Who Does What?","game:11:0"],["2","Handout 2: Who Does What? (Part 1) and Keep, Change, Drop (Part 2)"],["3","Try It: one healthy habit each in the shared file"],["3","My group and my role card (Group Maker on the screen)"],["3","Handout 3: Our Task Brief"],["4","Mini-Teach: three writing rounds"],["4","Did everyone write?"],TT_,AG_,WK_,PC_,BY_]
+ 11:[["1","Welcome: our rules for Microteaching 2"],["1","PLN Spotlight and a real class"],["2","Four roles and a fair rule"],["2","Game: Who Does What?","game:11:0"],["2","Handout 2: Who Does What? (Part 1) and Keep, Change, Drop (Part 2)"],["3","Try It: one healthy habit each in the shared file"],["3","My group and my role card (Group Maker on the screen)"],["3","Handout 3: Our Task Brief"],["3","Virtual Student: Omar asks about the group task","vs:11"],["4","Mini-Teach: three writing rounds"],["4","Did everyone write?"],TT_,AG_,WK_,PC_,BY_]
 };
 function todaySteps(n){
   if(TODAY_STEPS[n]) return TODAY_STEPS[n];
@@ -1564,7 +1643,7 @@ function todayList(n){
   return todaySteps(n).map(x=>{
     const head=x[0]!==last?`<span class="label" style="margin-top:8px">${x[0]==="home"?"At home":"Step "+x[0]}</span>`:""; last=x[0];
     const col=x[0]==="home"?"var(--muted)":["","var(--plan)","var(--teach)","var(--check)","var(--grow)","var(--learn)"][+x[0]]||"var(--plan)";
-    const ico=`<span class="ico" style="background:${col};color:var(--onTile)">${ic(x[2]&&x[2].startsWith("game")?"play":x[2]==="pln"?"padlet":lk[x[2]]?"form":x[2]?"right":"teach")}</span>`;
+    const ico=`<span class="ico" style="background:${col};color:var(--onTile)">${ic(x[2]&&x[2].startsWith("game")?"play":x[2]&&x[2].startsWith("vs:")?"chat":x[2]==="pln"?"padlet":lk[x[2]]?"form":x[2]?"right":"teach")}</span>`;
     let row;
     if(!x[2]) row=`<div class="item">${ico}<span class="txt"><b>${esc(x[1])}</b></span></div>`;
     else if(lk[x[2]]) row=`<a class="item" href="${esc(L(lk[x[2]]))}" target="_blank" rel="noopener">${ico}<span class="txt"><b>${esc(x[1])}</b></span>${ic("ext","sm")}</a>`;
@@ -1573,7 +1652,7 @@ function todayList(n){
   }).join("");
 }
 /* ---------- Today in class ---------- */
-const NEW_TODAY = {11:["groups"],12:["timer"],13:["pulse"],14:["samr"],15:["redef","reply"],16:["lp"],17:["peer"],18:[]};
+const NEW_TODAY = {11:["vs","groups"],12:["timer"],13:["pulse"],14:["samr"],15:["redef","reply"],16:["lp"],17:["peer"],18:[]};
 function today(arg){
   const n=arg?+arg:current(), isNow=n===current(), ex=exFor(n), newTools=NEW_TODAY[n]?TOOLS.filter(t=>NEW_TODAY[n].includes(t.id)):TOOLS.filter(t=>t.s===n);
   if(arg && !isOpenS(n)) return `${topbar()}${backBtn()}<div class="panel"><div class="jcard" style="--c:${PHASES[PHASE(n)].c}"><span class="jico">${ic(PHASE_IC[PHASE(n)])}</span><span class="jtx"><span class="jph">Phase ${PHASE(n)} · ${esc(PHASES[PHASE(n)].n)}</span><h1 style="margin:0">Session ${n}: ${esc(SESSIONS[n])}</h1><span class="muted">${ic("lock","sm")} This session opens later${sessDate(n)?" ("+esc(niceDate(sessDate(n)))+")":""}.</span></span></div></div>`;
@@ -1903,6 +1982,7 @@ function tasksScreen(){
 function taskExtra(t,s){
   if(s>=6&&(t.k==="tt"||t.k==="wk"||t.k==="mo")) return `<div class="sub2"><div class="row"><button class="btn alt" data-go="tool:journal">${ic("journal","sm")}Journal Helper</button></div></div>`;
   if(t.k==="game"||t.k==="fc") return `<div class="sub2"><div class="row"><button class="btn" data-go="game:${s}:${t.gi||0}">${ic("play","sm")}Play now</button></div><span class="small muted">Your score is saved for your teacher when you finish.</span></div>`;
+  if(t.k==="vs") return `<div class="sub2"><div class="row"><button class="btn" data-go="vs:${s}">${ic("chat","sm")}Talk to Omar</button></div></div>`;
   if(t.k==="pre"){const q=(REUSE[s]||{}).pre; return q?`<div class="sub2"><b>Answer on Padlet (comment):</b>${q.map((x,i)=>`<span>${i+1}. ${esc(x)}</span>`).join("")}</div>`:""}
   if(t.k==="ai"){const a=AITRY[s]; if(!a) return "";
     if(!a.tool) return `<div class="sub2"><span>${esc(a.task)}</span><span class="small muted">Write your answer in your Weekly Journal.</span></div>`;
@@ -1928,12 +2008,12 @@ function wireTasks(){
         :`${ic("journal","sm")} Reflections: ${jn} of ${jd.length} done. Use the Journal Helper: it takes five minutes.`);
     let full=0, open=0; for(let x=1;x<=current();x++){if(!isOpenS(x))continue; const rq=required(tasksFor(x)); if(!rq.length) continue; const sx=store.get(tKey(c,n,x),{}); if(!Object.keys(sx).length) continue; open++; if(rq.every(t=>isDone(sx,t))) full++}
     if(open>1) auto.push(`${ic("award","sm")} Sessions with all tasks done: <b>${full} of ${open}</b>.${full<open?" Open My Tasks for an earlier session to finish it.":" Great work!"}`);
-    el.innerHTML=`<div class="fbk ${msg[0]}">${ic(msg[1])}<span>${msg[2]}</span></div>`+(auto.length?`<div class="fbk b"><span><b>My feedback (automatic):</b><br>${auto.join("<br>")}</span></div>`:"")+(note?`<div class="fbk b">${ic("msg")}<span><b>My teacher's note:</b> ${esc(note)}</span></div>`:"");};
+    el.innerHTML=(s>=STAR_FROM?(()=>{const z=starsFor(st,s);return `<div class="fbk y">${ic("star")}<span><b>⭐ My Stars, Session ${s}: ${z.total-z.gift} of ${z.max}${z.gift?" + 1 gift":""}</b><br><span class="small">Omar ${z.vs}/${z.vsMax} · ${z.gameMax?`Game ${z.game}/${z.gameMax} · `:""}Tasks ${z.tasks}/${z.tasksMax}. <button class="linkb" data-go="tool:growth">See my balance</button></span></span></div>`})():"")+`<div class="fbk ${msg[0]}">${ic(msg[1])}<span>${msg[2]}</span></div>`+(auto.length?`<div class="fbk b"><span><b>My feedback (automatic):</b><br>${auto.join("<br>")}</span></div>`:"")+(note?`<div class="fbk b">${ic("msg")}<span><b>My teacher's note:</b> ${esc(note)}</span></div>`:"");};
   const paint=(c,n,s)=>{
     const st=store.get(tKey(c,n,s),{}), list=tasksFor(s);
     paintBar(c,n,s); fbk(c,n,s);
-    $("#tList").innerHTML=list.map(t=>`<div class="task"><input type="checkbox" id="k_${t.k}" ${truthy(st[t.k])||vState(st,t.k)==="ok"?"checked":""}><span class="ty">${ic(t.ty)}</span><div class="txt"><span class="when">${t.w}</span><label for="k_${t.k}" style="font-weight:400">${esc(t.t)}</label>${t.sub?`<span class="small muted">${esc(t.sub)}</span>`:""}${t.u?`<a class="small" href="${esc(t.u)}" target="_blank" rel="noopener">Open ${ic("ext","sm")}</a>`:""}${vBadge(st,t,s)}${taskExtra(t,s)}</div></div>`).join("");
-    $("#tList").querySelectorAll("[data-aitry]").forEach(b=>b.onclick=()=>{const a=AITRY[+b.dataset.aitry];copy(AIP(a.task,a.work),"Prompt copied. Paste it in "+a.tool+".");logUse("ai","task:"+b.dataset.aitry)});
+    $("#tList").innerHTML=list.map(t=>`<div class="task"><input type="checkbox" id="k_${t.k}" ${truthy(st[t.k])||vState(st,t.k)==="ok"||(t.k==="vs"&&isDone(st,t))?"checked":""} ${t.k==="vs"?"disabled":""}><span class="ty">${ic(t.ty)}</span><div class="txt"><span class="when">${t.w}</span><label for="k_${t.k}" style="font-weight:400">${esc(t.t)}</label>${t.sub?`<span class="small muted">${esc(t.sub)}</span>`:""}${t.u?`<a class="small" href="${esc(t.u)}" target="_blank" rel="noopener">Open ${ic("ext","sm")}</a>`:""}${vBadge(st,t,s)}${taskExtra(t,s)}</div></div>`).join("");
+    $("#tList").querySelectorAll("[data-aitry]").forEach(b=>b.onclick=()=>{const a=AITRY[+b.dataset.aitry];copy(a.raw?a.task:AIP(a.task,a.work),"Prompt copied. Paste it in "+a.tool+".");logUse("ai","task:"+b.dataset.aitry)});
     $("#tList").querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{const k=i.id.slice(2);const o=store.get(tKey(c,n,s),{});const was=sessionDone(c,n,s);o[k]=i.checked;store.set(tKey(c,n,s),o);
       const r=paintBar(c,n,s); fbk(c,n,s);
       if(i.checked){const b=document.createElement("span");b.className="burst";b.innerHTML="<span>⭐</span><span>✨</span><span>⭐</span><span>✨</span><span>⭐</span>";i.parentElement.appendChild(b);setTimeout(()=>b.remove(),1000);const sb=document.createElement("span");sb.className="starbig";sb.textContent="⭐";i.parentElement.appendChild(sb);setTimeout(()=>sb.remove(),1200);
@@ -1960,7 +2040,7 @@ function wireTasks(){
     if(!DEMO){const mine=data[n]; confirmQueue(c,s,n,mine); if(mine){
       const o=store.get(tKey(c,n,s),{});
       const pending=store.get("queue",[]).filter(x=>x.c===c&&String(x.s)===String(s)&&x.n===n).map(x=>x.k);
-      Object.entries(mine).forEach(([k,v])=>{if(!pending.includes(k)) o[k]=/^v_/.test(k)?String(v):truthy(v)});
+      mergeRow(o,mine,pending);
       store.set(`note|${c}|${n}|${s}`,mine.note||"");
       store.set(tKey(c,n,s),o); paint(c,n,s);}}
     classBar(c,s,data);
@@ -1979,19 +2059,26 @@ function growth(){
   const m=me(), c=myClass(), cur=current();
   const ss=[]; for(let s=1;s<=18;s++) ss.push(s);
   const res=ss.map(s=>{const r=m.n&&s<=cur?sessionDone(c,m.n,s):{d:0,all:1};return {s,open:s<=cur,star:m.n&&s<=cur&&r.d===r.all,part:r.d>0&&r.d<r.all,r}});
-  const stars=res.filter(x=>x.star).length, used=store.get("used",[]).filter(id=>TOOLS.some(t=>t.id===id)), openTools=TOOLS.filter(toolOpen).length;
+  const stars=res.filter(x=>x.star&&x.s<STAR_FROM).length, used=store.get("used",[]).filter(id=>TOOLS.some(t=>t.id===id)), openTools=TOOLS.filter(toolOpen).length;
   const moments=store.get("agency",[]).length, badge=res.find(x=>x.s===18).star;
   const others=names(c).filter(x=>x!==m.n);
   return `${topbar()}${backBtn("sec:grow","GROW")}<div class="panel" id="growp">${secHead("grow","My Growth Path","GROW")}
    ${indStrip("growth")}
    ${m.n?"":`<div class="tip">Choose your name in <button class="linkb" data-go="tool:tasks">My Tasks</button> first.</div>`}
-   <div class="kpis"><div class="kpi"><b>${stars}</b><span class="small">stars</span></div><div class="kpi"><b>${used.length}<span class="small muted">/${openTools}</span></b><span class="small">tools tried</span></div><div class="kpi"><b>${moments}</b><span class="small">agency moments</span></div></div>
-   <span class="label">One star for each session with all tasks done</span><p class="small muted" style="margin:0">Your teacher checks your Pre-Session answers and PLN posts on Padlet. Only real work counts.</p>
+   ${cur>=STAR_FROM&&m.n?`<div class="panel mystars" id="myst"><div class="row" style="align-items:center;justify-content:space-between"><div><span class="label">My Stars · one balance from Session 11</span><div class="big">⭐ ${myStars()}</div></div></div>
+    ${starSessions().reverse().map(x=>{const z=starsFor(myRow(x),x);return `<details ${x===cur?"open":""}><summary><b>Session ${x}: ${z.total-z.gift} of ${z.max}${z.gift?" + 1 gift":""}</b></summary>
+     ${z.vsMax?`<div class="srow"><span>Virtual Student (Omar)${z.v?`: ${VLV[z.v.l-1]}`:""}</span><b>${z.vs} / ${z.vsMax} ⭐</b></div>`:""}
+     ${z.gameMax?`<div class="srow"><span>The session game${myRow(x).gfirst?` (first try: ${esc(myRow(x).gfirst)})`:""}</span><b>${z.game} / ${z.gameMax} ⭐</b></div>`:""}
+     <div class="srow"><span>Main tasks: 1 star each</span><b>${z.tasks} / ${z.tasksMax} ⭐</b></div>
+     <div class="srow"><span>Gift: the optional AI Try</span><b>${z.gift?"+1 ⭐":"0"}</b></div></details>`}).join("")}
+    <details><summary>How do I earn stars?</summary><p class="small"><b>Virtual Student, up to 5:</b> 2 for your reply and your reason, and 1 to 3 for how strong your first reply is.<br><b>Game, up to 3:</b> 2 when you finish it, and 1 more if every answer is right the first time.<br><b>Each main task:</b> 1. For journals, you get the star because you sent the journal, not for what you wrote.<br><b>AI Try:</b> 1 gift.<br><b>Were you absent?</b> You earn the same stars from Omar and the game before the next session opens. After that, they are for practice. If you had an excuse, tell your teacher.</p></details></div>`:""}
+   <div class="kpis"><div class="kpi"><b>${stars}</b><span class="small">${cur>=STAR_FROM?"stars, Sessions 1 to 10":"stars"}</span></div><div class="kpi"><b>${used.length}<span class="small muted">/${openTools}</span></b><span class="small">tools tried</span></div><div class="kpi"><b>${moments}</b><span class="small">agency moments</span></div></div>
+   <span class="label">Sessions 1 to 10: one star for each session with all tasks done. From Session 11: a star here means all tasks are done; your stars are in My Stars</span><p class="small muted" style="margin:0">Your teacher checks your Pre-Session answers and PLN posts on Padlet. Only real work counts.</p>
    <div class="stars">${res.map(x=>`<button class="st1 ${x.star?"on":x.part?"part":""}" ${x.open?`data-gs="${x.s}"`:"disabled"} aria-label="Session ${x.s}: ${x.star?"star earned":x.open?x.r.d+" of "+x.r.all+" done":"opens later"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${x.open?IC.star:IC.lock}</svg>${x.s}</button>`).join("")}</div>
    <div class="info" id="gInfo">Tap a session to open its tasks.</div>
    <span class="label">My phase badges</span><div class="stack" style="gap:8px">${[1,2,3,4,5].map(p=>{const rr=res.filter(x=>PHASE(x.s)===p), on=rr.every(x=>x.star), d=rr.filter(x=>x.star).length;
-     return `<div class="badge ${on?"on":""}" style="${on?`border-color:${PHASECOL[p]}`:""}">${on?starSVG(""):`<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" aria-hidden="true">${IC.award}</svg>`}<div><b>Phase ${p}: ${esc(PHASES[p].n)}</b><p class="small muted">Sessions ${PHASES[p].s} · ${on?"Badge earned! ⭐":d+" of "+rr.length+" stars"}</p></div></div>`}).join("")}</div>
-   <div class="badge ${badge?"on":""}">${badge?starSVG(""):`<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" aria-hidden="true">${IC.award}</svg>`}<div><b>${badge?"Program badge: Connected Teacher!":"Program badge (locked)"}</b><p class="small muted">${badge?"You finished the program. Your network grows with you.":"Earn the Session 18 star to open your badge."}</p></div></div>
+     return `<div class="badge ${on?"on":""}" style="${on?`border-color:${PHASECOL[p]}`:""}">${on?starSVG(""):`<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" aria-hidden="true">${IC.award}</svg>`}<div><b>Phase ${p}: ${esc(PHASES[p].n)}</b><p class="small muted">Sessions ${PHASES[p].s} · ${on?"Badge earned! ⭐":d+" of "+rr.length+(p>3?" sessions complete":" stars")}</p></div></div>`}).join("")}</div>
+   <div class="badge ${badge?"on":""}">${badge?starSVG(""):`<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" aria-hidden="true">${IC.award}</svg>`}<div><b>${badge?"Program badge: Connected Teacher!":"Program badge (locked)"}</b><p class="small muted">${badge?"You finished the program. Your network grows with you.":"Finish all Session 18 tasks to open your badge."}</p></div></div>
    <div class="stack" style="gap:6px"><span class="label">Tools I tried on this phone</span><div class="chips">${TOOLS.filter(toolOpen).map(t=>`<button class="chip ${used.includes(t.id)?"on":""}" data-go="tool:${t.id}">${ic(used.includes(t.id)?"done":t.ic,"sm")}${esc(t.t)}</button>`).join("")}</div></div>
    <div class="panel" style="padding:12px;background:color-mix(in srgb,var(--grow) 6%,var(--card))"><span class="label">${ic("heart","sm")} Thank a classmate</span>
     ${others.length?`<div class="two"><div class="field"><label for="gTo">To</label><select id="gTo">${others.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>
@@ -1999,7 +2086,9 @@ function growth(){
     <div class="out" id="gTxt"></div><div class="row"><button class="btn" id="gCopy">${ic("copy","sm")}Copy</button><a class="lk" href="${esc(L("Our Team (Teams)"))}" target="_blank" rel="noopener">${ic("ext","sm")}Open Teams</a></div>`:`<p class="small muted">Choose your class in My Tasks first.</p>`}</div>
   </div>`;
 }
+let STPULL=0;
 function wireGrowth(){
+  if($("#myst")&&Date.now()-STPULL>20000){STPULL=Date.now();(async()=>{let ch=false;for(const x of starSessions()) ch=(await pullRow(x))||ch;if(ch&&ROUTE==="tool:growth"){const y=window.scrollY;render("tool:growth");window.scrollTo(0,y)}})()}
   document.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const s=+b.dataset.gs,m=me(),r=m.n?sessionDone(myClass(),m.n,s):{d:0,all:0};
     $("#gInfo").innerHTML=`<b>Session ${s}: ${esc(SESSIONS[s])}</b><br>${r.d} of ${r.all} tasks done. <button class="linkb" id="gOpen">Open My Tasks</button>`;
     $("#gOpen").onclick=()=>{render("tool:tasks");const sel=$("#tS");if(sel&&[...sel.options].some(o=>+o.value===s)){sel.value=String(s);sel.dispatchEvent(new Event("change"))}}});
@@ -2061,8 +2150,8 @@ function getapp(){
 }
 /* ---------- Privacy & Data ---------- */
 function privacy(){
-  const rows=[["device","On this phone only","Your name choice, ticks, your own words, agency moments, stars, tools tried, large text. Nobody else sees them."],
-    ["cloud","In your teacher's Google Sheet","Your first name, your ticks, your own words in “Other”, the tools you open, your saved agency moments. Only your teacher can open the Sheet."],
+  const rows=[["device","On this phone only","Your name choice, ticks, your own words, agency moments, stars of Sessions 1 to 10, tools tried, large text. Nobody else sees them."],
+    ["cloud","In your teacher's Google Sheet","Your first name, your ticks, your own words in “Other”, the tools you open, your saved agency moments, your first reply to Omar with your reason, and your game scores (for My Stars). Only your teacher can open the Sheet."],
     ["shield","In reports for the study","Codes only (S1, S2, …). No names."],
     ["ai","AI tools","The app never sends anything to AI. When you use AI Try, you paste the prompt yourself. Never paste names or personal information."],
     ["lock","Never","No passwords, no phone numbers, no photos."]];
@@ -2107,7 +2196,7 @@ function about(){return `${topbar()}${backBtn()}<div class="panel"><span class="
  <div class="row"><button class="btn alt" id="citeCopy">${ic("copy","sm")}Copy citation</button><button class="btn alt" data-go="getapp">${ic("qr","sm")}App QR</button><button class="btn alt" data-go="matrix">${ic("grid","sm")}Alignment Matrix</button><button class="btn alt" data-go="privacy">${ic("shield","sm")}Privacy &amp; Data</button></div>
  <p class="small muted">Built by the researcher with Claude (Anthropic). No account and no cost for users. Task ticks go to the instructor's own Google Sheet when the app is connected; otherwise they stay on your device.</p></div>`}
 function news(){
- const v=[["v2.8.0 · 28 Dec 2026","Session 18 (My Vision): a new game, Then, Now, or Next? New Journal Helper ideas and Agency examples for your vision, your goal, and your learning network. My Tasks: post your vision on Our PLN."],["v2.7.0 · 28 Dec 2026","Session 17 (Final Microteaching): Peer Check has all 12 points. You see only YOUR points; your partner rates the others, and you agree on one best point and one tip. Your taps are saved while you watch. My Feedback Record: read your feedback at home. New Journal Helper ideas and Agency examples."],["v2.6.2 · 27 Dec 2026","More tools to choose from: a Padlet Arcade game and Gemini Notebook flashcards, in the Lesson Plan Builder and the SAMR Ladder Checker."],["v2.6.1 · 27 Dec 2026","Lesson Plan Builder: clearer end-task sentences. Say in the objective = say in the end task."],["v2.6.0 · 27 Dec 2026","Session 16 (full lesson plan): the Lesson Plan Builder writes your 45-minute plan, your Why Table, and your Plan B, and it keeps your plan on your phone; a new game, Where Does It Go?; new Journal Helper ideas (also for the Monthly Journal, Sessions 13 to 16) and Agency examples."],["v2.5.0 · 27 Dec 2026","Session 15 (Redefinition): a new game, M or R?; My Redefinition Task (choose from the lists, and the app writes your card); and the Reply Bank, ready sentences to answer a classmate in any session. New Journal Helper ideas and Agency examples."],["v2.4.0 · 27 Dec 2026","Session 14 (Checkpoint II): Peer Check has the points for Checkpoint II, and it shows whom you rate today. My Feedback Record: your choice and your Redefinition goal. Your Session 10 feedback is still there. New Journal Helper ideas and Agency examples for Session 14."],["v2.3.2 · 27 Dec 2026","Session 12: five new lesson endings in the game Right or Wrong Closure?"],["v2.3.1 · 25 Dec 2026","Session 13: the live quiz is ready in Kahoot! and in Slido. Your teacher tells you which one."],["v2.3.0 · 25 Dec 2026","Session 13: the game Read the Bars, Decide Now (move on, one more example, or re-teach now). NEW: Pulse: tap Clear, Almost, or Not yet, and the teacher sees a live count without names. New Journal Helper ideas and Agency examples for Session 13."],
+ const v=[["v2.9.0 · 31 Dec 2026","Session 11: Virtual Student. Omar, Grade 5, asks you about the group task: choose one reply, say why, save, and read your feedback. My Stars: one balance from Session 11 (Omar, the game, your main tasks, and one gift star for the AI Try). The AI Try of Session 11 is now a talk with the same Omar in Gemini or Copilot. Stars and badges of Sessions 1 to 10 do not change."],["v2.8.0 · 28 Dec 2026","Session 18 (My Vision): a new game, Then, Now, or Next? New Journal Helper ideas and Agency examples for your vision, your goal, and your learning network. My Tasks: post your vision on Our PLN."],["v2.7.0 · 28 Dec 2026","Session 17 (Final Microteaching): Peer Check has all 12 points. You see only YOUR points; your partner rates the others, and you agree on one best point and one tip. Your taps are saved while you watch. My Feedback Record: read your feedback at home. New Journal Helper ideas and Agency examples."],["v2.6.2 · 27 Dec 2026","More tools to choose from: a Padlet Arcade game and Gemini Notebook flashcards, in the Lesson Plan Builder and the SAMR Ladder Checker."],["v2.6.1 · 27 Dec 2026","Lesson Plan Builder: clearer end-task sentences. Say in the objective = say in the end task."],["v2.6.0 · 27 Dec 2026","Session 16 (full lesson plan): the Lesson Plan Builder writes your 45-minute plan, your Why Table, and your Plan B, and it keeps your plan on your phone; a new game, Where Does It Go?; new Journal Helper ideas (also for the Monthly Journal, Sessions 13 to 16) and Agency examples."],["v2.5.0 · 27 Dec 2026","Session 15 (Redefinition): a new game, M or R?; My Redefinition Task (choose from the lists, and the app writes your card); and the Reply Bank, ready sentences to answer a classmate in any session. New Journal Helper ideas and Agency examples."],["v2.4.0 · 27 Dec 2026","Session 14 (Checkpoint II): Peer Check has the points for Checkpoint II, and it shows whom you rate today. My Feedback Record: your choice and your Redefinition goal. Your Session 10 feedback is still there. New Journal Helper ideas and Agency examples for Session 14."],["v2.3.2 · 27 Dec 2026","Session 12: five new lesson endings in the game Right or Wrong Closure?"],["v2.3.1 · 25 Dec 2026","Session 13: the live quiz is ready in Kahoot! and in Slido. Your teacher tells you which one."],["v2.3.0 · 25 Dec 2026","Session 13: the game Read the Bars, Decide Now (move on, one more example, or re-teach now). NEW: Pulse: tap Clear, Almost, or Not yet, and the teacher sees a live count without names. New Journal Helper ideas and Agency examples for Session 13."],
  ["v2.2.1 · 25 Dec 2026","Exit Ticket Maker now matches Handout 3: write the topic and three words; the choice question, “One question I still have”, the 3-minute time, the decision (“Most chose ___, so next lesson I will ___.”) and your My choice line are ready. Tap Copy and paste in Forms."],
  ["v2.2.0 · 20 Dec 2026","Session 12: the game Right or Wrong Closure? (tap Right or Wrong for each lesson ending). NEW: Task Timer: write the task, tap a time, and everyone sees the task, a green, yellow, and red bar, and “Two minutes left” / “One minute left”. New Journal Helper ideas (also for the Monthly Journal, Sessions 9 to 12) and Agency examples for Session 12."],
  ["v2.1.9 · 15 Dec 2026","Session 11: the game Who Does What? (match each role with its job). Group Maker: one click for our class (3 + 3 + 4) with role cards (Reader, Writer, Speaker, Timekeeper). New Journal Helper ideas and Agency examples for Session 11. My Tasks: after each session, watch the Summary & Review video and write ONE YouTube comment. New app icon."],
@@ -2432,21 +2521,28 @@ function gameScreen(s,i){
   </div>`;
 }
 const GREV={};
-function gameDone(s,i,score,total){
+async function gameDone(s,i,score,total){
   const g=GAMES[s][i]; let m=me();
+  if(s>=STAR_FROM&&!g.optional&&!DEMO&&SHEET_URL){toast("Saving your score…",1500); await connect(); if(ROUTE!=="game:"+s+":"+i) toast("Your score is saved")}
   const sel=$("#gMe"); if(!m.n && sel && sel.value){store.set("me",{c:myClass(),n:sel.value});m=me()}
   const c=myClass(), k=g.optional?"fc":"game";
   if(m.n){const o=store.get(tKey(c,m.n,s),{});o[k]=true;
     if(!g.optional){o.gscore=`${score}/${total}`;o.grev=(GREV[s+"|"+i]||[]).map(j=>g.pairs[j][0]);o.gtitle=g.title}
     store.set(tKey(c,m.n,s),o);
     sendTick(c,s,m.n,k,true); if(!g.optional) sendTick(c,s,m.n,"gscore",`${score}/${total}`); activeDay(); autoAtt(s); lastActive(c,m.n,s)}
+  let stNote="";
+  if(m.n&&!g.optional&&s>=STAR_FROM){const o=store.get(tKey(c,m.n,s),{});
+    if(o.gfirst) stNote=`Practice. Your first try is saved: ${o.gfirst}, ${gameStars(o.gfirst)} ⭐`;
+    else if(starClosed(c,s,o)) stNote="Practice. The stars for this session are closed.";
+    else{const v=`${score} of ${total}`;o.gfirst=v;store.set(tKey(c,m.n,s),o);sendTick(c,s,m.n,"gfirst",v);stNote=`+${gameStars(v)} ⭐ My Stars`}}
   logUse("games",`S${s}-${i}:${score}/${total}`);
   ding(true); confetti();
-  const e=$("#gEnd"); e.hidden=false;
+  const e=$("#gEnd"); if(!e) return; e.hidden=false;
   const rev=g.optional?[]:(GREV[s+"|"+i]||[]).map(j=>g.pairs[j]);
   const cheer=g.optional?"":(score===total?"Excellent! You know all of them.":score>=total-1?"Very good! Look at the one to review, then play again.":"Good try! Review the cards below and play again.");
   e.innerHTML=`${g.optional?`<p class="gscore">⭐ Well done!</p>`:`<p class="gscore">⭐ ${score} / ${total}</p>`}
    ${g.optional?"":`<p style="text-align:center"><b>${cheer}</b><br><span class="small muted">You practised: ${esc(g.title)}</span></p>`}
+   ${stNote?`<p style="text-align:center"><b>${esc(stNote)}</b></p>`:""}
    ${rev.length?`<div class="fb bad">${ic("info","sm")}<span><b>Review:</b> ${rev.map(p=>`${esc(p[0])} → ${esc(p[1])}`).join(" • ")}</span></div>`:""}
    <p style="text-align:center">${m.n?(g.optional?"Saved in My Tasks.":"Your score is saved for your teacher (not a grade)."):"Choose your name above, then play again to save your score."}</p>
    <div class="row" style="justify-content:center"><button class="btn alt" data-go="game:${s}:${i}">${ic("refresh","sm")}Play again</button><button class="btn" data-go="tool:tasks">${ic("tasks","sm")}My Tasks</button></div>`;
@@ -2454,7 +2550,8 @@ function gameDone(s,i,score,total){
 }
 function wireGame(s,i){
   const g=(GAMES[s]||[])[i]; if(!g||!$("#gameP")) return;
-  const sel=$("#gMe"); if(sel) sel.onchange=()=>{if(sel.value) store.set("me",{c:myClass(),n:sel.value})};
+  const sel=$("#gMe"); if(sel) sel.onchange=()=>{if(sel.value){store.set("me",{c:myClass(),n:sel.value}); if(s>=STAR_FROM) pullRow(s)}};
+  if(s>=STAR_FROM&&!g.optional) pullRow(s);
   if(g.type==="match"){
     let pick=null, first={}, done=0, wrong={};
     const hintBox=()=>{let h=$("#gHint"); if(!h){h=document.createElement("div");h.id="gHint";h.setAttribute("aria-live","polite");$("#gBoard").after(h)} return h};
@@ -2483,6 +2580,120 @@ function wireGame(s,i){
       if(g.pairs) GREV[s+"|"+i]=Object.keys(res).filter(x=>res[x]===false).map(Number);
       if(Object.keys(res).length===g.qs.length && ok && g.qs.every((_,x)=>document.querySelector(`[data-gqf="${x}"] .good`))) gameDone(s,i,Object.values(res).filter(Boolean).length,g.qs.length)});
   }
+}
+
+/* ---------- v2.9.0: Virtual Student (Omar, Grade 5) ---------- */
+function omarSVG(mood){
+  const mouth={ask:'<ellipse cx="60" cy="69" rx="5" ry="4.2" fill="#8c2f39"/>',think:'<path d="M53 70q7 -3 13 1" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>',happy:'<path d="M50 66q10 12 20 0z" fill="#8c2f39"/>'}[mood]||"";
+  const arm=mood==="think"?'<path d="M28 126q-6 -22 12 -26" stroke="#d99a6c" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    :'<path d="M92 112q18 -16 13 -52" stroke="#2b7fc4" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="53" r="8.5" fill="#d99a6c"/><path d="M104 47v-13" stroke="#d99a6c" stroke-width="5.5" stroke-linecap="round"/>';
+  return `<svg class="omar" viewBox="0 0 120 140" role="img" aria-label="Omar, a Grade 5 student"><circle cx="60" cy="74" r="56" fill="#ffe3a8"/>
+   <path d="M22 140q0 -42 38 -42t38 42z" fill="#2b7fc4"/><path d="M36 104l3 36M84 104l-3 36" stroke="#e8743b" stroke-width="7" stroke-linecap="round"/><path d="M48 98l12 13 12 -13z" fill="#fff"/><rect x="53" y="84" width="14" height="18" rx="6" fill="#c98658"/>
+   ${arm}<circle cx="33" cy="56" r="6" fill="#d99a6c"/><circle cx="87" cy="56" r="6" fill="#d99a6c"/><ellipse cx="60" cy="54" rx="27" ry="31" fill="#e0a578"/>
+   <path d="M32 52q-3 -34 29 -34t28 34q-5 -13 -13 -17 -18 5 -33 -1 -8 5 -11 18z" fill="#2a1a14"/>
+   <circle cx="50" cy="54" r="3.6" fill="#2a1a14"/><circle cx="70" cy="54" r="3.6" fill="#2a1a14"/><circle cx="51.2" cy="52.8" r="1.1" fill="#fff"/><circle cx="71.2" cy="52.8" r="1.1" fill="#fff"/>
+   <path d="M44 46q6 -4 11 -1M65 45q6 -3 11 1" stroke="#2a1a14" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M60 56l-2 6h4" stroke="#b9774c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${mouth}</svg>`}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let VQ=null;
+const vsNew=s=>{let o;do{o=shuf([0,1,2])}while(o.join()==="0,1,2");VQ={s,o,w:shuf(VS[s].why.map((_,i)=>i)),p:-1,step:1}};
+const vsState=s=>{const m=me(),row=m.n?myRow(s):{};return {row,first:pj(row.vsr),closed:starClosed(myClass(),s,row)}};
+function vsScreen(s){
+  const g=VS[s]; if(!g) return home();
+  const m=me(), nm=names(myClass());
+  if(!isOpenS(s)) return `${topbar()}${backBtn("sec:teach",SECS.teach.t)}<div class="panel"><h1>${esc(vsName(s))}</h1><p>This activity opens with Session ${s}.</p></div>`;
+  if(!VQ||VQ.s!==s||(VQ.step>1&&VQ.n!==m.n)) vsNew(s);
+  const {first,closed}=vsState(s), prac=!!first||closed, r=VQ.p>=0?g.r[VQ.p]:null;
+  const who=m.n?`<p class="small">${ic("person","sm")} Teacher: <b>${esc(m.n)}</b>. <button class="linkb" data-go="tool:tasks">Not you?</button></p>`
+    :`<div class="field"><label for="vMe">${L2("person","Choose your name first (your teacher sees your reply)")}</label><select id="vMe"><option value="">Choose your name</option>${nm.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`;
+  const info=first&&VQ.step<3?`<div class="tip small"><b>Practice time.</b> Your first try is saved: ${VLV[first.l-1]}, ${first.s} ⭐. Now you can practise again (no stars).</div>`
+    :closed&&VQ.step<3?`<div class="tip small"><b>Practice time.</b> The next session is open, so this is practice with no stars. Did you have an excuse? Tell your teacher.</div>`:"";
+  let body=`<p class="muted" style="margin:0">${esc(g.ctx)}</p>
+   <div class="vsrow">${omarSVG(VQ.step>1?["think","ask","happy"][VQ.p]:"ask")}<div class="bub"><small>Omar, Grade 5</small><span id="vLine">${esc(g.line)}</span></div></div>
+   <div class="row">${listenBtn("vLine")}</div>`;
+  if(VQ.step===1) body+=`<span class="label">Your reply: choose ONE. All three are OK.</span>
+   <div class="stack" style="gap:8px" role="radiogroup" aria-label="Your reply">${VQ.o.map(i=>`<button class="vsopt ${VQ.p===i?"on":""}" role="radio" aria-checked="${VQ.p===i}" data-vr="${i}"><span>${esc(g.r[i].t)}</span></button>`).join("")}</div>
+   <button class="btn" id="vSay" ${VQ.p<0?"disabled":""}>${ic("chat","sm")}Say it to Omar</button>`;
+  else{
+   body+=`<div class="bub me" style="--c:var(--grow)"><small>You</small>${esc(r.t)}</div>
+   <div class="bub"><small>Omar</small>${esc(r.a)}</div>`;
+   if(VQ.step===2) body+=`${pick("vWhy","vs_why",VQ.w.map(i=>g.why[i][0]),"I chose this reply because…","",`Model: <i>${esc(g.model)}</i>`,"Choose your reason…")}
+   <div id="vMsg"></div><button class="btn" id="vSave">${ic("done","sm")}Save</button>`;
+   else{const f=VQ.f;
+    body+=`<div class="out">I chose this reply because <b>${esc(f.why)}</b>.</div>
+    <span class="label">Your reply is</span><div class="vslv">${VLV.map((x,i)=>`<span class="${i===VQ.p?"on":""}">${x}</span>`).join("")}</div>
+    <div class="fbk g">${ic("check")}<span><b>What works:</b> ${esc(r.w)}</span></div>
+    <div class="fbk b">${ic("bulb")}<span><b>To grow:</b> ${esc(r.g)}</span></div>
+    <div class="fbk ${f.r===1?"g":"y"}">${ic(f.r===1?"check":"info")}<span><b>Your reason:</b> ${f.r===1?"Yes, it matches your reply.":f.r===2?"You wrote your own reason. Check it: does it say what this reply does for Omar?":esc(f.no)+` A reason that matches: “because ${esc(g.fit[VQ.p])}”.`}</span></div>
+    <p class="gscore" style="margin:0">${f.star?`+${f.star} ⭐`:"Practice ✓"}</p>
+    <p class="small muted" style="text-align:center;margin:0">${f.star?`2 for your reply with a reason + ${f.star-2} for how strong your reply is. Saved for your teacher.`:f.first?`Your first try is saved: ${VLV[f.first.l-1]}, ${f.first.s} ⭐.`:m.n?"This session is closed for stars. Your teacher can see that you practised.":""}</p>
+    <div class="info" style="min-height:0">${ic("flag","sm")} ${esc(g.next)}</div>
+    <div class="row"><button class="btn alt" id="vAgain">${ic("refresh","sm")}Try again (practice)</button><button class="btn" data-go="tool:growth">${ic("star","sm")}My Stars</button></div>
+    ${AITRY[s]?`<div class="aibox"><span class="label">${ic("ai","sm")} Optional AI Try: talk to the same Omar</span><p class="small">Copy the prompt, paste it in Gemini or Copilot, and Omar asks you three questions. Then tick AI Try in My Tasks: 1 gift star.</p><div class="row"><button class="btn ai" id="vAI">${ic("copy","sm")}AI Try: copy the prompt</button></div>${aiLinks(AITRY[s].tool,AITRY[s].alt)}<p class="note">${ic("lock","sm")}<span>Never paste names or personal information. AI can be wrong: I always check.</span></p></div>`:""}`}
+  }
+  return `${topbar()}${backBtn("today","Today in class")}<div class="panel" id="vsP">
+   ${secHead("teach","Virtual Student",`Session ${s} · ${g.step} · up to 5 ⭐ on your first try`)}
+   ${guide(["Read what Omar says","Choose one reply","Say why, then Save"])}
+   ${who}${info}${body}</div>`;
+}
+function wireVs(s){
+  if(!$("#vsP")) return; const g=VS[s], c=myClass();
+  const again=()=>{const y=window.scrollY;render("vs:"+s);window.scrollTo(0,y)};
+  const sel=$("#vMe"); if(sel) sel.onchange=()=>{if(sel.value){store.set("me",{c,n:sel.value});pullRow(s).then(()=>{if(ROUTE==="vs:"+s) again()})}};
+  if(VQ.step===1&&!VQ.pull){VQ.pull=true;pullRow(s).then(ch=>{if(ch&&ROUTE==="vs:"+s&&VQ.step===1) again()})}
+  document.querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>{VQ.p=+b.dataset.vr;document.querySelectorAll("[data-vr]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});$("#vSay").disabled=false});
+  const say=$("#vSay"); if(say) say.onclick=()=>{if(!me().n){toast("Choose your name first");return} VQ.step=2;VQ.n=me().n;again()};
+  if($("#vWhy")) wirePick("vWhy",()=>{$("#vMsg").innerHTML=""});
+  const sv=$("#vSave"); if(sv) sv.onclick=async()=>{
+    const why=val("vWhy").replace(/^\s*because\s+/i,"").replace(/[.\s]+$/,""); if(why.length<3){$("#vMsg").innerHTML=fb(false,"Choose your reason, or write your own with Other.");return}
+    sv.disabled=true; const m=me(); if(!DEMO&&SHEET_URL) await connect(); /* the newest open session decides if the stars are still open */ await pullRow(s);
+    const {row,first,closed}=vsState(s), i=g.why.findIndex(x=>x[0]===why), r=i<0?2:g.why[i][1][VQ.p], prac=!!first||closed;
+    const rec={l:VQ.p+1,r,why,s:prac?0:2+VQ.p+1,d:todayISO()};
+    row.vs=true; if(!prac) row.vsr=JSON.stringify(rec); else if(!first) row.vsp=JSON.stringify(rec);
+    store.set(tKey(c,m.n,s),row);
+    if(!prac) sendTick(c,s,m.n,"vsr",JSON.stringify(rec)); else if(!first) sendTick(c,s,m.n,"vsp",JSON.stringify(rec));
+    if(!first) sendTick(c,s,m.n,"vs",true);
+    activeDay(); autoAtt(s); lastActive(c,m.n,s); logUse("vs","S"+s+":"+VLV[VQ.p]);
+    VQ.f={why,r,no:i<0?"":g.why[i][2],star:rec.s,first}; VQ.step=3; ding(true); if(rec.s) confetti(); render("vs:"+s)};
+  const ag=$("#vAgain"); if(ag) ag.onclick=()=>{vsNew(s);VQ.pull=true;render("vs:"+s)};
+  const ai=$("#vAI"); if(ai) ai.onclick=()=>{const a=AITRY[s];copy(a.raw?a.task:AIP(a.task,a.work),"Prompt copied. Paste it in "+a.tool+".");logUse("ai","vs:"+s)};
+}
+const vsLatest=()=>Object.keys(VS).map(Number).filter(isOpenS).sort((a,b)=>b-a);
+TOOL_SCREENS.vs=()=>{const l=vsLatest();return `${topbar()}${backBtn("sec:teach",SECS.teach.t)}<div class="panel" id="vsp">${secHead("teach","Virtual Student","TEACH · Since Session 11")}
+ ${indStrip("vs")}${guide(["Read what Omar says","Choose one reply","Say why, then Save"])}
+ <div class="vsrow">${omarSVG("happy")}<div class="bub"><small>Omar, Grade 5</small>Hello, teacher! I am in your class today.</div></div>
+ <div class="list">${l.map(s=>`<button class="item" data-go="vs:${s}"><span class="ico" style="background:var(--teach)">${ic("chat")}</span><span class="txt"><b>Session ${s}: ${esc(VS[s].title)}</b><span class="small muted">“${esc(VS[s].line)}”</span></span>${ic("right","sm")}</button>`).join("")||`<p class="muted">The first one opens in Session 11.</p>`}</div>
+ <div class="real">${ic("teach","sm")}<span><b>In a real school:</b> prepare your answer to one hard question before the lesson. You stay calm when a student asks it.</span></div>
+ <span class="label">No internet?</span>${altsBox(TOOLS.find(t=>t.id==="vs"))}</div>`};
+
+/* ---------- v2.9.0: My Stars in the Mentor Desk ---------- */
+let MS={sel:0};
+function mstars(){
+  const c=store.get("mC",myClass()), nm=names(c), top=Math.min(18,reallyOpen(c)), ss=[];for(let x=STAR_FROM;x<=top;x++)ss.push(x);
+  if(!ss.includes(MS.sel)) MS.sel=ss[ss.length-1]||0;
+  const s=MS.sel, row=(n,x)=>((DEMO?store.get(mKey(c,x),{}):SV.data[x])||{})[n]||{}, loaded=DEMO||ss.some(x=>SV.data[x]);
+  return `${topbar()}${backBtn("mentor",MENTOR.name)}<div class="panel" id="msp"><span class="label">${MENTOR.name} · only you see this page</span><h1>My Stars: every student’s balance</h1>
+  ${!ss.length?`<p>My Stars starts when Session 11 is open.</p>`:`
+  <div class="row"><button class="btn" id="msLoad">${ic("refresh","sm")}${loaded?"Refresh":"Load the class"}</button><span class="small muted" id="msMsg"></span></div>
+  ${loaded?`<div class="gridwrap"><table><tr><th>Student</th><th>Code</th><th>Balance ⭐</th>${ss.map(x=>`<th><button class="linkb" data-ms="${x}">S${x}</button></th>`).join("")}</tr>
+  ${nm.map((n,i)=>`<tr><td>${esc(n)}</td><td>S${i+1}</td><td><b>${ss.reduce((a,x)=>a+starsFor(row(n,x),x).total,0)}</b></td>${ss.map(x=>`<td>${starsFor(row(n,x),x).total}</td>`).join("")}</tr>`).join("")}</table></div>
+  <p class="small muted">Tap a session number to see its lines. Highest number for Session ${s}: ${starsFor({},s).max} + 1 gift.</p>
+  <h2>Session ${s}</h2>
+  ${VS[s]?`<p class="small"><b>Omar:</b> “${esc(VS[s].line)}”</p>`:""}
+  <div class="stack" style="gap:8px">${nm.map((n,i)=>{const r=row(n,s),z=starsFor(r,s),p=z.v||pj(r.vsp),cl=reallyOpen(c)>s;
+    return `<div class="qcard"><div class="row" style="justify-content:space-between"><b>${esc(n)} · S${i+1}</b><b>${z.total} ⭐</b></div>
+     <span class="small">${VS[s]?`Omar ${z.vs}/${z.vsMax} · `:""}${z.gameMax?`Game ${z.game}/${z.gameMax}${r.gfirst?` (${esc(r.gfirst)})`:""} · `:""}Tasks ${z.tasks}/${z.tasksMax} · Gift ${z.gift}</span>
+     ${VS[s]?(p?`<span><b>${VLV[p.l-1]}${z.v?"":" (practice after closing)"}:</b> I chose this reply because ${esc(p.why)}. <span class="small muted">${p.r===1?"The reason matches.":p.r===2?"Her own reason: please read it.":"The reason does not match yet."}</span></span>`:`<span class="small muted">No reply to Omar yet.</span>`):""}
+     ${cl?`<div class="row"><button class="btn alt" data-xo="${esc(n)}">${ic(truthy(r.xopen)?"done":"lock","sm")}${truthy(r.xopen)?"Open for her (excuse). Tap to close":"Closed. Open for an excuse"}</button></div>`:""}</div>`}).join("")}</div>
+  <p class="small muted">Omar and the game give stars until you open the next session. After that they are practice, unless you open them here for one student. Main tasks count whenever they are done.</p>`:`<p class="muted">Tap Load the class.</p>`}`}</div>`;
+}
+function wireMstars(){
+  const c=store.get("mC",myClass()), b=$("#msLoad"); if(!b) return;
+  b.onclick=async()=>{if(DEMO){render("mstars");return} $("#msMsg").textContent="Loading…"; if(NET!==true) await connect(); let ok=false;
+    for(let x=STAR_FROM;x<=Math.min(18,reallyOpen(c));x++){const d=await loadTicks(c,x);if(d&&!d.__agg){SV.data[x]=d;ok=true}}
+    if(ok) render("mstars"); else $("#msMsg").textContent="Could not reach the Sheet. Check the internet and try again."};
+  document.querySelectorAll("[data-ms]").forEach(x=>x.onclick=()=>{MS.sel=+x.dataset.ms;render("mstars")});
+  document.querySelectorAll("[data-xo]").forEach(x=>x.onclick=async()=>{const n=x.dataset.xo,s=MS.sel,src=DEMO?store.get(mKey(c,s),{}):(SV.data[s]=SV.data[s]||{});src[n]=src[n]||{};const v=!truthy(src[n].xopen);src[n].xopen=v;if(DEMO)store.set(mKey(c,s),src);
+    const sent=await sendTick(c,s,n,"xopen",v),y=window.scrollY;render("mstars");window.scrollTo(0,y);toast(v?(sent||DEMO?"Open for "+n+". She opens the app again and earns her stars.":"Saved here. It is sent when the internet is back."):"Closed for "+n,3500)});
 }
 
 /* ---------- Warm-Up Bank (S6) ---------- */
@@ -3066,6 +3277,7 @@ function prepList(s){
     ["sheet","Check the top chip says Connected (the Sheet is working)."],
     ...(a&&a.tool?[["ai",`One day before: pin the AI Try prompt in Activities (“S${s} | AI Try: ${a.t}”).`]]:[]),
     ["screen","On the classroom screen: open the app › Today in class."],
+    ...(s>STAR_FROM?[["stars",`Opening Session ${s} closes the Omar and game stars of Session ${s-1}. An absent student with an excuse: My Stars › Open for an excuse.`]]:[]),
     ["tasks",`Remind students: My Tasks › Session ${s}${[4,8,12,16].includes(s)?" (Monthly Journal this week)":""}.`],
     ["video",`After class: add the Session ${s} Summary & Review video to Class Work and to the playlist.`],
     ["board","After class: tick attendance and Mini-Teach turns here, then Copy WhatsApp reminder."]];
@@ -3085,7 +3297,7 @@ async function mLoad(cc,s){
 }
 function mRender(force){ if(ROUTE!=="mentor"||mBusy()) return; if(!force&&MLAST.ok&&!MLAST.changed){const st=$("#mStat"); if(st) st.textContent=st.textContent.replace(/Loaded \d\d:\d\d/,"Loaded "+new Date(MLAST.t).toTimeString().slice(0,5)); return}
   const y=window.scrollY; render("mentor"); window.scrollTo(0,y) }
-const TSHORT={pre:"pre-session video",tt:"Three Takeaways",wk:"Weekly Journal",mo:"Monthly Journal",pln:"PLN contribution",sr:"Summary & Review video",game:"the session game"};
+const TSHORT={pre:"pre-session video",tt:"Three Takeaways",wk:"Weekly Journal",mo:"Monthly Journal",pln:"PLN contribution",sr:"Summary & Review video",game:"the session game",vs:"Virtual Student (Omar)"};
 function sheetMsg(v){
   if(NET===null) return "Checking the Sheet… wait a few seconds.";
   if(NET===false) return inFrame?"This preview cannot reach the Sheet. Open the app from the GitHub link to see this table.":"Not connected to the Sheet (no internet, or the Sheet link is wrong).";
@@ -3111,6 +3323,7 @@ function mentor(){
    <div class="field" style="flex:1;min-width:150px"><label for="mOpen">Or choose a number</label><select id="mOpen">${Array.from({length:18},(_,i)=>i+1).map(x=>`<option value="${x}" ${x===openUpTo(cc)?"selected":""}>Session ${x}</option>`).join("")}</select></div><button class="btn alt" id="mOpenGo" style="align-self:flex-end">${ic("calendar","sm")}Open</button></div></div>
    <div class="panel" style="border:2px solid #c2185b"><span class="label">${ic("star","sm")} ${ckNow()}</span><p>Rate each lesson from your videos with drop-down menus. Each student sees your strength and tip in My Feedback Record.</p><div class="row"><button class="btn" data-go="tfb">${ic("teach","sm")}Trainer Feedback</button><button class="btn alt" data-go="tfbsent">${ic("done","sm")}Feedback sent</button></div></div>
    <div class="panel" style="border:2px solid var(--accent)"><span class="label">${ic("star","sm")} Read-only</span><p>See each student’s Growth Path: her stars, and what is done or missing in every session.</p><div class="row"><button class="btn" data-go="sview">${ic("groups","sm")}Student View</button></div></div>
+   ${openUpTo(cc)>=STAR_FROM?`<div class="panel" style="border:2px solid var(--accent)"><span class="label">${ic("star","sm")} My Stars (from Session 11)</span><p>Every student’s balance, her reply to Omar and her reason. Open a closed session for one student with an excuse.</p><div class="row"><button class="btn" data-go="mstars">${ic("star","sm")}My Stars</button></div></div>`:""}
    <div class="panel"><span class="label">${MENTOR.name}</span><h1>Follow-up board</h1>
    <div class="two">
    <div class="field"><label for="mC">Class</label><select id="mC">${classes().map(x=>`<option ${x===cc?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
@@ -3118,7 +3331,7 @@ function mentor(){
    </div>
    <div class="row"><button class="btn alt" id="mRef">${ic("refresh","sm")}Refresh from the Sheet</button><span class="small ${MLAST.key===key&&MLAST.ok===false?"warn":"muted"}" id="mStat">${stat}</span></div>
    <div class="gridwrap"><table><tr><th>Student</th><th>Code</th><th title="Present">${ic("usercheck","sm")}</th><th title="Mini-Teach turn done">MT</th>${tk.map(t=>`<th title="${esc(t.t)}">${t.k.toUpperCase()}</th>`).join("")}<th title="Agency moment saved">AG</th><th>Note</th></tr>
-   ${nm.map((n,i)=>{const r=b[n]||{};return `<tr><td>${esc(n)}${r.last?`<span class="lastt">${esc(r.last)}</span>`:""}</td><td>S${i+1}</td>${cell(n,"att",present(r.att),isAuto(r.att)?`<span class="aut">auto ${esc(String(r.att).slice(5))}</span>`:"")}${cell(n,"mt",truthy(r.mt))}${tk.map(t=>cell(n,t.k,truthy(r[t.k]),t.k==="game"&&r.gscore?`<span class="gsc">${esc(r.gscore)}</span>`:"")).join("")}<td>${r.agency?ic("compass","sm"):""}</td><td class="notec">${noteSel(n,r.note||"")}</td></tr>`}).join("")}</table></div>
+   ${nm.map((n,i)=>{const r=b[n]||{};return `<tr><td>${esc(n)}${r.last?`<span class="lastt">${esc(r.last)}</span>`:""}</td><td>S${i+1}</td>${cell(n,"att",present(r.att),isAuto(r.att)?`<span class="aut">auto ${esc(String(r.att).slice(5))}</span>`:"")}${cell(n,"mt",truthy(r.mt))}${tk.map(t=>cell(n,t.k,truthy(r[t.k]),t.k==="game"&&r.gscore?`<span class="gsc">${esc(r.gscore)}</span>`:t.k==="vs"&&pj(r.vsr)?`<span class="gsc">${VLV[pj(r.vsr).l-1]} ${pj(r.vsr).s}⭐</span>`:"")).join("")}<td>${r.agency?ic("compass","sm"):""}</td><td class="notec">${noteSel(n,r.note||"")}</td></tr>`}).join("")}</table></div>
    <p class="small muted">${ic("usercheck","sm")} = Present (auto = marked by the app when the student worked in class on the session day) · MT = Mini-Teach turn done · AG = agency moment saved · ${tk.map(t=>t.k.toUpperCase()+" = "+esc(t.t)).join(" · ")}</p>
    <p class="small muted">Notes: choose Positive or Needs work, or Other to write your own. Write no names inside notes: the report uses codes only.</p>
    <div class="row"><button class="btn alt" id="mSug">${ic("bulb","sm")}Suggest notes</button><button class="btn" id="mWA">${ic("msg","sm")}Copy WhatsApp reminder</button><button class="btn alt" id="mRep">${ic("form","sm")}Copy Session Report</button><button class="btn alt" id="mCSV">${ic("export","sm")}Show export (codes)</button></div>
@@ -3207,10 +3420,10 @@ function wireMentor(){
     return `Session ${s} · ${todayISO()} · present ${nm.filter(n=>present((b[n]||{}).att)).length}/${N} · Three Takeaways ${cnt("tt")}/${N} · Weekly ${cnt("wk")}/${N}${tk.some(t=>t.k==="mo")?` · Monthly ${cnt("mo")}/${N}`:""} · PLN ${cnt("pln")}/${N} · game average ${avg} (${sc.length} played) · agency moments ${nm.filter(n=>(b[n]||{}).agency).length}/${N} (codes only)`};
   $("#mLine").onclick=async()=>{if(!DEMO){const ok=await mLoad(cc,s); if(!ok){toast("Could not reach the Sheet: the line may be old",3000)}} const o=$("#mOut");o.hidden=false;o.value=sLine();o.select();copy(o.value,"Session line copied. Paste it in the Session Log.")};
   $("#mRepDl").onclick=async()=>{if(!DEMO) await mLoad(cc,s); dl(`Session_${pad(s)}_Report_codes.txt`,repText())};
-  $("#mAll").onclick=async()=>{const top=openUpTo(cc), keys=["att","mt","pre","tt","wk","mo","pln","sr","game","fc","ai"], rows=["Session,Code,"+keys.join(",")+",gscore,agency,note_type"];
+  $("#mAll").onclick=async()=>{const top=openUpTo(cc), keys=["att","mt","pre","tt","wk","mo","pln","sr","game","vs","fc","ai"], rows=["Session,Code,"+keys.join(",")+",gscore,agency,note_type,vs_level,vs_reason_fits,vs_reason,my_stars"];
     $("#mStat").textContent="Loading all sessions…";
     for(let x=1;x<=top;x++){ if(!DEMO) await mLoad(cc,x); const b=store.get(mKey(cc,x),{});
-      nm.forEach((n,i)=>{const r=b[n]||{};rows.push([x,"S"+(i+1),...keys.map(k=>k==="att"?(present(r.att)?1:0):(truthy(r[k])?1:0)),r.gscore||"",r.agency?1:0,{P:"positive",N:"needs work",O:"other"}[noteKind(r.note||"")]||""].join(","))})}
+      nm.forEach((n,i)=>{const r=b[n]||{};rows.push([x,"S"+(i+1),...keys.map(k=>k==="att"?(present(r.att)?1:0):(truthy(r[k])?1:0)),r.gscore||"",r.agency?1:0,{P:"positive",N:"needs work",O:"other"}[noteKind(r.note||"")]||"",...(()=>{const p=pj(r.vsr);return [p?VLV[p.l-1]:"",p?["no","yes","own words"][p.r]:"",p?'"'+String(p.why).replace(/"/g,'""')+'"':"",x>=STAR_FROM?starsFor(r,x).total:""]})()].join(","))})}
     $("#mStat").textContent="All sessions exported (codes only).";
     dl(`All_Sessions_1-${top}_codes.csv`,rows.join("\n"),"text/csv;charset=utf-8")};
   $("#mRep").onclick=()=>{const b=get(),N=nm.length||1,pc=k=>Math.round(100*nm.filter(n=>truthy((b[n]||{})[k])).length/N);
@@ -3458,7 +3671,7 @@ let SV={n:"",data:{},sel:0};
 function svScreen(){
   const c=store.get("mC",myClass()), nm=names(c), cur=current();
   const res=[];for(let ss=1;ss<=18;ss++){const open=ss<=cur, row=(SV.data[ss]||{})[SV.n]||{}, req=required(tasksFor(ss)), d=req.filter(t=>isDone(row,t)).length;res.push({s:ss,open,d,all:req.length,star:open&&SV.n&&d===req.length,part:open&&d>0&&d<req.length})}
-  const stars=res.filter(x=>x.star).length, loaded=Object.keys(SV.data).length;
+  const stars=res.filter(x=>x.star&&x.s<STAR_FROM).length, mst=SV.n?res.filter(x=>x.open&&x.s>=STAR_FROM).reduce((a,x)=>a+starsFor((SV.data[x.s]||{})[SV.n],x.s).total,0):0, loaded=Object.keys(SV.data).length;
   let det="";
   if(SV.sel&&SV.n){const row=(SV.data[SV.sel]||{})[SV.n]||{};
     det=`<div class="panel" style="padding:12px"><b>Session ${SV.sel}</b><div class="list">${tasksFor(SV.sel).map(t=>{const ok=isDone(row,t),vs=VER.includes(t.k)?vState(row,t.k):"";return `<div class="item"><span class="txt">${ok?"✅":vs==="no"?"❌":t.w==="Optional"?"▫️":"⬜"} ${esc(t.t)}${vs==="ok"?' <span class="small" style="color:#1b7f3b">(checked)</span>':vs==="no"?' <span class="small" style="color:#c62828">(ticked but not found on Padlet)'.replace("ticked but ",present(row[t.k])?"ticked but ":"")+'</span>':""}${t.w==="Optional"?' <span class="small muted">(optional)</span>':""}</span></div>`}).join("")}</div></div>`}
@@ -3467,7 +3680,7 @@ function svScreen(){
   <div class="two"><div class="field"><label for="svWho">Student</label><select id="svWho"><option value="">Choose…</option>${nm.map(n=>`<option ${n===SV.n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
   <div class="field"><label>&nbsp;</label><button class="btn" id="svLoad">${ic("refresh","sm")}${loaded?"Refresh":"Load the class"}</button></div></div>
   <div id="svMsg"></div>
-  ${SV.n&&loaded?`<div class="kpis"><div class="kpi"><b>${stars}</b><span class="small">stars</span></div><div class="kpi"><b>${res.filter(x=>x.part).length}</b><span class="small">sessions with missing tasks</span></div></div>
+  ${SV.n&&loaded?`<div class="kpis"><div class="kpi"><b>${stars}</b><span class="small">${cur>=STAR_FROM?"stars, Sessions 1 to 10":"stars"}</span></div>${cur>=STAR_FROM?`<div class="kpi"><b>${mst}</b><span class="small">My Stars</span></div>`:""}<div class="kpi"><b>${res.filter(x=>x.part).length}</b><span class="small">sessions with missing tasks</span></div></div>
   <div class="stars">${res.map(x=>`<button class="st1 ${x.star?"on":x.part?"part":""}" ${x.open?`data-sv="${x.s}"`:"disabled"} aria-label="Session ${x.s}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${x.open?IC.star:IC.lock}</svg>${x.s}<span class="small">${x.open?x.d+"/"+x.all:""}</span></button>`).join("")}</div>
   <span class="label">Phase badges</span><div class="chips">${[1,2,3,4,5].map(p=>{const rr=res.filter(x=>PHASE(x.s)===p),on=rr.every(x=>x.star);return `<span class="chip ${on?"on":""}">${on?"⭐ ":""}Phase ${p}: ${rr.filter(x=>x.star).length}/${rr.length}</span>`}).join("")}</div>
   ${det||'<p class="small muted">Tap a session to see what is done and what is missing.</p>'}`:""}</div>`;
@@ -3560,6 +3773,8 @@ function render(r){
   else if(kind==="tfbsent") html=mentorOn?tfbSent():mentor();
   else if(kind==="sview") html=mentorOn?svScreen():mentor();
   else if(kind==="game") html=gameScreen(+arg,+(arg2||0));
+  else if(kind==="vs") html=vsScreen(+arg);
+  else if(kind==="mstars") html=mentorOn?mstars():mentor();
   else if(kind==="rev1") html=rev1Screen();
   else if(kind==="tool"){
     const t=TOOLS.find(x=>x.id===arg);
@@ -3577,6 +3792,7 @@ function render(r){
     if(kind==="card"){const cc=CARDS.find(x=>x.id===arg); if(cc) chkAnswer(cc.id,cc.s,"q"+b.dataset.q,ok)}b.classList.add(ok?"right":"wrong");b.textContent=(ok?"✓ ":"✗ ")+b.textContent.replace(/^[✓✗] /,"").replace(/ — (Yes!|Try again)$/,"")+(ok?" — Yes!":" — Try again");
     const f=app.querySelector(`[data-qf="${b.dataset.q}"]`); if(f){const w=f.dataset.why,h=f.dataset.h; f.innerHTML=ok?(w?fb(true,`<b>Correct.</b> ${w}`):""):fb(false,`<b>Not quite. Try again.</b> Hint: ${h||"Read the card again, then choose another answer."}`)}});
   if(kind==="home"||kind==="search") wireSearch();
+  if(kind==="home"&&me().n&&current()>=STAR_FROM&&Date.now()-STPULL>20000){STPULL=Date.now();const sid=me().n,was=myStars();(async()=>{for(const x of starSessions()) await pullRow(x);if(ROUTE==="home"&&me().n===sid&&myStars()!==was&&!mBusy()){const y=window.scrollY;render("home");window.scrollTo(0,y)}})()}
   if(kind==="search"){const q=$("#q"); if(q) setTimeout(()=>q.focus(),50)}
   if(kind==="start") wireStart();
   if(kind==="mentor") wireMentor(); else {wireMentor._auto=false; clearInterval(MAUTO)}
@@ -3584,6 +3800,8 @@ function render(r){
   if(kind==="tfbsent"&&mentorOn) wireTfbSent();
   if(kind==="sview"&&mentorOn) wireSv();
   if(kind==="game") wireGame(+arg,+(arg2||0));
+  if(kind==="vs") wireVs(+arg);
+  if(kind==="mstars"&&mentorOn) wireMstars();
   if(kind==="rev1") wireRev1();
   if(kind==="report") wireReport();
   if(kind==="tool"){
@@ -3610,9 +3828,9 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-demo-exit]")){exitDemo();return}
   if(e.target.closest("[data-print]")) window.print();
 });
-(()=>{const h=decodeURIComponent((location.hash||"").slice(1)); if(h==="demo"){try{history.replaceState({r:"home"},"",location.pathname)}catch(e){} ROUTE=""; NAVPOP=true; enterDemo(); return} const r0=/^(game|tool|card|sec|today|start|session):?/.test(h)?h:"home"; ROUTE=""; try{history.replaceState({r:r0},"")}catch(e){} NAVPOP=true; render(r0)})();
+(()=>{const h=decodeURIComponent((location.hash||"").slice(1)); if(h==="demo"){try{history.replaceState({r:"home"},"",location.pathname)}catch(e){} ROUTE=""; NAVPOP=true; enterDemo(); return} const r0=/^(game|vs|tool|card|sec|today|start|session):?/.test(h)?h:"home"; ROUTE=""; try{history.replaceState({r:r0},"")}catch(e){} NAVPOP=true; render(r0)})();
 connect();
-window.addEventListener("hashchange",()=>{const h=decodeURIComponent((location.hash||"").slice(1)); if(/^(game|tool|card|sec|today|start|session):?/.test(h)) render(h)});
+window.addEventListener("hashchange",()=>{const h=decodeURIComponent((location.hash||"").slice(1)); if(/^(game|vs|tool|card|sec|today|start|session):?/.test(h)) render(h)});
 /* new version check (GitHub copy only) */
 async function checkVersion(){
   if(inFrame||DEMO||!/github\.io$/.test(location.hostname)||$("#upd")) return;
